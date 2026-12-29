@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>2026년 인천시청 탁구동호회 회비 결산 보고서</title>
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Pretendard', '-apple-system', 'BlinkMacSystemFont', 'Apple SD Gothic Neo', 'Noto Sans KR', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              950: '#071529',
+              900: '#0F294A',
+              800: '#163A6B',
+              700: '#1E4B8A',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+    html, body {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+      background-color: #E8EFF7;
+      color: #0F172A;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    .app-shell {
+      max-width: 540px;
+      margin: 0 auto;
+      min-height: 100vh;
+      background-color: #F4F7FB;
+      box-shadow: 0 0 40px rgba(15, 41, 74, 0.08);
+      position: relative;
+    }
+    .hero-bg {
+      background: linear-gradient(145deg, #0B1E38 0%, #143666 58%, #1D4ED8 100%);
+    }
+    .balance-card-bg {
+      background: linear-gradient(135deg, #102A4E 0%, #1D4ED8 100%);
+    }
+    .soft-card {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.035);
+    }
+    .custom-scroll::-webkit-scrollbar {
+      width: 4px;
+      height: 4px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 9999px;
+    }
+    .toast-enter {
+      transform: translate(-50%, 0);
+      opacity: 1;
+    }
+    .toast-leave {
+      transform: translate(-50%, 16px);
+      opacity: 0;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body class="antialiased">
+  <div class="app-shell pb-24">
+    <!-- 상단 헤더 -->
+    <header class="hero-bg text-white px-5 pt-7 pb-8 rounded-b-[28px] shadow-md relative overflow-hidden">
+      <div class="absolute -top-12 -right-12 w-44 h-44 rounded-full bg-blue-400/15 pointer-events-none"></div>
+      <div class="absolute bottom-2 -left-10 w-32 h-32 rounded-full bg-sky-300/10 pointer-events-none"></div>
+
+      <div class="relative z-10">
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <span id="clubBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-white/15 text-blue-50 border border-white/20">
+            <svg class="w-3.5 h-3.5 text-sky-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="M8.5 12h7M12 8.5v7"></path>
+            </svg>
+            인천시청 탁구동호회
+          </span>
+          <span class="text-[11px] font-medium text-blue-100/90 bg-navy-950/35 px-2.5 py-1 rounded-full">
+            기준일 2026. 12. 29.
+          </span>
+        </div>
+
+        <h1 class="text-[22px] sm:text-2xl font-bold tracking-tight leading-snug">
+          2026년 회비 결산 보고서
+        </h1>
+        <p id="reportPeriod" class="text-xs sm:text-sm text-blue-100/90 mt-1.5 font-medium">
+          결산 기간: 2026. 1. 1. ~ 2026. 12. 29.
+        </p>
+
+      </div>
+    </header>
+
+    <main class="px-4 -mt-4 relative z-20 space-y-5">
+      <!-- 1. 핵심 요약 카드 (KPI 2x2 그리드) -->
+      <section aria-label="결산 핵심 요약">
+        <div class="grid grid-cols-2 gap-3">
+          <!-- 전기 이월금 -->
+          <div class="soft-card rounded-2xl p-4">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-semibold text-slate-500">전기 이월금</span>
+              <span class="w-6 h-6 rounded-lg bg-slate-100 text-slate-600 flex items-center justify-center text-xs font-bold">이</span>
+            </div>
+            <p id="kpiCarryover" class="text-[17px] sm:text-lg font-extrabold text-slate-800 tabular-nums tracking-tight">-</p>
+            <p class="text-[11px] text-slate-400 mt-1">2025년 말 이월</p>
+          </div>
+
+          <!-- 총 수입 -->
+          <div class="soft-card rounded-2xl p-4">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-semibold text-slate-500">총 수입 (당기)</span>
+              <span class="w-6 h-6 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center text-xs font-bold">+</span>
+            </div>
+            <p id="kpiIncome" class="text-[17px] sm:text-lg font-extrabold text-blue-600 tabular-nums tracking-tight">-</p>
+            <p id="kpiIncomeSub" class="text-[11px] text-slate-400 mt-1 tabular-nums">이월포함 -</p>
+          </div>
+
+          <!-- 총 지출 -->
+          <div class="soft-card rounded-2xl p-4">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-semibold text-slate-500">총 지출</span>
+              <span class="w-6 h-6 rounded-lg bg-rose-50 text-rose-600 flex items-center justify-center text-xs font-bold">-</span>
+            </div>
+            <p id="kpiExpense" class="text-[17px] sm:text-lg font-extrabold text-rose-600 tabular-nums tracking-tight">-</p>
+            <p id="kpiExpenseSub" class="text-[11px] text-slate-400 mt-1 tabular-nums">지출 -건</p>
+          </div>
+
+          <!-- 최종 잔액 (강조) -->
+          <div class="balance-card-bg rounded-2xl p-4 text-white shadow-md">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-semibold text-blue-100">최종 잔액</span>
+              <span class="px-1.5 py-0.5 rounded-md bg-white/20 text-[10px] font-bold text-white">결산</span>
+            </div>
+            <p id="kpiBalance" class="text-[18px] sm:text-xl font-extrabold text-white tabular-nums tracking-tight">-</p>
+            <p id="kpiBalanceDiff" class="text-[11px] text-blue-100/90 mt-1 tabular-nums">전기 대비 -</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. 지출 항목별 비중 도넛 차트 -->
+      <section class="soft-card rounded-2xl p-5" aria-label="지출 항목별 비중">
+        <div class="flex items-start justify-between gap-2 mb-4">
+          <div>
+            <h2 class="text-base font-bold text-navy-900">지출 항목별 비중</h2>
+            <p class="text-xs text-slate-500 mt-0.5">차트나 항목을 누르면 상세 지출 내역으로 필터링됩니다</p>
+          </div>
+          <span class="shrink-0 text-[11px] font-semibold text-blue-700 bg-blue-50 px-2.5 py-1 rounded-full">
+            9개 항목
+          </span>
+        </div>
+
+        <div class="relative h-60 w-full">
+          <canvas id="expenseDonutChart" aria-label="지출 항목별 비중 도넛 차트"></canvas>
+          <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
+            <span class="text-[11px] font-medium text-slate-400">총 지출액</span>
+            <span id="donutCenterTotal" class="text-sm sm:text-base font-extrabold text-navy-900 tabular-nums mt-0.5">-</span>
+          </div>
+        </div>
+
+        <!-- 인터랙티브 범례 리스트 -->
+        <div id="expenseLegendList" class="mt-4 pt-3 border-t border-slate-100 space-y-1.5"></div>
+      </section>
+
+      <!-- 3. 월별 수입/지출 추이 막대 차트 -->
+      <section class="soft-card rounded-2xl p-5" aria-label="월별 수입 지출 추이">
+        <div class="flex items-start justify-between gap-2 mb-4">
+          <div>
+            <h2 class="text-base font-bold text-navy-900">월별 수입 · 지출 추이</h2>
+            <p class="text-xs text-slate-500 mt-0.5">2026년 월별 당기 수입 및 지출 비교 (전기 이월금 제외)</p>
+          </div>
+          <div class="flex items-center gap-2.5 text-[11px] font-semibold shrink-0">
+            <span class="inline-flex items-center gap-1 text-slate-600">
+              <span class="w-2.5 h-2.5 rounded-sm bg-blue-600 inline-block"></span>수입
+            </span>
+            <span class="inline-flex items-center gap-1 text-slate-600">
+              <span class="w-2.5 h-2.5 rounded-sm bg-rose-500 inline-block"></span>지출
+            </span>
+          </div>
+        </div>
+
+        <div class="relative h-64 w-full">
+          <canvas id="monthlyBarChart" aria-label="월별 수입 지출 막대 차트"></canvas>
+        </div>
+        <p class="text-[11px] text-slate-400 mt-3 leading-relaxed">
+          ※ 막대를 터치하면 해당 월의 수입, 지출, 순증감 금액을 확인할 수 있습니다. (10월 거래 내역 없음)
+        </p>
+      </section>
+
+      <!-- 4. 상세 입출금 내역 (인터랙티브 카드 리스트) -->
+      <section id="ledgerSection" class="soft-card rounded-2xl p-5" aria-label="상세 입출금 내역">
+        <div class="flex items-center justify-between gap-2 mb-3.5">
+          <div>
+            <h2 class="text-base font-bold text-navy-900">상세 입출금 내역</h2>
+            <p class="text-xs text-slate-500 mt-0.5">총 105건의 회비 입출금 원장</p>
+          </div>
+          <button type="button" id="btnSortToggle" class="inline-flex items-center gap-1 text-xs font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 px-2.5 py-1.5 rounded-lg transition">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 4h13M3 8h9m-9 4h6m4 0l4-4m0 0l4 4m-4-4v12"></path>
+            </svg>
+            <span id="sortLabel">최신순</span>
+          </button>
+        </div>
+
+        <!-- 필터 탭: 전체 / 수입 / 지출 -->
+        <div class="grid grid-cols-3 gap-1.5 p-1 bg-slate-100 rounded-xl mb-3" role="tablist" aria-label="거래 유형 필터">
+          <button type="button" data-type="all" class="type-tab py-2 text-xs font-bold rounded-lg transition bg-white text-navy-900 shadow-sm" role="tab" aria-selected="true">
+            전체 <span id="cntAll" class="text-[11px] font-semibold text-slate-400 ml-0.5"></span>
+          </button>
+          <button type="button" data-type="income" class="type-tab py-2 text-xs font-bold rounded-lg transition text-slate-500 hover:text-slate-700" role="tab" aria-selected="false">
+            수입 <span id="cntIncome" class="text-[11px] font-semibold text-slate-400 ml-0.5"></span>
+          </button>
+          <button type="button" data-type="expense" class="type-tab py-2 text-xs font-bold rounded-lg transition text-slate-500 hover:text-slate-700" role="tab" aria-selected="false">
+            지출 <span id="cntExpense" class="text-[11px] font-semibold text-slate-400 ml-0.5"></span>
+          </button>
+        </div>
+
+        <!-- 항목 필터 + 월별 필터 -->
+        <div class="grid grid-cols-2 gap-2 mb-2.5">
+          <select id="categoryFilter" aria-label="항목별 필터" class="w-full text-xs font-medium text-slate-700 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500">
+            <option value="all">전체 항목</option>
+          </select>
+          <select id="monthFilter" aria-label="월별 필터" class="w-full text-xs font-medium text-slate-700 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500">
+            <option value="all">전체 기간</option>
+          </select>
+        </div>
+
+        <!-- 키워드 검색창 -->
+        <div class="relative mb-3">
+          <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path stroke-linecap="round" d="M20 20l-3.5-3.5"></path>
+          </svg>
+          <input id="searchInput" type="search" placeholder="내용, 항목, 비고 키워드 검색 (예: 송년대회, 라니핑퐁)" class="w-full text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-xl pl-9 pr-16 py-2.5 text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500" />
+          <button type="button" id="btnResetFilters" class="hidden absolute right-2 top-1/2 -translate-y-1/2 text-[11px] font-semibold text-blue-600 bg-blue-50 hover:bg-blue-100 px-2.5 py-1 rounded-lg transition">
+            초기화
+          </button>
+        </div>
+
+        <!-- 조회 결과 요약 바 -->
+        <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-50 border border-slate-200/80 rounded-xl px-3.5 py-2.5 mb-3.5 text-[11px] sm:text-xs">
+          <span class="font-semibold text-slate-600">조회 <strong id="filteredCount" class="text-navy-900 tabular-nums">0</strong>건</span>
+          <div class="flex items-center gap-3 tabular-nums">
+            <span class="text-slate-500">수입 <strong id="filteredIncome" class="text-blue-600 font-bold">0원</strong></span>
+            <span class="text-slate-500">지출 <strong id="filteredExpense" class="text-rose-600 font-bold">0원</strong></span>
+          </div>
+        </div>
+
+        <!-- 카드형 거래 리스트 -->
+        <div id="transactionList" class="space-y-2.5"></div>
+
+        <!-- 더보기 / 전체보기 버튼 -->
+        <div id="paginationControls" class="mt-4 flex items-center gap-2 hidden">
+          <button type="button" id="btnLoadMore" class="flex-1 py-2.5 px-4 rounded-xl text-xs font-bold text-navy-900 bg-slate-100 hover:bg-slate-200 transition">
+            더보기
+          </button>
+          <button type="button" id="btnShowAll" class="py-2.5 px-4 rounded-xl text-xs font-semibold text-blue-700 bg-blue-50 hover:bg-blue-100 transition">
+            전체 보기
+          </button>
+        </div>
+      </section>
+
+      <footer class="text-center text-[11px] text-slate-400 pt-1 pb-4">
+        인천시청 탁구동호회 2026년 회비 결산 보고서 · 데이터 기준일 2026. 12. 29.
+      </footer>
+    </main>
+  </div>
+
+  <!-- 인페이지 토스트 알림 -->
+  <div id="toast" class="fixed bottom-6 left-1/2 z-50 bg-navy-900 text-white text-xs font-semibold px-4 py-3 rounded-xl shadow-lg transition-all duration-200 toast-leave whitespace-nowrap">
+    알림 메시지
+  </div>
+
+  <script>
+    const LEDGER_DATA = {"clubName": "인천시청 탁구동호회", "sheetTitle": "인천탁구동호회 회비내역(2026년)", "period": "2026. 1. 1. ~ 2026. 12. 29.", "carryover": 2674921, "totalIncome": 9800860, "totalIncomeInclCarryover": 12475781, "totalExpense": 10405351, "finalBalance": 2070430, "transactions": [{"row": 8, "seq": 1, "date": "2025-01-01", "income": 2674921, "expense": 0, "balance": 2674921, "category": "이월금", "description": "전년도이월", "note": ""}, {"row": 9, "seq": 2, "date": "2026-01-17", "income": 0, "expense": 45460, "balance": 2629461, "category": "간식비", "description": "1월 정기모임 간식비(다과류, 김밥, 음료 등)", "note": ""}, {"row": 10, "seq": 3, "date": "2026-01-17", "income": 0, "expense": 56000, "balance": 2573461, "category": "구장사용료", "description": "1월 정기모임 구장사용료(핑퐁조아, 7,000원*8명)", "note": ""}, {"row": 11, "seq": 4, "date": "2026-01-17", "income": 40000, "expense": 0, "balance": 2613461, "category": "참가비", "description": "1월 정기모임 참가비(5,000원*6명, 비회원 1만원)", "note": ""}, {"row": 12, "seq": 5, "date": "2026-01-28", "income": 2800000, "expense": 0, "balance": 5413461, "category": "연회비", "description": "2026년 연회비(35*80,000원)", "note": ""}, {"row": 13, "seq": 6, "date": "2026-01-28", "income": 0, "expense": 193400, "balance": 5220061, "category": "물품구입", "description": "신년대회 물품구입(러버, 탁구공 등)", "note": ""}, {"row": 14, "seq": 7, "date": "2026-01-29", "income": 0, "expense": 97000, "balance": 5123061, "category": "간식비", "description": "신년대회 간식(음료, 다과)", "note": ""}, {"row": 15, "seq": 8, "date": "2026-01-29", "income": 0, "expense": 110090, "balance": 5012971, "category": "참가상품", "description": "신년대회 참가상품(생활용품)", "note": ""}, {"row": 16, "seq": 9, "date": "2026-01-31", "income": 0, "expense": 45000, "balance": 4967971, "category": "간식비", "description": "신년대회 간식 떡(45,000원)", "note": ""}, {"row": 17, "seq": 10, "date": "2026-01-31", "income": 0, "expense": 224000, "balance": 4743971, "category": "구장사용료", "description": "신년대회 구장사용료(라니핑퐁, 8,000원*28명)", "note": ""}, {"row": 18, "seq": 11, "date": "2026-01-31", "income": 0, "expense": 30000, "balance": 4713971, "category": "시상금", "description": "승급자(권희병)", "note": ""}, {"row": 19, "seq": 12, "date": "2026-01-31", "income": 0, "expense": 120000, "balance": 4593971, "category": "시상금", "description": "초청자(한창삼_허정미,정예진,조윤주,지은미)", "note": ""}, {"row": 20, "seq": 13, "date": "2026-01-31", "income": 0, "expense": 285000, "balance": 4308971, "category": "시상금", "description": "2025년 하반기 토요리그 시상(1~10등, 285,000원)", "note": ""}, {"row": 21, "seq": 14, "date": "2026-01-31", "income": 0, "expense": 545600, "balance": 3763371, "category": "점심비", "description": "신년대회 점심식사(22명, 명륜진사갈비)", "note": ""}, {"row": 22, "seq": 15, "date": "2026-01-31", "income": 250000, "expense": 0, "balance": 4013371, "category": "참가비", "description": "신년대회 참가비(25명, 1만원)", "note": ""}, {"row": 23, "seq": 16, "date": "2026-02-14", "income": 0, "expense": 58020, "balance": 3955351, "category": "간식비", "description": "1월 정기모임 간식비(다과류, 음료 등)", "note": ""}, {"row": 24, "seq": 17, "date": "2026-02-14", "income": 0, "expense": 98000, "balance": 3857351, "category": "구장사용료", "description": "2월 정기모임 구장사용료(핑퐁조아, 7,000원*14명)", "note": ""}, {"row": 25, "seq": 18, "date": "2026-02-14", "income": 95000, "expense": 0, "balance": 3952351, "category": "참가비", "description": "2월 정기모임 참가비(5,000원*5명, 비회원 7만원)", "note": ""}, {"row": 26, "seq": 19, "date": "2026-02-27", "income": 0, "expense": 137420, "balance": 3814931, "category": "참가상품", "description": "2월 월례대회 참가상품(생활용품)", "note": ""}, {"row": 27, "seq": 20, "date": "2026-02-27", "income": 0, "expense": 53761, "balance": 3761170, "category": "간식비", "description": "2월 월례대회 간식비", "note": ""}, {"row": 28, "seq": 21, "date": "2026-02-28", "income": 130000, "expense": 0, "balance": 3891170, "category": "참가비", "description": "2월 월례대회 참가비(13명, 1만원)", "note": ""}, {"row": 29, "seq": 22, "date": "2026-02-28", "income": 0, "expense": 41220, "balance": 3849950, "category": "구장사용료", "description": "2월 월례대회 간식비(음료,김밥)", "note": ""}, {"row": 30, "seq": 23, "date": "2026-03-01", "income": 0, "expense": 128000, "balance": 3721950, "category": "구장사용료", "description": "2월 월례대회 구장사용료(라니핑퐁, 8,000원*16명)", "note": ""}, {"row": 31, "seq": 24, "date": "2026-03-13", "income": 1250000, "expense": 0, "balance": 4971950, "category": "지원금", "description": "인천시 총무과 지원금(125만원)", "note": ""}, {"row": 32, "seq": 25, "date": "2026-03-13", "income": 0, "expense": 77950, "balance": 4894000, "category": "간식비", "description": "3월 정기모임 간식비(다과류, 음료, 김밥 등)", "note": ""}, {"row": 33, "seq": 26, "date": "2026-03-14", "income": 55000, "expense": 0, "balance": 4949000, "category": "참가비", "description": "3월 정기모임 참가비(5,000원*7명, 비회원 2만원)", "note": ""}, {"row": 34, "seq": 27, "date": "2026-03-14", "income": 0, "expense": 77000, "balance": 4872000, "category": "구장사용료", "description": "3월 정기모임 구장사용료(핑퐁조아, 7,000원*11명)", "note": ""}, {"row": 35, "seq": 28, "date": "2026-03-20", "income": 0, "expense": 36180, "balance": 4835820, "category": "간식비", "description": "인천시장기 생활체육탁구대회 참가 간식비(6명, 음료, 바나나, 파이등)", "note": ""}, {"row": 36, "seq": 29, "date": "2026-03-21", "income": 0, "expense": 40000, "balance": 4795820, "category": "간식비", "description": "인천시장기 생활체육탁구대회 참가 간식비(김밥)", "note": ""}, {"row": 37, "seq": 30, "date": "2026-03-24", "income": 60000, "expense": 0, "balance": 4855820, "category": "연회비", "description": "검단선사박물관 신진욱 연회원 가입", "note": ""}, {"row": 38, "seq": 31, "date": "2026-03-26", "income": 0, "expense": 170580, "balance": 4685240, "category": "참가상품", "description": "3월 월례대회 참가상품(생활용품)", "note": ""}, {"row": 39, "seq": 32, "date": "2026-03-28", "income": 0, "expense": 168000, "balance": 4517240, "category": "구장사용료", "description": "3월 월례대회 구장사용료(라니핑퐁, 8,000원*21명)", "note": ""}, {"row": 40, "seq": 33, "date": "2026-03-28", "income": 0, "expense": 50460, "balance": 4466780, "category": "간식비", "description": "3월 월례대회 간식비(음료, 김밥)", "note": ""}, {"row": 41, "seq": 34, "date": "2026-03-27", "income": 0, "expense": 86160, "balance": 4380620, "category": "간식비", "description": "3월 월례대회 간식비(다과류 등)", "note": ""}, {"row": 42, "seq": 35, "date": "2026-03-28", "income": 190000, "expense": 0, "balance": 4570620, "category": "참가비", "description": "3월 월례대회 참가비(19명, 1만원)", "note": ""}, {"row": 43, "seq": 36, "date": "2026-04-01", "income": 60000, "expense": 0, "balance": 4630620, "category": "연회비", "description": "상수도사업본부 공촌정수장 김정아 연회원 가입", "note": ""}, {"row": 44, "seq": 37, "date": "2026-04-10", "income": 0, "expense": 144580, "balance": 4486040, "category": "간식비", "description": "4월 정기모임 간식비(음료, 김밥, 다과류)", "note": ""}, {"row": 45, "seq": 38, "date": "2026-04-11", "income": 145000, "expense": 0, "balance": 4631040, "category": "참가비", "description": "4월 정기모임 참가비(5,000원*10명, 비회원 8만원, 구장회원 5천원 3명)", "note": ""}, {"row": 46, "seq": 39, "date": "2026-04-11", "income": 0, "expense": 120000, "balance": 4511040, "category": "구장사용료", "description": "4월 정기모임 구장사용료(핑퐁조아, 6,000원*20명, 3명 구장회원)", "note": ""}, {"row": 47, "seq": 40, "date": "2026-04-24", "income": 0, "expense": 159420, "balance": 4351620, "category": "참가상품", "description": "4월 월례대회 참가상품(생활용품)", "note": ""}, {"row": 48, "seq": 41, "date": "2026-04-25", "income": 0, "expense": 168000, "balance": 4183620, "category": "구장사용료", "description": "4월 월례대회 구장사용료(라니핑퐁, 8,000원*21명)", "note": ""}, {"row": 49, "seq": 42, "date": "2026-04-25", "income": 0, "expense": 32990, "balance": 4150630, "category": "간식비", "description": "4월 월례대회 간식비(음료, 과자류)", "note": ""}, {"row": 50, "seq": 43, "date": "2026-04-25", "income": 180000, "expense": 0, "balance": 4330630, "category": "참가비", "description": "4월 월례대회 참가비(18명, 1만원)", "note": ""}, {"row": 51, "seq": 44, "date": "2026-05-15", "income": 0, "expense": 107880, "balance": 4222750, "category": "간식비", "description": "5월 정기모임 간식비(음료, 김밥, 다과류 등)", "note": ""}, {"row": 52, "seq": 45, "date": "2026-05-16", "income": 155000, "expense": 0, "balance": 4377750, "category": "참가비", "description": "5월 정기모임 참가비(5,000원*7명, 비회원 12만원)", "note": ""}, {"row": 53, "seq": 46, "date": "2026-05-16", "income": 0, "expense": 120000, "balance": 4257750, "category": "구장사용료", "description": "5월 정기모임 구장사용료(핑퐁조아, 6,000원*20명)", "note": ""}, {"row": 54, "seq": 47, "date": "2026-05-17", "income": 0, "expense": 10400, "balance": 4247350, "category": "참가상품", "description": "5월 정기모임 토너먼트 1등 커피쿠폰", "note": ""}, {"row": 55, "seq": 48, "date": "2026-05-29", "income": 0, "expense": 110830, "balance": 4136520, "category": "참가상품", "description": "5월 월례대회 참가상품(생활용품)", "note": ""}, {"row": 56, "seq": 49, "date": "2026-05-30", "income": 0, "expense": 112000, "balance": 4024520, "category": "구장사용료", "description": "5월 월례대회 구장사용료(라니핑퐁, 8,000원*14명)", "note": ""}, {"row": 57, "seq": 50, "date": "2026-05-30", "income": 0, "expense": 76240, "balance": 3948280, "category": "간식비", "description": "5월 월례대회 간식비(음료, 김밥, 다과류 등)", "note": ""}, {"row": 58, "seq": 51, "date": "2026-05-30", "income": 110000, "expense": 0, "balance": 4058280, "category": "참가비", "description": "5월 월례대회 참가비(11명, 1만원)", "note": ""}, {"row": 59, "seq": 52, "date": "2026-06-11", "income": 0, "expense": 46440, "balance": 4011840, "category": "간식비", "description": "6월 정기모임 간식비(음료, 김밥, 다과류 등)", "note": ""}, {"row": 60, "seq": 53, "date": "2026-06-13", "income": 80000, "expense": 0, "balance": 4091840, "category": "참가비", "description": "6월 정기모임 참가비(5,000원*6명, 비회원 5만원)", "note": ""}, {"row": 61, "seq": 54, "date": "2026-06-13", "income": 0, "expense": 77000, "balance": 4014840, "category": "구장사용료", "description": "6월 정기모임 구장사용료(핑퐁조아, 7,000원*11명)", "note": ""}, {"row": 62, "seq": 55, "date": "2026-06-13", "income": 0, "expense": 1581000, "balance": 2433840, "category": "단체복", "description": "2026년 단체복 구입(32명) 지출(총64만원 지원), 로고 4개(12천원지원)", "note": ""}, {"row": 63, "seq": 56, "date": "2026-06-13", "income": 929000, "expense": 0, "balance": 3362840, "category": "단체복", "description": "2026년 단체복 구입(32명) 차액 입금(기본28천원, 마킹포함 31천원)", "note": ""}, {"row": 64, "seq": 57, "date": "2026-06-25", "income": 0, "expense": 176580, "balance": 3186260, "category": "참가상품", "description": "6월 월례대회 참가상품(생활용품)", "note": ""}, {"row": 65, "seq": 58, "date": "2026-06-27", "income": 0, "expense": 120000, "balance": 3066260, "category": "구장사용료", "description": "6월 월례대회 구장사용료(라니핑퐁, 8,000원*15명)", "note": ""}, {"row": 66, "seq": 59, "date": "2026-06-26", "income": 0, "expense": 108970, "balance": 2957290, "category": "간식비", "description": "6월 월례대회 간식비(음료, 김밥, 다과류 등)", "note": ""}, {"row": 67, "seq": 60, "date": "2026-06-27", "income": 120000, "expense": 0, "balance": 3077290, "category": "참가비", "description": "6월 월례대회 참가비(12명, 1만원)", "note": ""}, {"row": 68, "seq": 61, "date": "2026-07-11", "income": 0, "expense": 57000, "balance": 3020290, "category": "간식비", "description": "7월 정기모임 간식비(음료, 다과류 등)", "note": ""}, {"row": 69, "seq": 62, "date": "2026-07-11", "income": 40000, "expense": 0, "balance": 3060290, "category": "참가비", "description": "7월 정기모임 참가비(5,000원*2명, 비회원 3만원)", "note": ""}, {"row": 70, "seq": 63, "date": "2026-07-11", "income": 0, "expense": 49000, "balance": 3011290, "category": "구장사용료", "description": "7월 정기모임 구장사용료(핑퐁조아, 7,000원*7명)", "note": ""}, {"row": 71, "seq": 64, "date": "2026-07-15", "income": 0, "expense": 15500, "balance": 2995790, "category": "간식비", "description": "임원 오찬모임(커피)", "note": ""}, {"row": 72, "seq": 65, "date": "2026-07-23", "income": 0, "expense": 111100, "balance": 2884690, "category": "참가상품", "description": "7월 결산대회 참가상품(생활용품)", "note": ""}, {"row": 73, "seq": 66, "date": "2026-07-23", "income": 0, "expense": 90000, "balance": 2794690, "category": "시상금", "description": "승급자(신진욱,박선행,박근희)", "note": ""}, {"row": 74, "seq": 67, "date": "2026-07-23", "income": 0, "expense": 60000, "balance": 2734690, "category": "시상금", "description": "초청자(박선행_신진욱,박기무_김정아)", "note": ""}, {"row": 75, "seq": 68, "date": "2026-07-23", "income": 0, "expense": 285000, "balance": 2449690, "category": "시상금", "description": "2026년 상반기 토요리그 시상(1~10등, 285,000원)", "note": ""}, {"row": 76, "seq": 69, "date": "2026-07-23", "income": 0, "expense": 154000, "balance": 2295690, "category": "물품구입", "description": "7월 결산대회 상품(러버)", "note": ""}, {"row": 77, "seq": 70, "date": "2026-07-23", "income": 0, "expense": 104370, "balance": 2191320, "category": "간식비", "description": "7월 월례대회 간식비(음료, 김밥, 다과류 등)", "note": ""}, {"row": 78, "seq": 72, "date": "2026-07-25", "income": 0, "expense": 189000, "balance": 2002320, "category": "구장사용료", "description": "7월 월례대회 및 시도대회 선발전 구장사용료(라니핑퐁, 9,000원*21명)", "note": "특별지원금"}, {"row": 79, "seq": 73, "date": "2026-07-25", "income": 0, "expense": 209000, "balance": 1793320, "category": "점심비", "description": "상반기 결산대회 점심식사(할매솥뚜껑 삽겹살, 14명)", "note": ""}, {"row": 80, "seq": 74, "date": "2026-07-25", "income": 190000, "expense": 0, "balance": 1983320, "category": "참가비", "description": "7월 월례대회 참가비(19명, 1만원)", "note": ""}, {"row": 81, "seq": 75, "date": "2026-07-27", "income": 80000, "expense": 0, "balance": 2063320, "category": "연회비", "description": "경제청 황은희, 평가담당관 김경화 연회원가입(하반기, 4만원씩)", "note": ""}, {"row": 82, "seq": 76, "date": "2026-07-30", "income": 0, "expense": 20000, "balance": 2043320, "category": "단체복", "description": "2026년 단체복 추가구입(신규회원 황은희, 김경화) 2만원 지원", "note": ""}, {"row": 83, "seq": 79, "date": "2026-08-06", "income": 40000, "expense": 0, "balance": 2083320, "category": "연회비", "description": "소방본부 권봉원 연회원가입(하반기, 4만원)", "note": ""}, {"row": 84, "seq": 80, "date": "2026-08-06", "income": 0, "expense": 10000, "balance": 2073320, "category": "단체복", "description": "2026년 단체복 추가구입(신규회원 권봉원) 1만원 지원", "note": ""}, {"row": 85, "seq": 81, "date": "2026-08-06", "income": 0, "expense": 103350, "balance": 1969970, "category": "간식비", "description": "8월 복식대회 간식비(음료, 다과류, 시장도너츠 등)", "note": ""}, {"row": 86, "seq": 82, "date": "2026-08-06", "income": 0, "expense": 90000, "balance": 1879970, "category": "물품구입", "description": "8월 복식대회 상품(러버2장)", "note": ""}, {"row": 87, "seq": 83, "date": "2026-08-08", "income": 0, "expense": 200000, "balance": 1679970, "category": "구장사용료", "description": "8월 복식대회 구장사용료(42명, 20만원 이상일 경우 20만원 정액)", "note": ""}, {"row": 88, "seq": 84, "date": "2026-08-08", "income": 400000, "expense": 0, "balance": 2079970, "category": "참가비", "description": "8월 복식대회 참가비(40명)", "note": ""}, {"row": 89, "seq": 90, "date": "2026-08-17", "income": 0, "expense": 40000, "balance": 2039970, "category": "연회비", "description": "소방본부 권봉원 연회원가입 환불(시도대회 불참)", "note": ""}, {"row": 90, "seq": 92, "date": "2026-08-22", "income": 0, "expense": 35260, "balance": 2004710, "category": "간식비", "description": "남동구대회 간식비", "note": ""}, {"row": 91, "seq": 93, "date": "2026-08-28", "income": 0, "expense": 144770, "balance": 1859940, "category": "참가상품", "description": "8월 월례대회 참가상품(생활용품)", "note": ""}, {"row": 92, "seq": 94, "date": "2026-08-29", "income": 0, "expense": 136000, "balance": 1723940, "category": "구장사용료", "description": "8월 월례대회 구장사용료(라니핑퐁, 8,000원*17명)", "note": ""}, {"row": 93, "seq": 95, "date": "2026-08-28", "income": 0, "expense": 167070, "balance": 1556870, "category": "간식비", "description": "8월 월례대회 간식비(음료, 김밥, 다과류 등)", "note": ""}, {"row": 94, "seq": 96, "date": "2026-08-29", "income": 150000, "expense": 0, "balance": 1706870, "category": "참가비", "description": "8월 월례대회 참가비(15명, 1만원)", "note": ""}, {"row": 95, "seq": 98, "date": "2026-08-29", "income": 0, "expense": 50000, "balance": 1656870, "category": "축하선물", "description": "회장 이임 선물(전종근 상품권 5만원)", "note": ""}, {"row": 96, "seq": 99, "date": "2026-09-04", "income": 0, "expense": 79970, "balance": 1576900, "category": "간식비", "description": "9월 정기모임 간식비", "note": ""}, {"row": 97, "seq": 100, "date": "2026-09-05", "income": 0, "expense": 138000, "balance": 1438900, "category": "구장사용료", "description": "9월 정기모임 구장사용료(핑퐁조아, 6,000원*23명)", "note": ""}, {"row": 98, "seq": 101, "date": "2026-09-05", "income": 170000, "expense": 0, "balance": 1608900, "category": "참가비", "description": "9월 정기모임 참가비(5,000원*6명, 비회원 14만원)", "note": ""}, {"row": 99, "seq": 102, "date": "2026-09-16", "income": 0, "expense": 12000, "balance": 1596900, "category": "간식비", "description": "임원 오찬모임(커피, 4명)", "note": ""}, {"row": 100, "seq": 103, "date": "2026-11-06", "income": 931710, "expense": 0, "balance": 2528610, "category": "이월금", "description": "2026년 시도체육대회 잔액 이월금", "note": ""}, {"row": 101, "seq": 104, "date": "2026-11-06", "income": 210150, "expense": 0, "balance": 2738760, "category": "이월금", "description": "2026년 인천광역시장기 탁구대회 이월금", "note": ""}, {"row": 102, "seq": 105, "date": "2026-11-20", "income": 0, "expense": 97170, "balance": 2641590, "category": "참가상품", "description": "11월 월례대회 참가상품(생활용품)", "note": ""}, {"row": 103, "seq": 106, "date": "2026-11-21", "income": 0, "expense": 64000, "balance": 2577590, "category": "구장사용료", "description": "11월 월례대회 구장사용료(라니핑퐁, 8,000원*8명)", "note": ""}, {"row": 104, "seq": 107, "date": "2026-11-20", "income": 0, "expense": 78920, "balance": 2498670, "category": "간식비", "description": "11월 월례대회 간식비(다과류 등)", "note": ""}, {"row": 105, "seq": 108, "date": "2026-11-21", "income": 70000, "expense": 0, "balance": 2568670, "category": "참가비", "description": "11월 월례대회 참가비(7명, 1만원)", "note": ""}, {"row": 106, "seq": 109, "date": "2026-12-08", "income": 720000, "expense": 0, "balance": 3288670, "category": "지원금", "description": "2026년 연말 특별지원금", "note": ""}, {"row": 107, "seq": 110, "date": "2026-12-18", "income": 0, "expense": 644000, "balance": 2644670, "category": "물품구입", "description": "2026년 송년대회 물품 구입", "note": "특별지원금"}, {"row": 108, "seq": 111, "date": "2026-12-18", "income": 0, "expense": 141000, "balance": 2503670, "category": "참가상품", "description": "2026년 송년대회 참가상품", "note": ""}, {"row": 109, "seq": 112, "date": "2026-12-18", "income": 0, "expense": 123240, "balance": 2380430, "category": "간식비", "description": "2026년 송년대회 간식비(김밥,음료,다과)", "note": ""}, {"row": 110, "seq": 113, "date": "2026-12-19", "income": 0, "expense": 160000, "balance": 2220430, "category": "구장사용료", "description": "2026년 송년대회 구장사용료(라니핑퐁, 8,000*20명)", "note": "특별지원금"}, {"row": 111, "seq": 114, "date": "2026-12-19", "income": 150000, "expense": 0, "balance": 2370430, "category": "참가비", "description": "2026년 송년대회 참가비(1만원*15명)", "note": ""}, {"row": 112, "seq": 115, "date": "2026-12-19", "income": 0, "expense": 300000, "balance": 2070430, "category": "점심비", "description": "2026년 송년대회 점심 오찬", "note": ""}]};
+
+    const CATEGORY_COLORS = {
+      '구장사용료': '#1D4ED8',
+      '간식비': '#0EA5E9',
+      '단체복': '#0F766E',
+      '참가상품': '#6366F1',
+      '물품구입': '#F59E0B',
+      '점심비': '#EC4899',
+      '시상금': '#8B5CF6',
+      '축하선물': '#64748B',
+      '연회비': '#94A3B8'
+    };
+
+    const state = {
+      typeFilter: 'all',
+      categoryFilter: 'all',
+      monthFilter: 'all',
+      searchQuery: '',
+      sortOrder: 'desc',
+      visibleCount: 20
+    };
+
+    let donutChart = null;
+    let monthlyChart = null;
+    let toastTimer = null;
+
+    function formatWon(num) {
+      const n = Number(num) || 0;
+      return n.toLocaleString('ko-KR') + '원';
+    }
+
+    function formatShortMan(num) {
+      const n = Number(num) || 0;
+      if (n === 0) return '0';
+      if (Math.abs(n) >= 10000) {
+        const man = n / 10000;
+        return (Number.isInteger(man) ? man.toLocaleString('ko-KR') : man.toFixed(1)) + '만';
+      }
+      return n.toLocaleString('ko-KR');
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.remove('toast-leave');
+      toast.classList.add('toast-enter');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('toast-enter');
+        toast.classList.add('toast-leave');
+      }, 2800);
+    }
+
+    function computeSummaries() {
+      const txs = LEDGER_DATA.transactions;
+      const expenseMap = {};
+      const monthlyMap = {};
+      for (let m = 1; m <= 12; m++) {
+        const key = '2026-' + String(m).padStart(2, '0');
+        monthlyMap[key] = { income: 0, expense: 0 };
+      }
+
+      let expenseCount = 0;
+      let incomeCount = 0;
+
+      txs.forEach((tx, idx) => {
+        if (tx.income > 0) incomeCount++;
+        if (tx.expense > 0) {
+          expenseCount++;
+          expenseMap[tx.category] = (expenseMap[tx.category] || 0) + tx.expense;
+        }
+        // Row 0 is 전년도이월 (2025-01-01), excluded from 2026 monthly flow
+        if (idx > 0) {
+          const ym = tx.date.slice(0, 7);
+          if (monthlyMap[ym]) {
+            monthlyMap[ym].income += tx.income;
+            monthlyMap[ym].expense += tx.expense;
+          }
+        }
+      });
+
+      const expenseItems = Object.entries(expenseMap)
+        .map(([category, amount]) => ({
+          category,
+          amount,
+          ratio: LEDGER_DATA.totalExpense > 0 ? (amount / LEDGER_DATA.totalExpense) * 100 : 0,
+          color: CATEGORY_COLORS[category] || '#3B82F6'
+        }))
+        .sort((a, b) => b.amount - a.amount);
+
+      const monthlySeries = Object.entries(monthlyMap).map(([ym, vals]) => ({
+        ym,
+        label: Number(ym.slice(5)) + '월',
+        income: vals.income,
+        expense: vals.expense
+      }));
+
+      return { expenseItems, monthlySeries, incomeCount, expenseCount };
+    }
+
+    function renderKPIs(summary) {
+      document.getElementById('kpiCarryover').textContent = formatWon(LEDGER_DATA.carryover);
+      document.getElementById('kpiIncome').textContent = formatWon(LEDGER_DATA.totalIncome);
+      document.getElementById('kpiIncomeSub').textContent = '이월포함 ' + formatWon(LEDGER_DATA.totalIncomeInclCarryover);
+      document.getElementById('kpiExpense').textContent = formatWon(LEDGER_DATA.totalExpense);
+      document.getElementById('kpiExpenseSub').textContent = '지출 ' + summary.expenseCount + '건';
+      document.getElementById('kpiBalance').textContent = formatWon(LEDGER_DATA.finalBalance);
+
+      const diff = LEDGER_DATA.finalBalance - LEDGER_DATA.carryover;
+      const diffPrefix = diff >= 0 ? '+' : '';
+      document.getElementById('kpiBalanceDiff').textContent = '전기 대비 ' + diffPrefix + formatWon(diff);
+
+      document.getElementById('donutCenterTotal').textContent = formatWon(LEDGER_DATA.totalExpense);
+      document.getElementById('cntAll').textContent = LEDGER_DATA.transactions.length;
+      document.getElementById('cntIncome').textContent = summary.incomeCount;
+      document.getElementById('cntExpense').textContent = summary.expenseCount;
+    }
+
+    function renderExpenseChart(expenseItems) {
+      const ctx = document.getElementById('expenseDonutChart').getContext('2d');
+      if (donutChart) donutChart.destroy();
+
+      donutChart = new Chart(ctx, {
+        type: 'doughnut',
+        data: {
+          labels: expenseItems.map(item => item.category),
+          datasets: [{
+            data: expenseItems.map(item => item.amount),
+            backgroundColor: expenseItems.map(item => item.color),
+            borderColor: '#FFFFFF',
+            borderWidth: 2,
+            hoverOffset: 6
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: '64%',
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              backgroundColor: '#0F294A',
+              titleFont: { family: 'Pretendard', size: 12, weight: '700' },
+              bodyFont: { family: 'Pretendard', size: 12 },
+              padding: 10,
+              cornerRadius: 10,
+              callbacks: {
+                label: (context) => {
+                  const val = context.raw || 0;
+                  const pct = LEDGER_DATA.totalExpense > 0 ? ((val / LEDGER_DATA.totalExpense) * 100).toFixed(1) : '0.0';
+                  return ' ' + formatWon(val) + ' (' + pct + '%)';
+                }
+              }
+            }
+          },
+          onClick: (_evt, elements) => {
+            if (elements.length > 0) {
+              const idx = elements[0].index;
+              const clickedCategory = expenseItems[idx].category;
+              jumpToCategoryFilter(clickedCategory);
+            }
+          }
+        }
+      });
+
+      const legendEl = document.getElementById('expenseLegendList');
+      legendEl.innerHTML = expenseItems.map(item => `
+        <button type="button" data-legend-cat="${item.category}" class="w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl hover:bg-slate-50 active:bg-blue-50/70 transition text-left">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="w-3 h-3 rounded-full shrink-0" style="background-color:${item.color}"></span>
+            <span class="text-xs font-semibold text-slate-700 truncate">${item.category}</span>
+          </div>
+          <div class="flex items-center gap-2.5 shrink-0 tabular-nums">
+            <span class="text-xs font-bold text-slate-800">${formatWon(item.amount)}</span>
+            <span class="text-[11px] font-semibold text-slate-500 bg-slate-100 px-1.5 py-0.5 rounded-md w-12 text-right">${item.ratio.toFixed(1)}%</span>
+          </div>
+        </button>
+      `).join('');
+
+      legendEl.querySelectorAll('[data-legend-cat]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          jumpToCategoryFilter(btn.getAttribute('data-legend-cat'));
+        });
+      });
+    }
+
+    function jumpToCategoryFilter(category) {
+      state.typeFilter = 'expense';
+      state.categoryFilter = category;
+      state.visibleCount = 20;
+      syncFilterUI();
+      renderTransactions();
+      document.getElementById('ledgerSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      showToast("'" + category + "' 지출 내역으로 필터링했습니다.");
+    }
+
+    function renderMonthlyChart(monthlySeries) {
+      const ctx = document.getElementById('monthlyBarChart').getContext('2d');
+      if (monthlyChart) monthlyChart.destroy();
+
+      monthlyChart = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: monthlySeries.map(m => m.label),
+          datasets: [
+            {
+              label: '수입',
+              data: monthlySeries.map(m => m.income),
+              backgroundColor: '#2563EB',
+              borderRadius: 4,
+              maxBarThickness: 12
+            },
+            {
+              label: '지출',
+              data: monthlySeries.map(m => m.expense),
+              backgroundColor: '#F43F5E',
+              borderRadius: 4,
+              maxBarThickness: 12
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: {
+            mode: 'index',
+            intersect: false
+          },
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              backgroundColor: '#0F294A',
+              titleFont: { family: 'Pretendard', size: 12, weight: '700' },
+              bodyFont: { family: 'Pretendard', size: 12 },
+              padding: 10,
+              cornerRadius: 10,
+              callbacks: {
+                label: (context) => ' ' + context.dataset.label + ': ' + formatWon(context.raw),
+                afterBody: (items) => {
+                  if (items.length >= 2) {
+                    const net = (items[0].raw || 0) - (items[1].raw || 0);
+                    const sign = net >= 0 ? '+' : '';
+                    return '\n 월 순증감: ' + sign + formatWon(net);
+                  }
+                  return '';
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              grid: { display: false },
+              ticks: {
+                font: { family: 'Pretendard', size: 11, weight: '600' },
+                color: '#64748B'
+              }
+            },
+            y: {
+              beginAtZero: true,
+              grid: { color: '#F1F5F9' },
+              border: { display: false },
+              ticks: {
+                font: { family: 'Pretendard', size: 10 },
+                color: '#94A3B8',
+                callback: (val) => formatShortMan(val)
+              }
+            }
+          }
+        }
+      });
+    }
+
+    function populateFilterSelects() {
+      const categories = Array.from(new Set(LEDGER_DATA.transactions.map(t => t.category))).sort((a, b) => a.localeCompare(b, 'ko'));
+      const catSelect = document.getElementById('categoryFilter');
+      categories.forEach(cat => {
+        const opt = document.createElement('option');
+        opt.value = cat;
+        opt.textContent = cat;
+        catSelect.appendChild(opt);
+      });
+
+      const months = Array.from(new Set(LEDGER_DATA.transactions.map(t => t.date.slice(0, 7)))).sort();
+      const monthSelect = document.getElementById('monthFilter');
+      months.forEach(ym => {
+        const opt = document.createElement('option');
+        opt.value = ym;
+        const [y, m] = ym.split('-');
+        opt.textContent = ym === '2025-01' ? '전기 이월 (2025.01)' : y + '년 ' + Number(m) + '월';
+        monthSelect.appendChild(opt);
+      });
+    }
+
+    function syncFilterUI() {
+      document.querySelectorAll('.type-tab').forEach(btn => {
+        const active = btn.getAttribute('data-type') === state.typeFilter;
+        btn.setAttribute('aria-selected', String(active));
+        if (active) {
+          btn.className = 'type-tab py-2 text-xs font-bold rounded-lg transition bg-white text-navy-900 shadow-sm';
+        } else {
+          btn.className = 'type-tab py-2 text-xs font-bold rounded-lg transition text-slate-500 hover:text-slate-700';
+        }
+      });
+      document.getElementById('categoryFilter').value = state.categoryFilter;
+      document.getElementById('monthFilter').value = state.monthFilter;
+      document.getElementById('searchInput').value = state.searchQuery;
+      document.getElementById('sortLabel').textContent = state.sortOrder === 'desc' ? '최신순' : '오래된순';
+
+      const hasActiveFilter = state.typeFilter !== 'all' || state.categoryFilter !== 'all' || state.monthFilter !== 'all' || state.searchQuery.trim() !== '';
+      document.getElementById('btnResetFilters').classList.toggle('hidden', !hasActiveFilter);
+    }
+
+    function getFilteredTransactions() {
+      const q = state.searchQuery.trim().toLowerCase();
+      let list = LEDGER_DATA.transactions.filter(tx => {
+        if (state.typeFilter === 'income' && tx.income <= 0) return false;
+        if (state.typeFilter === 'expense' && tx.expense <= 0) return false;
+        if (state.categoryFilter !== 'all' && tx.category !== state.categoryFilter) return false;
+        if (state.monthFilter !== 'all' && tx.date.slice(0, 7) !== state.monthFilter) return false;
+        if (q) {
+          const hay = (tx.description + ' ' + tx.category + ' ' + tx.note + ' ' + tx.date).toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      list = list.slice().sort((a, b) => {
+        return state.sortOrder === 'desc' ? b.row - a.row : a.row - b.row;
+      });
+
+      return list;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderTransactions() {
+      const list = getFilteredTransactions();
+      const totalInc = list.reduce((acc, t) => acc + t.income, 0);
+      const totalExp = list.reduce((acc, t) => acc + t.expense, 0);
+
+      document.getElementById('filteredCount').textContent = list.length.toLocaleString('ko-KR');
+      document.getElementById('filteredIncome').textContent = formatWon(totalInc);
+      document.getElementById('filteredExpense').textContent = formatWon(totalExp);
+
+      const container = document.getElementById('transactionList');
+      if (list.length === 0) {
+        container.innerHTML = `
+          <div class="py-10 text-center rounded-xl bg-slate-50 border border-dashed border-slate-200">
+            <p class="text-sm font-semibold text-slate-600">조건에 맞는 거래 내역이 없습니다.</p>
+            <p class="text-xs text-slate-400 mt-1">검색어나 필터 조건을 변경해 보세요.</p>
+          </div>
+        `;
+        document.getElementById('paginationControls').classList.add('hidden');
+        return;
+      }
+
+      const visible = list.slice(0, state.visibleCount);
+      container.innerHTML = visible.map(tx => {
+        const isIncome = tx.income > 0;
+        const amountStr = (isIncome ? '+' : '-') + formatWon(isIncome ? tx.income : tx.expense);
+        const amountColor = isIncome ? 'text-blue-600' : 'text-rose-600';
+        const badgeBg = isIncome ? 'bg-blue-50 text-blue-700 border-blue-100' : 'bg-slate-100 text-slate-700 border-slate-200/70';
+        const noteHtml = tx.note
+          ? `<span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-semibold bg-amber-50 text-amber-700 border border-amber-200/70">${escapeHtml(tx.note)}</span>`
+          : '';
+
+        return `
+          <article class="rounded-xl border border-slate-200/80 bg-white p-3.5 hover:border-blue-200 transition">
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="text-[11px] font-semibold text-slate-400 tabular-nums">${escapeHtml(tx.date)}</span>
+                <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-bold border ${badgeBg}">${escapeHtml(tx.category)}</span>
+                ${noteHtml}
+              </div>
+              <span class="text-[10px] font-medium text-slate-400 tabular-nums">#${tx.seq}</span>
+            </div>
+            <div class="flex items-end justify-between gap-3">
+              <p class="text-[13px] sm:text-sm font-semibold text-slate-800 leading-snug break-keep flex-1">${escapeHtml(tx.description)}</p>
+              <div class="text-right shrink-0 tabular-nums">
+                <p class="text-sm sm:text-[15px] font-extrabold ${amountColor}">${amountStr}</p>
+                <p class="text-[11px] font-medium text-slate-400 mt-0.5">잔액 ${formatWon(tx.balance)}</p>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      const remaining = list.length - visible.length;
+      const pagEl = document.getElementById('paginationControls');
+      if (remaining > 0) {
+        pagEl.classList.remove('hidden');
+        document.getElementById('btnLoadMore').textContent = '더보기 (' + remaining + '건 남음)';
+      } else {
+        pagEl.classList.add('hidden');
+      }
+    }
+
+    function bindEvents() {
+      document.querySelectorAll('.type-tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.typeFilter = btn.getAttribute('data-type');
+          state.visibleCount = 20;
+          syncFilterUI();
+          renderTransactions();
+        });
+      });
+
+      document.getElementById('categoryFilter').addEventListener('change', (e) => {
+        state.categoryFilter = e.target.value;
+        state.visibleCount = 20;
+        syncFilterUI();
+        renderTransactions();
+      });
+
+      document.getElementById('monthFilter').addEventListener('change', (e) => {
+        state.monthFilter = e.target.value;
+        state.visibleCount = 20;
+        syncFilterUI();
+        renderTransactions();
+      });
+
+      document.getElementById('searchInput').addEventListener('input', (e) => {
+        state.searchQuery = e.target.value;
+        state.visibleCount = 20;
+        syncFilterUI();
+        renderTransactions();
+      });
+
+      document.getElementById('btnResetFilters').addEventListener('click', () => {
+        state.typeFilter = 'all';
+        state.categoryFilter = 'all';
+        state.monthFilter = 'all';
+        state.searchQuery = '';
+        state.visibleCount = 20;
+        syncFilterUI();
+        renderTransactions();
+      });
+
+      document.getElementById('btnSortToggle').addEventListener('click', () => {
+        state.sortOrder = state.sortOrder === 'desc' ? 'asc' : 'desc';
+        syncFilterUI();
+        renderTransactions();
+      });
+
+      document.getElementById('btnLoadMore').addEventListener('click', () => {
+        state.visibleCount += 25;
+        renderTransactions();
+      });
+
+      document.getElementById('btnShowAll').addEventListener('click', () => {
+        state.visibleCount = LEDGER_DATA.transactions.length;
+        renderTransactions();
+      });
+
+    }
+
+    function init() {
+      const summary = computeSummaries();
+      renderKPIs(summary);
+      renderExpenseChart(summary.expenseItems);
+      renderMonthlyChart(summary.monthlySeries);
+      populateFilterSelects();
+      bindEvents();
+      syncFilterUI();
+      renderTransactions();
+    }
+
+    window.addEventListener('DOMContentLoaded', init);
+  </script>
+</body>
+</html>
