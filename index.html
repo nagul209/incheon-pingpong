@@ -540,6 +540,11 @@
             <p class="text-[11px] opacity-80 font-medium mt-0.5">토요리그 통합 관리 시스템</p>
         </div>
         <div class="flex items-center gap-2">
+            <button onclick="openAiChatModal()" id="btn-ai-chat-open" title="AI 사진·채팅 결과 자동입력"
+                class="admin-only bg-emerald-400/95 hover:bg-emerald-300 text-slate-900 px-3 h-9 rounded-full transition flex items-center gap-1.5 shadow-md border border-emerald-200 btn-press text-xs font-extrabold whitespace-nowrap">
+                <span>🤖</span>
+                <span>AI 자동입력</span>
+            </button>
             <button onclick="toggleViewMode()" id="btn-view-toggle" title="컴퓨터(PC) 모드 / 모바일 모드 전환"
                 class="bg-white/20 hover:bg-white/30 text-white backdrop-blur-sm px-3 h-9 rounded-full transition flex items-center gap-1.5 shadow-inner border border-white/20 btn-press text-xs font-extrabold whitespace-nowrap">
                 <span id="view-toggle-icon">💻</span>
@@ -631,6 +636,9 @@
                         <button onclick="openSelector('opPlanned', '참가예정자 선택', false)"
                             class="text-[11px] bg-emerald-600 text-white px-3 py-2 rounded-lg font-bold shadow-md btn-press">명단
                             선택</button>
+                        <button onclick="printPlannedChecklist()"
+                            class="text-[11px] bg-slate-800 text-white px-3 py-2 rounded-lg font-bold shadow-md btn-press">🖨️
+                            A4 체크표</button>
                         <button onclick="copyPlannedToOperationAttend()"
                             class="text-[11px] bg-indigo-600 text-white px-3 py-2 rounded-lg font-bold shadow-md btn-press">참석자로
                             복사</button>
@@ -964,6 +972,9 @@
                 <button onclick="openInputStep2()"
                     class="w-full bg-gradient-to-r from-indigo-500 to-violet-500 text-white py-4 rounded-xl font-bold shadow-lg shadow-indigo-200 hover:shadow-xl transition-all btn-press text-lg">다음
                     단계로 이동 👉</button>
+                <button type="button" onclick="openAiChatModal()"
+                    class="w-full mt-3 bg-gradient-to-r from-emerald-500 to-teal-600 text-white py-3.5 rounded-xl font-extrabold shadow-md hover:shadow-lg transition-all btn-press text-sm flex items-center justify-center gap-2">🤖
+                    사진·채팅으로 경기 결과 자동 입력하기</button>
             </div>
 
             <div id="input-step-2"
@@ -1005,7 +1016,7 @@
                         </div>
 
                         <!-- 결과 불러오기 버튼 추가 -->
-                        <div class="grid grid-cols-2 gap-2 mb-4">
+                        <div class="grid grid-cols-2 gap-2">
                             <button onclick="loadPreliminaryResults()"
                                 class="bg-indigo-600 text-white py-2.5 rounded-xl text-[11px] font-black shadow-md btn-press border border-indigo-700">📥
                                 예선 결과 불러오기</button>
@@ -1013,6 +1024,9 @@
                                 class="bg-rose-600 text-white py-2.5 rounded-xl text-[11px] font-black shadow-md btn-press border border-rose-700">🏆
                                 본선 결과 불러오기</button>
                         </div>
+                        <button type="button" onclick="openAiChatModal()"
+                            class="w-full bg-gradient-to-r from-emerald-500 to-teal-600 text-white py-3 rounded-xl text-xs font-extrabold shadow-md btn-press border border-emerald-600 flex items-center justify-center gap-1.5">🤖
+                            AI 사진·채팅으로 결과 자동 채우기</button>
                     </div>
 
                     <div class="pc-input-right space-y-4">
@@ -1206,8 +1220,13 @@
 
                     <div
                         class="bg-gradient-to-br from-yellow-50 to-orange-50 p-4 border rounded-2xl border-yellow-200/60 shadow-[0_4px_20px_rgba(250,204,21,0.15)] mb-6">
-                        <h3 class="font-extrabold text-sm text-yellow-800 mb-3 flex items-center gap-2"><span
-                                class="text-lg">🎉</span> 이벤트전</h3>
+                        <div class="flex justify-between items-center mb-3 gap-2">
+                            <h3 class="font-extrabold text-sm text-yellow-800 flex items-center gap-2"><span
+                                    class="text-lg">🎉</span> 이벤트전</h3>
+                            <button type="button" onclick="openEventTeamModal()"
+                                class="text-[11px] bg-amber-500 hover:bg-amber-600 text-white px-2.5 py-1 rounded-lg font-extrabold shadow-sm btn-press whitespace-nowrap">⚡
+                                2팀전 간편입력</button>
+                        </div>
                         <div class="flex items-center gap-3">
                             <div
                                 class="w-10 h-10 rounded-xl bg-white flex justify-center items-center font-black text-yellow-600 shadow-sm">
@@ -1894,6 +1913,221 @@
         </div>
     </div>
 
+    <!-- 🎉 이벤트 2팀전 간편입력 모달 -->
+    <div id="event-team-modal"
+        class="hidden fixed inset-0 bg-black/60 backdrop-blur-sm z-[120] flex justify-center items-center p-3 sm:p-5 animate-fade-in"
+        onclick="if(event.target === this) closeEventTeamModal()">
+        <div class="bg-white w-full max-w-2xl rounded-2xl shadow-2xl flex flex-col max-h-[90vh] overflow-hidden">
+            <div class="px-5 py-4 border-b border-amber-100 bg-gradient-to-r from-amber-50 to-orange-50 flex justify-between items-center shrink-0">
+                <div>
+                    <h3 class="font-extrabold text-lg text-amber-900">🎉 이벤트 2팀전 간편입력</h3>
+                    <p class="text-[11px] text-amber-700 font-medium">참석자를 A팀/B팀으로 나눈 뒤 승리 팀 버튼을 누르면 바로 반영됩니다.</p>
+                </div>
+                <button type="button" onclick="closeEventTeamModal()"
+                    class="text-slate-400 hover:text-slate-600 text-2xl font-bold btn-press">&times;</button>
+            </div>
+            <div class="p-4 flex-1 overflow-y-auto bg-slate-50/70 space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2 bg-white p-3 rounded-xl border border-slate-200">
+                    <div class="flex items-center gap-2 text-xs font-bold text-slate-600">
+                        <span>반영 위치:</span>
+                        <select id="event-team-target"
+                            class="border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs font-extrabold text-indigo-700 bg-slate-50 outline-none">
+                            <option value="ev1" selected>🎉 이벤트전 우승 (승팀 → ev1)</option>
+                            <option value="tm12">🤝 단체전 1·2등 (승팀 → 1등, 패팀 → 2등)</option>
+                        </select>
+                    </div>
+                    <div class="flex gap-1.5">
+                        <button type="button" onclick="autoBalanceEventTeams()"
+                            class="text-xs bg-indigo-600 hover:bg-indigo-700 text-white px-3 py-1.5 rounded-lg font-extrabold btn-press">🤖 부수 밸런스 배정</button>
+                        <button type="button" onclick="resetEventTeams()"
+                            class="text-xs bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-1.5 rounded-lg font-bold btn-press">초기화</button>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div class="bg-blue-50/70 border border-blue-200 rounded-xl p-3">
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="font-extrabold text-sm text-blue-800">🔵 A팀 (청팀)</span>
+                            <span id="event-team-a-count" class="text-xs font-extrabold bg-blue-100 text-blue-700 px-2 py-0.5 rounded-full">0명</span>
+                        </div>
+                        <div id="event-team-a-list" class="flex flex-wrap gap-1.5 min-h-[44px]"></div>
+                    </div>
+                    <div class="bg-rose-50/70 border border-rose-200 rounded-xl p-3">
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="font-extrabold text-sm text-rose-800">🔴 B팀 (홍팀)</span>
+                            <span id="event-team-b-count" class="text-xs font-extrabold bg-rose-100 text-rose-700 px-2 py-0.5 rounded-full">0명</span>
+                        </div>
+                        <div id="event-team-b-list" class="flex flex-wrap gap-1.5 min-h-[44px]"></div>
+                    </div>
+                </div>
+                <div class="bg-white border border-slate-200 rounded-xl p-3">
+                    <div class="flex justify-between items-center mb-2">
+                        <span class="text-xs font-extrabold text-slate-600">참석자 클릭 배정 (클릭할 때마다 미배정 → A팀 → B팀 순환)</span>
+                        <span id="event-team-pool-count" class="text-[11px] font-bold text-slate-400">0명</span>
+                    </div>
+                    <div id="event-team-pool" class="grid grid-cols-3 sm:grid-cols-4 gap-2"></div>
+                </div>
+            </div>
+            <div class="p-4 border-t border-slate-200 bg-white grid grid-cols-2 gap-3 shrink-0">
+                <button type="button" onclick="applyEventTeamWinner('A')"
+                    class="bg-blue-600 hover:bg-blue-700 text-white py-3.5 rounded-xl font-extrabold shadow-md btn-press text-sm">🏆 A팀 (청팀) 승리 적용</button>
+                <button type="button" onclick="applyEventTeamWinner('B')"
+                    class="bg-rose-600 hover:bg-rose-700 text-white py-3.5 rounded-xl font-extrabold shadow-md btn-press text-sm">🏆 B팀 (홍팀) 승리 적용</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 🤖 앱 내장 AI 사진·채팅 결과 자동입력 모달 -->
+    <div id="ai-chat-modal"
+        class="hidden fixed inset-0 bg-black/65 backdrop-blur-sm z-[130] flex justify-center items-center p-2 sm:p-5 animate-fade-in"
+        onclick="if(event.target === this) closeAiChatModal()">
+        <div class="bg-white w-full max-w-5xl rounded-2xl shadow-2xl flex flex-col max-h-[92vh] overflow-hidden">
+            <div class="px-5 py-3.5 border-b border-slate-200 bg-gradient-to-r from-emerald-600 to-teal-600 text-white flex justify-between items-center shrink-0">
+                <div>
+                    <h3 class="font-extrabold text-base sm:text-lg flex items-center gap-2"><span>🤖</span> AI 사진·채팅 경기결과 자동입력</h3>
+                    <p class="text-[11px] text-emerald-100 font-medium">예선(복수 조)·본선·상/하위 토너먼트·복식·이벤트전·출석체크표 사진을 올리고 대화로 결과를 정리하세요.</p>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button type="button" onclick="resetAiChat()"
+                        class="text-xs bg-white/15 hover:bg-white/25 text-white px-2.5 py-1.5 rounded-lg font-bold border border-white/20 btn-press">새 대화</button>
+                    <button type="button" onclick="closeAiChatModal()"
+                        class="text-white/80 hover:text-white text-2xl font-bold leading-none px-1 btn-press">&times;</button>
+                </div>
+            </div>
+
+            <div class="flex-1 overflow-y-auto md:overflow-hidden grid grid-cols-1 md:grid-cols-[1.15fr_0.85fr] min-h-0 bg-slate-50">
+                <!-- 좌측: 채팅 & 다중 사진 업로드 -->
+                <div class="flex flex-col min-h-[420px] md:min-h-0 md:h-full border-b md:border-b-0 md:border-r border-slate-200 bg-white">
+                    <div class="px-3.5 py-2 border-b border-slate-100 bg-slate-50 flex items-center gap-1.5 overflow-x-auto shrink-0">
+                        <span class="text-[11px] font-extrabold text-slate-500 shrink-0 mr-1">유형:</span>
+                        <button type="button" data-ai-mode="auto" onclick="setAiChatMode('auto')" class="ai-mode-chip px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-emerald-600 text-white shrink-0">✨ 자동판별</button>
+                        <button type="button" data-ai-mode="prelim" onclick="setAiChatMode('prelim')" class="ai-mode-chip px-2.5 py-1 rounded-full text-[11px] font-bold bg-white text-slate-600 border border-slate-200 shrink-0">📝 예선(복수조)</button>
+                        <button type="button" data-ai-mode="tournament" onclick="setAiChatMode('tournament')" class="ai-mode-chip px-2.5 py-1 rounded-full text-[11px] font-bold bg-white text-slate-600 border border-slate-200 shrink-0">⚔️ 본선·상/하위</button>
+                        <button type="button" data-ai-mode="doubles" onclick="setAiChatMode('doubles')" class="ai-mode-chip px-2.5 py-1 rounded-full text-[11px] font-bold bg-white text-slate-600 border border-slate-200 shrink-0">👥 복식</button>
+                        <button type="button" data-ai-mode="event" onclick="setAiChatMode('event')" class="ai-mode-chip px-2.5 py-1 rounded-full text-[11px] font-bold bg-white text-slate-600 border border-slate-200 shrink-0">🎉 이벤트 2팀전</button>
+                        <button type="button" data-ai-mode="checklist" onclick="setAiChatMode('checklist')" class="ai-mode-chip px-2.5 py-1 rounded-full text-[11px] font-bold bg-white text-slate-600 border border-slate-200 shrink-0">📋 출석·불성실</button>
+                    </div>
+
+                    <div id="ai-chat-messages" class="flex-1 overflow-y-auto p-4 space-y-3 bg-slate-50/60">
+                        <div class="bg-white border border-emerald-100 rounded-2xl p-3.5 text-xs text-slate-700 leading-relaxed shadow-sm">
+                            <p class="font-extrabold text-emerald-700 mb-1">👋 안녕하세요! 토요리그 결과 입력 AI 도우미입니다.</p>
+                            <p>아래 <b>📷 사진 첨부</b> 버튼으로 대진표/토너먼트/출석체크표 사진을 <b>여러 장 한꺼번에</b> 올리고 메시지를 보내주세요. 등록된 회원 명단과 자동으로 대조해 오른쪽 검수표에 정리해 드립니다.</p>
+                            <p class="text-[11px] text-slate-400 mt-1.5">예: "1조, 2조 예선표랑 상위/하위 토너먼트 사진이야. 홍길동은 지각해서 불성실 체크해줘."</p>
+                        </div>
+                    </div>
+
+                    <!-- 첨부 사진 썸네일 미리보기 -->
+                    <div id="ai-chat-attachments" class="hidden px-3.5 py-2 border-t border-slate-100 bg-emerald-50/50 flex items-center gap-2 overflow-x-auto shrink-0"></div>
+
+                    <!-- 입력 영역 -->
+                    <div class="p-3 border-t border-slate-200 bg-white shrink-0">
+                        <div class="flex items-end gap-2">
+                            <button type="button" onclick="document.getElementById('ai-chat-file-input').click()"
+                                class="h-11 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold text-xs flex items-center gap-1 shrink-0 border border-slate-200 btn-press" title="사진 여러 장 첨부 가능">
+                                <span>📷</span><span class="hidden sm:inline">사진</span>
+                            </button>
+                            <input type="file" id="ai-chat-file-input" accept="image/*" multiple class="hidden" onchange="handleAiChatFiles(event)">
+                            <textarea id="ai-chat-input" rows="2"
+                                onkeydown="if(event.key==='Enter' && !event.shiftKey){ event.preventDefault(); sendAiChatMessage(); }"
+                                placeholder="사진을 첨부하거나 결과/수정사항을 입력하세요 (Enter 전송, Shift+Enter 줄바꿈)"
+                                class="flex-1 border border-slate-200 rounded-xl px-3 py-2 text-xs font-medium text-slate-800 outline-none focus:ring-2 focus:ring-emerald-400 resize-none bg-slate-50"></textarea>
+                            <button type="button" id="btn-ai-chat-send" onclick="sendAiChatMessage()"
+                                class="h-11 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs shadow-md shrink-0 btn-press">전송</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 우측: AI 추출 결과 검수·수정 미리보기 카드 -->
+                <div class="flex flex-col md:h-full md:overflow-hidden bg-slate-50">
+                    <div class="px-4 py-2.5 border-b border-slate-200 bg-white flex justify-between items-center shrink-0">
+                        <div>
+                            <h4 class="font-extrabold text-sm text-slate-800">📋 인식 결과 검수·수정</h4>
+                            <p class="text-[10px] text-slate-400 font-bold">이름은 쉼표(,)로 구분해 직접 수정할 수 있습니다.</p>
+                        </div>
+                        <select id="ai-apply-mode" class="text-[11px] font-extrabold border border-slate-200 rounded-lg px-2 py-1 bg-slate-50 text-indigo-700 outline-none">
+                            <option value="merge" selected>기존 입력에 병합</option>
+                            <option value="replace">전체 덮어쓰기</option>
+                        </select>
+                    </div>
+
+                    <div id="ai-preview-container" class="flex-1 overflow-y-auto p-4 space-y-2.5 text-xs">
+                        <div id="ai-preview-empty" class="text-center py-10 text-slate-400 font-bold">
+                            <div class="text-3xl mb-2">📝</div>
+                            <p>왼쪽에서 사진이나 결과를 보내면<br>여기에 자동 인식된 검수표가 표시됩니다.</p>
+                        </div>
+                        <div id="ai-preview-form" class="hidden space-y-2.5">
+                            <div id="ai-preview-warnings" class="hidden bg-amber-50 border border-amber-200 text-amber-800 rounded-xl p-2.5 text-[11px] font-bold"></div>
+                            <div id="ai-preview-unmatched" class="hidden bg-rose-50 border border-rose-200 text-rose-700 rounded-xl p-2.5 text-[11px] font-bold"></div>
+                            <div class="bg-white p-2.5 rounded-xl border border-slate-200">
+                                <label class="block text-[11px] font-extrabold text-indigo-700 mb-1">✅ 참석자</label>
+                                <input type="text" id="ai-f-attend" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs font-bold">
+                            </div>
+                            <div class="bg-white p-2.5 rounded-xl border border-slate-200">
+                                <label class="block text-[11px] font-extrabold text-rose-600 mb-1">🚨 불성실자</label>
+                                <input type="text" id="ai-f-lazy" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs font-bold">
+                            </div>
+                            <div class="bg-white p-2.5 rounded-xl border border-slate-200 space-y-1.5">
+                                <div class="text-[11px] font-extrabold text-slate-700">🏅 개인 리그전 (1 / 2 / 3등)</div>
+                                <input type="text" id="ai-f-lg1" placeholder="1등 (예: 홍길동, 김철수)" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1 text-xs">
+                                <input type="text" id="ai-f-lg2" placeholder="2등" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1 text-xs">
+                                <input type="text" id="ai-f-lg3" placeholder="3등" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1 text-xs">
+                            </div>
+                            <div class="bg-white p-2.5 rounded-xl border border-slate-200 space-y-1.5">
+                                <div class="text-[11px] font-extrabold text-slate-700">🏆 기본 토너먼트 (1 / 2 / 3등)</div>
+                                <input type="text" id="ai-f-tn1" placeholder="1등" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1 text-xs">
+                                <input type="text" id="ai-f-tn2" placeholder="2등" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1 text-xs">
+                                <input type="text" id="ai-f-tn3" placeholder="3등" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1 text-xs">
+                            </div>
+                            <div class="grid grid-cols-2 gap-2">
+                                <div class="bg-white p-2.5 rounded-xl border border-slate-200 space-y-1.5">
+                                    <div class="text-[11px] font-extrabold text-indigo-700">🥇 상위 토너먼트</div>
+                                    <input type="text" id="ai-f-utn1" placeholder="1등" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-2 py-1 text-xs">
+                                    <input type="text" id="ai-f-utn2" placeholder="2등" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-2 py-1 text-xs">
+                                    <input type="text" id="ai-f-utn3" placeholder="3등" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-2 py-1 text-xs">
+                                </div>
+                                <div class="bg-white p-2.5 rounded-xl border border-slate-200 space-y-1.5">
+                                    <div class="text-[11px] font-extrabold text-amber-700">🥈 하위 토너먼트</div>
+                                    <input type="text" id="ai-f-ltn1" placeholder="1등" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-2 py-1 text-xs">
+                                    <input type="text" id="ai-f-ltn2" placeholder="2등" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-2 py-1 text-xs">
+                                    <input type="text" id="ai-f-ltn3" placeholder="3등" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-2 py-1 text-xs">
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-2 gap-2">
+                                <div class="bg-white p-2.5 rounded-xl border border-slate-200 space-y-1.5">
+                                    <div class="text-[11px] font-extrabold text-teal-700">👥 복식전 (1~3등)</div>
+                                    <input type="text" id="ai-f-db1" placeholder="1등 페어" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-2 py-1 text-xs">
+                                    <input type="text" id="ai-f-db2" placeholder="2등 페어" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-2 py-1 text-xs">
+                                    <input type="text" id="ai-f-db3" placeholder="3등 페어" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-2 py-1 text-xs">
+                                </div>
+                                <div class="bg-white p-2.5 rounded-xl border border-slate-200 space-y-1.5">
+                                    <div class="text-[11px] font-extrabold text-slate-700">🤝 단체전 / 🎉 이벤트</div>
+                                    <input type="text" id="ai-f-tm1" placeholder="단체 1등" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-2 py-1 text-xs">
+                                    <input type="text" id="ai-f-tm2" placeholder="단체 2등" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-2 py-1 text-xs">
+                                    <input type="text" id="ai-f-ev1" placeholder="이벤트 우승" class="w-full bg-yellow-50 border border-yellow-200 rounded-lg px-2 py-1 text-xs font-bold">
+                                </div>
+                            </div>
+                            <div class="bg-indigo-50 p-2.5 rounded-xl border border-indigo-200">
+                                <div class="flex justify-between items-center mb-1">
+                                    <span class="text-[11px] font-extrabold text-indigo-800">📈 추출된 레이팅 개별 경기</span>
+                                    <label class="text-[11px] font-bold text-indigo-700 flex items-center gap-1 cursor-pointer">
+                                        <input type="checkbox" id="ai-apply-rated" checked class="accent-indigo-600"> 함께 반영 (<span id="ai-f-rated-count">0</span>경기)
+                                    </label>
+                                </div>
+                                <div id="ai-f-rated-preview" class="text-[11px] text-indigo-900/80 max-h-28 overflow-y-auto space-y-0.5"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="p-3 border-t border-slate-200 bg-white shrink-0">
+                        <button type="button" id="btn-ai-apply-form" onclick="applyAiPreviewToForm()" disabled
+                            class="w-full bg-gradient-to-r from-indigo-600 to-violet-600 disabled:from-slate-300 disabled:to-slate-300 text-white py-3 rounded-xl font-extrabold text-sm shadow-md btn-press transition">
+                            ✅ 입력 화면에 자동 채우기
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <div id="gemini-loading-overlay"
         class="hidden fixed inset-0 bg-black/80 backdrop-blur-sm z-[200] flex flex-col justify-center items-center p-4">
         <div class="text-6xl animate-bounce mb-4 text-white">📷</div>
@@ -2090,6 +2324,8 @@
         document.addEventListener('keydown', function (e) {
             if (e.key === 'Escape') {
                 const modalClosers = [
+                    ['ai-chat-modal', () => typeof closeAiChatModal === 'function' && closeAiChatModal()],
+                    ['event-team-modal', () => typeof closeEventTeamModal === 'function' && closeEventTeamModal()],
                     ['winner-selector-modal', () => typeof closeWinnerSelector === 'function' && closeWinnerSelector()],
                     ['history-date-modal', () => typeof closeHistoryDateModal === 'function' && closeHistoryDateModal()],
                     ['member-selector-modal', () => typeof closeSelector === 'function' && closeSelector()],
@@ -5430,6 +5666,139 @@
             saveDataToStorage();
         }
 
+        function printPlannedChecklist() {
+            const list = (formState.opPlanned && formState.opPlanned.length > 0)
+                ? formState.opPlanned
+                : (formState.opAttend && formState.opAttend.length > 0 ? formState.opAttend : []);
+
+            if (list.length === 0) {
+                alert('먼저 [참가예정 명단] 또는 [오늘 경기 참석자 명단]을 선택해 주세요.');
+                return;
+            }
+
+            const dateEl = document.getElementById('match-date');
+            const typeEl = document.getElementById('match-type');
+            const todayStr = (dateEl && dateEl.value) ? dateEl.value : new Date().toISOString().slice(0, 10);
+            const matchTypeStr = (typeEl && typeEl.value) ? typeEl.value : '토요리그';
+
+            const rows = list.map((name, idx) => {
+                const m = getOperationPlannedMember(name) || members.find(x => x.name === name);
+                const checks = (formState.opParticipantChecks && formState.opParticipantChecks[name]) || { sincere: false, fee: false };
+                const isNonMember = m && m.type === '비회원';
+                return {
+                    no: idx + 1,
+                    affiliation: m ? (m.affiliation || '-') : '-',
+                    dept: m ? (m.dept || '') : '',
+                    name,
+                    handicap: m && m.handicap ? `${m.handicap}부` : '-',
+                    type: m ? (m.type || '-') : '-',
+                    fee: checks.fee ? '☑' : '☐',
+                    sincere: isNonMember ? '제외' : (checks.sincere ? '☑' : '☐')
+                };
+            });
+
+            const countByType = rows.reduce((acc, r) => {
+                acc[r.type] = (acc[r.type] || 0) + 1;
+                return acc;
+            }, {});
+            const typeSummary = Object.entries(countByType).map(([k, v]) => `${k} ${v}명`).join(' · ');
+
+            const useTwoCols = rows.length > 24;
+            const buildTable = (items) => `
+                <table>
+                    <thead>
+                        <tr>
+                            <th style="width:28px;">No</th>
+                            <th style="width:52px;">구분</th>
+                            <th>이름 (부수)</th>
+                            <th style="width:46px;">등급</th>
+                            <th style="width:42px;">참가비</th>
+                            <th style="width:42px;">성실</th>
+                            <th style="width:68px;">비고</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${items.map(r => `
+                            <tr>
+                                <td class="c">${r.no}</td>
+                                <td class="c">${escapeHTML(r.affiliation)}</td>
+                                <td class="name-cell"><strong>${escapeHTML(r.name)}</strong> <span class="hc">${escapeHTML(r.handicap)}</span></td>
+                                <td class="c sub">${escapeHTML(r.type)}</td>
+                                <td class="c chk">${r.fee}</td>
+                                <td class="c chk">${r.sincere}</td>
+                                <td></td>
+                            </tr>
+                        `).join('')}
+                    </tbody>
+                </table>
+            `;
+
+            let tablesHtml = '';
+            if (useTwoCols) {
+                const mid = Math.ceil(rows.length / 2);
+                tablesHtml = `<div class="two-col">${buildTable(rows.slice(0, mid))}${buildTable(rows.slice(mid))}</div>`;
+            } else {
+                tablesHtml = buildTable(rows);
+            }
+
+            const printWin = window.open('', '_blank', 'width=900,height=1100');
+            if (!printWin) {
+                alert('팝업이 차단되어 인쇄 창을 열 수 없습니다. 팝업 차단을 해제해 주세요.');
+                return;
+            }
+
+            printWin.document.write(`<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>현장 출석·참가비 체크표 (${todayStr})</title>
+<style>
+    @page { size: A4 portrait; margin: 10mm; }
+    * { box-sizing: border-box; }
+    body { font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif; color: #0f172a; margin: 0; padding: 0; font-size: ${useTwoCols ? '10.5px' : '12px'}; }
+    .header { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 2.5px solid #1e293b; padding-bottom: 6px; margin-bottom: 8px; }
+    .title { font-size: 18px; font-weight: 900; letter-spacing: -0.5px; }
+    .meta { font-size: 11px; color: #334155; text-align: right; line-height: 1.4; }
+    .summary-bar { display: flex; justify-content: space-between; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 6px; padding: 5px 10px; margin-bottom: 8px; font-size: 11px; font-weight: 700; }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: start; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { border: 1px solid #94a3b8; padding: ${useTwoCols ? '3.5px 4px' : '5.5px 6px'}; }
+    th { background: #e2e8f0; font-weight: 800; text-align: center; font-size: ${useTwoCols ? '10px' : '11px'}; }
+    .c { text-align: center; }
+    .name-cell { white-space: nowrap; }
+    .hc { font-size: 0.9em; color: #1d4ed8; font-weight: 700; }
+    .sub { font-size: 0.9em; color: #475569; }
+    .chk { font-size: 14px; font-weight: 700; }
+    .footer { margin-top: 10px; display: grid; grid-template-columns: 1fr 1fr 1.4fr; gap: 8px; }
+    .fbox { border: 1px solid #94a3b8; border-radius: 6px; padding: 7px 9px; min-height: 46px; font-size: 11px; }
+    .fbox b { display: block; color: #334155; margin-bottom: 4px; font-size: 10.5px; }
+    .no-print { text-align: right; margin-bottom: 8px; }
+    .no-print button { background: #1e293b; color: #fff; border: 0; padding: 6px 14px; border-radius: 6px; font-weight: 700; cursor: pointer; }
+    @media print { .no-print { display: none; } }
+</style>
+</head>
+<body>
+    <div class="no-print"><button onclick="window.print()">🖨️ A4 인쇄하기</button></div>
+    <div class="header">
+        <div class="title">🏓 인천시 탁구동호회 토요리그 현장 체크표</div>
+        <div class="meta"><b>일자:</b> ${escapeHTML(todayStr)} &nbsp;|&nbsp; <b>구분:</b> ${escapeHTML(matchTypeStr)}</div>
+    </div>
+    <div class="summary-bar">
+        <span>총 참가예정: ${rows.length}명 (${escapeHTML(typeSummary)})</span>
+        <span>※ 참가비 납부 및 성실(지각·조퇴 여부) 확인 후 체크</span>
+    </div>
+    ${tablesHtml}
+    <div class="footer">
+        <div class="fbox"><b>실제 참석 / 불성실 인원</b>참석: ______명 &nbsp;/&nbsp; 불성실: ______명</div>
+        <div class="fbox"><b>참가비 수납 합계</b>현금/계좌: ________________ 원</div>
+        <div class="fbox"><b>현장 특이사항 / 추가 참석자 메모</b></div>
+    </div>
+    <script>window.onload = function(){ setTimeout(function(){ window.print(); }, 250); };<\/script>
+</body>
+</html>`);
+            printWin.document.close();
+        }
+
         function copyPlannedToOperationAttend() {
             if (!isAdmin) return;
             const planned = formState.opPlanned || [];
@@ -7804,6 +8173,544 @@ function renderMembersList() {
             overlay.appendChild(img);
             overlay.appendChild(closeBtn);
             document.body.appendChild(overlay);
+        }
+
+        // ==============================================================================
+        // 🎉 이벤트 2팀전 간편입력 로직
+        // ==============================================================================
+        let eventTeamState = { pool: [], assignments: {} };
+
+        function openEventTeamModal() {
+            const baseList = (formState.attend && formState.attend.length > 0)
+                ? [...formState.attend]
+                : (formState.opAttend && formState.opAttend.length > 0)
+                    ? [...formState.opAttend]
+                    : members.filter(m => m.status === 'active').map(m => m.name);
+
+            if (baseList.length === 0) {
+                alert('먼저 오늘 참석자를 선택하거나 회원을 등록해 주세요.');
+                return;
+            }
+            eventTeamState.pool = [...new Set(baseList)];
+            // 기존 배정이 유지 가능한 인원은 유지
+            const nextAssign = {};
+            eventTeamState.pool.forEach(name => {
+                if (eventTeamState.assignments[name]) nextAssign[name] = eventTeamState.assignments[name];
+            });
+            eventTeamState.assignments = nextAssign;
+            renderEventTeamModal();
+            document.getElementById('event-team-modal').classList.remove('hidden');
+        }
+
+        function closeEventTeamModal() {
+            document.getElementById('event-team-modal').classList.add('hidden');
+        }
+
+        function cycleEventTeamMember(name) {
+            const cur = eventTeamState.assignments[name] || '';
+            if (cur === '') eventTeamState.assignments[name] = 'A';
+            else if (cur === 'A') eventTeamState.assignments[name] = 'B';
+            else delete eventTeamState.assignments[name];
+            renderEventTeamModal();
+        }
+
+        function autoBalanceEventTeams() {
+            const sorted = [...eventTeamState.pool].sort((a, b) => {
+                const ma = members.find(m => m.name === a);
+                const mb = members.find(m => m.name === b);
+                return (ma ? Number(ma.handicap) : 5) - (mb ? Number(mb.handicap) : 5);
+            });
+            eventTeamState.assignments = {};
+            // 스네이크 드래프트(A, B, B, A...)로 부수 밸런스 배정
+            sorted.forEach((name, idx) => {
+                const block = Math.floor(idx / 2);
+                const isFirst = idx % 2 === 0;
+                const team = (block % 2 === 0) ? (isFirst ? 'A' : 'B') : (isFirst ? 'B' : 'A');
+                eventTeamState.assignments[name] = team;
+            });
+            renderEventTeamModal();
+        }
+
+        function resetEventTeams() {
+            eventTeamState.assignments = {};
+            renderEventTeamModal();
+        }
+
+        function renderEventTeamModal() {
+            const teamA = eventTeamState.pool.filter(n => eventTeamState.assignments[n] === 'A');
+            const teamB = eventTeamState.pool.filter(n => eventTeamState.assignments[n] === 'B');
+            document.getElementById('event-team-a-count').innerText = `${teamA.length}명`;
+            document.getElementById('event-team-b-count').innerText = `${teamB.length}명`;
+            document.getElementById('event-team-pool-count').innerText = `총 ${eventTeamState.pool.length}명`;
+
+            const renderChips = (list, colorCls) => list.length === 0
+                ? '<span class="text-[11px] text-slate-400 font-medium">아래에서 선수를 클릭해 배정하세요.</span>'
+                : list.map(n => {
+                    const m = members.find(x => x.name === n);
+                    const hc = m ? `(${m.handicap}부)` : '';
+                    return `<button type="button" onclick="cycleEventTeamMember('${escapeHTML(n)}')" class="px-2 py-1 rounded-lg text-[11px] font-extrabold ${colorCls} shadow-sm">${escapeHTML(n)}<span class="opacity-75 font-medium ml-0.5">${hc}</span></button>`;
+                }).join('');
+
+            document.getElementById('event-team-a-list').innerHTML = renderChips(teamA, 'bg-blue-600 text-white');
+            document.getElementById('event-team-b-list').innerHTML = renderChips(teamB, 'bg-rose-600 text-white');
+
+            document.getElementById('event-team-pool').innerHTML = eventTeamState.pool.map(n => {
+                const team = eventTeamState.assignments[n] || '';
+                const m = members.find(x => x.name === n);
+                const hc = m ? `${m.handicap}부` : '-';
+                let cls = 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100';
+                let badge = '미배정';
+                if (team === 'A') { cls = 'bg-blue-600 text-white border-blue-700 shadow-sm'; badge = 'A팀'; }
+                else if (team === 'B') { cls = 'bg-rose-600 text-white border-rose-700 shadow-sm'; badge = 'B팀'; }
+                return `<button type="button" onclick="cycleEventTeamMember('${escapeHTML(n)}')" class="p-2 rounded-xl border text-xs font-extrabold transition btn-press ${cls}">${escapeHTML(n)}<span class="block text-[10px] opacity-80 font-semibold mt-0.5">${hc} · ${badge}</span></button>`;
+            }).join('');
+        }
+
+        function applyEventTeamWinner(winnerTeam) {
+            const teamA = eventTeamState.pool.filter(n => eventTeamState.assignments[n] === 'A');
+            const teamB = eventTeamState.pool.filter(n => eventTeamState.assignments[n] === 'B');
+            const winners = winnerTeam === 'A' ? teamA : teamB;
+            const losers = winnerTeam === 'A' ? teamB : teamA;
+
+            if (winners.length === 0) {
+                alert(`${winnerTeam === 'A' ? 'A팀(청팀)' : 'B팀(홍팀)'}에 배정된 인원이 없습니다.`);
+                return;
+            }
+            const target = document.getElementById('event-team-target').value;
+            if (target === 'tm12') {
+                formState.tm1 = [...winners];
+                if (losers.length > 0) formState.tm2 = [...losers];
+            } else {
+                formState.ev1 = [...winners];
+            }
+            // 참석자에 없는 인원은 자동 포함
+            formState.attend = [...new Set([...(formState.attend || []), ...winners, ...losers])];
+            updateFormUI();
+            closeEventTeamModal();
+            alert(`✅ ${winnerTeam === 'A' ? 'A팀(청팀)' : 'B팀(홍팀)'} 승리(${winners.length}명)가 입력 화면에 반영되었습니다!`);
+        }
+
+        // ==============================================================================
+        // 🤖 앱 내장 AI 사진·채팅 결과 자동입력 로직 (다중 사진 + 멀티턴 대화 + 검수 반영)
+        // ==============================================================================
+        let aiChatMode = 'auto';
+        let aiChatHistory = [];
+        let aiPendingImages = [];
+        let aiExtractedData = null;
+
+        function openAiChatModal() {
+            if (!isAdmin) {
+                alert('관리자 모드 잠금을 해제한 후 이용해 주세요.');
+                return;
+            }
+            document.getElementById('ai-chat-modal').classList.remove('hidden');
+            setTimeout(() => {
+                const input = document.getElementById('ai-chat-input');
+                if (input && isPcMode) input.focus();
+            }, 80);
+        }
+
+        function closeAiChatModal() {
+            document.getElementById('ai-chat-modal').classList.add('hidden');
+        }
+
+        function setAiChatMode(mode) {
+            aiChatMode = mode;
+            document.querySelectorAll('.ai-mode-chip').forEach(btn => {
+                const active = btn.dataset.aiMode === mode;
+                btn.className = active
+                    ? 'ai-mode-chip px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-emerald-600 text-white shrink-0'
+                    : 'ai-mode-chip px-2.5 py-1 rounded-full text-[11px] font-bold bg-white text-slate-600 border border-slate-200 shrink-0';
+            });
+        }
+
+        function resetAiChat() {
+            aiChatHistory = [];
+            aiPendingImages = [];
+            aiExtractedData = null;
+            renderAiAttachments();
+            document.getElementById('ai-chat-messages').innerHTML = `
+                <div class="bg-white border border-emerald-100 rounded-2xl p-3.5 text-xs text-slate-700 leading-relaxed shadow-sm">
+                    <p class="font-extrabold text-emerald-700 mb-1">👋 새 대화가 시작되었습니다.</p>
+                    <p>사진(예선 복수 조·본선·상/하위 토너먼트·복식·이벤트·출석표)을 첨부하거나 경기 결과를 말씀해 주세요.</p>
+                </div>`;
+            document.getElementById('ai-preview-empty').classList.remove('hidden');
+            document.getElementById('ai-preview-form').classList.add('hidden');
+            document.getElementById('btn-ai-apply-form').disabled = true;
+        }
+
+        function compressImageForAi(file, maxDim = 1600, quality = 0.84) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    const img = new Image();
+                    img.onload = () => {
+                        let w = img.width, h = img.height;
+                        if (w > maxDim || h > maxDim) {
+                            const ratio = Math.min(maxDim / w, maxDim / h);
+                            w = Math.round(w * ratio);
+                            h = Math.round(h * ratio);
+                        }
+                        const canvas = document.createElement('canvas');
+                        canvas.width = w;
+                        canvas.height = h;
+                        const ctx = canvas.getContext('2d');
+                        ctx.drawImage(img, 0, 0, w, h);
+                        const dataUrl = canvas.toDataURL('image/jpeg', quality);
+                        resolve({
+                            name: file.name,
+                            mimeType: 'image/jpeg',
+                            dataUrl,
+                            base64: dataUrl.split(',')[1]
+                        });
+                    };
+                    img.onerror = reject;
+                    img.src = e.target.result;
+                };
+                reader.onerror = reject;
+                reader.readAsDataURL(file);
+            });
+        }
+
+        async function handleAiChatFiles(event) {
+            const files = Array.from(event.target.files || []);
+            event.target.value = '';
+            if (files.length === 0) return;
+            for (const f of files) {
+                if (aiPendingImages.length >= 10) {
+                    alert('사진은 한 번에 최대 10장까지 첨부할 수 있습니다.');
+                    break;
+                }
+                try {
+                    const compressed = await compressImageForAi(f);
+                    aiPendingImages.push(compressed);
+                } catch (err) {
+                    console.error('이미지 압축 실패:', err);
+                }
+            }
+            renderAiAttachments();
+        }
+
+        function removeAiAttachment(idx) {
+            aiPendingImages.splice(idx, 1);
+            renderAiAttachments();
+        }
+
+        function renderAiAttachments() {
+            const box = document.getElementById('ai-chat-attachments');
+            if (!box) return;
+            if (aiPendingImages.length === 0) {
+                box.classList.add('hidden');
+                box.innerHTML = '';
+                return;
+            }
+            box.classList.remove('hidden');
+            box.innerHTML = aiPendingImages.map((img, i) => `
+                <div class="relative shrink-0 group">
+                    <img src="${img.dataUrl}" class="w-14 h-14 object-cover rounded-xl border border-emerald-300 shadow-sm">
+                    <button type="button" onclick="removeAiAttachment(${i})"
+                        class="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-rose-600 text-white text-[10px] font-black flex items-center justify-center shadow">×</button>
+                </div>
+            `).join('');
+        }
+
+        function appendAiChatBubble(role, text, images = []) {
+            const wrap = document.getElementById('ai-chat-messages');
+            const isUser = role === 'user';
+            const imgsHtml = images.length > 0
+                ? `<div class="flex flex-wrap gap-1.5 mb-2">${images.map(img => `<img src="${img.dataUrl}" class="w-16 h-16 object-cover rounded-lg border border-white/40">`).join('')}</div>`
+                : '';
+            const safeText = escapeHTML(text).replace(/\n/g, '<br>');
+            const bubble = document.createElement('div');
+            bubble.className = isUser
+                ? 'ml-auto max-w-[88%] bg-emerald-600 text-white rounded-2xl rounded-tr-sm p-3 text-xs leading-relaxed shadow-sm'
+                : 'mr-auto max-w-[92%] bg-white border border-slate-200 text-slate-700 rounded-2xl rounded-tl-sm p-3 text-xs leading-relaxed shadow-sm';
+            bubble.innerHTML = imgsHtml + safeText;
+            wrap.appendChild(bubble);
+            wrap.scrollTop = wrap.scrollHeight;
+            return bubble;
+        }
+
+        function matchRegisteredMemberName(rawName) {
+            const cleaned = normalizeName(rawName || '').replace(/\s+/g, '');
+            if (!cleaned) return { name: '', isRegistered: false };
+            const exact = members.find(m => normalizeName(m.name).replace(/\s+/g, '') === cleaned);
+            if (exact) return { name: exact.name, isRegistered: true };
+            const partial = members.filter(m => m.name.includes(cleaned) || cleaned.includes(m.name));
+            if (partial.length === 1) return { name: partial[0].name, isRegistered: true };
+            return { name: cleaned, isRegistered: false };
+        }
+
+        function buildAiSystemPrompt() {
+            const activeMembers = members.filter(m => m.status === 'active')
+                .map(m => `${m.name}(${m.handicap}부,${m.type})`).join(', ');
+            const currentAttendees = (formState.opAttend && formState.opAttend.length > 0 ? formState.opAttend : (formState.attend || [])).join(', ');
+            const modeHintMap = {
+                auto: '사진과 사용자 메시지를 보고 예선(복수 조)/본선 토너먼트/상·하위 토너먼트/복식/이벤트 2팀전/출석·불성실 체크표를 자동 판별',
+                prelim: '예선 조별리그(복수 조 가능) 결과표 분석에 집중하여 각 조 1/2/3등(lg1, lg2, lg3)과 개별 경기(ratedGames) 추출',
+                tournament: '본선 토너먼트 또는 상·하위 토너먼트 대진표 분석에 집중 (기본 tn1~3, 상위 utn1~3, 하위 ltn1~3, 개별 경기 ratedGames)',
+                doubles: '복식 예선 조별리그 또는 복식 토너먼트 분석에 집중 (각 등수 페어의 두 선수 이름을 모두 db1, db2, db3 배열에 개별 문자열로 포함)',
+                event: '이벤트 2팀 대항전 분석 (승리 팀 전원 이름을 ev1에, 단체전으로 명시된 경우 tm1/tm2에 포함)',
+                checklist: 'A4 출석·참가비·성실 체크표 분석 (출석자 attend, 지각/조퇴/불성실 표시자 lazy)'
+            };
+
+            return `당신은 '인천시 탁구동호회 토요리그' 경기 결과 입력 전담 AI 비서입니다.
+[등록된 활성 회원 명단]
+${activeMembers || '(등록 회원 없음)'}
+
+[현재 선택된 오늘 참석자]
+${currentAttendees || '(아직 미선택)'}
+
+[현재 분석 모드]
+${modeHintMap[aiChatMode] || modeHintMap.auto}
+
+[핵심 규칙]
+1. 손글씨나 약칭이 다소 흐릿해도 반드시 위 [등록된 활성 회원 명단]에서 가장 일치하는 정확한 이름(부수 제외, 이름만)으로 정규화하세요.
+2. 복수 조 예선 리그전표가 여러 장이거나 한 장에 여러 조가 있으면, 각 조의 1등은 모두 lg1에, 2등은 lg2에, 3등은 lg3에 누적해서 넣으세요.
+3. 토너먼트는 우승→1등, 준우승→2등, 공동 3등(4강 패자)→3등으로 매핑합니다. 상/하위 토너먼트가 구분되면 상위(utn1~3), 하위(ltn1~3)에 넣고, 단일 본선이면 tn1~3에 넣으세요.
+4. 복식 경기(페어)는 "홍길동/김철수"처럼 묶여 있더라도 배열에는 ["홍길동", "김철수"]처럼 각 선수 이름을 분리해서 db1/db2/db3에 넣으세요.
+5. 이벤트 2팀전 승리팀 전원은 ev1에 넣으세요.
+6. 단식 개별 경기(예선/본선 승패 및 세트 스코어)가 보이면 ratedGames에 {"p1":"승자","p2":"패자","s1":3,"s2":1} 형식으로 추출하세요(복식 경기는 ratedGames 제외).
+7. 동률·판독 불가·불확실한 부분이 있으면 한국어 설명에 명확히 질문하고 warnings 배열에도 적어주세요.
+8. 답변은 반드시 ① 간결한 한국어 요약/질문 ② 맨 마지막에 누적 통합된 최신 결과를 아래 JSON 코드블록(\`\`\`json ... \`\`\`)으로 포함하세요.
+
+\`\`\`json
+{
+  "attend": [],
+  "lazy": [],
+  "lg1": [], "lg2": [], "lg3": [],
+  "tm1": [], "tm2": [], "tm3": [],
+  "tn1": [], "tn2": [], "tn3": [],
+  "utn1": [], "utn2": [], "utn3": [],
+  "ltn1": [], "ltn2": [], "ltn3": [],
+  "db1": [], "db2": [], "db3": [],
+  "ev1": [],
+  "ratedGames": [{"p1": "승자", "p2": "패자", "s1": 3, "s2": 1}],
+  "warnings": []
+}
+\`\`\``;
+        }
+
+        function extractJsonFromAiText(text) {
+            const fenceMatch = text.match(/```json\s*([\s\S]*?)```/i) || text.match(/```\s*(\{[\s\S]*?\})\s*```/);
+            const raw = fenceMatch ? fenceMatch[1] : (text.match(/\{[\s\S]*\}/) || [])[0];
+            if (!raw) return null;
+            try {
+                return JSON.parse(raw.trim());
+            } catch (e) {
+                console.warn('AI JSON 파싱 실패:', e);
+                return null;
+            }
+        }
+
+        async function sendAiChatMessage() {
+            const inputEl = document.getElementById('ai-chat-input');
+            const sendBtn = document.getElementById('btn-ai-chat-send');
+            const userText = (inputEl.value || '').trim();
+            const imagesToSend = [...aiPendingImages];
+
+            if (!userText && imagesToSend.length === 0) {
+                alert('사진을 첨부하거나 메시지를 입력해 주세요.');
+                return;
+            }
+            if (!GEMINI_API_KEY || GEMINI_API_KEY === '여기에_키_입력') {
+                alert('Gemini API 키가 설정되지 않았습니다.');
+                return;
+            }
+
+            const displayUserText = userText || `사진 ${imagesToSend.length}장을 분석해 경기 결과를 정리해 주세요.`;
+            appendAiChatBubble('user', displayUserText, imagesToSend);
+
+            inputEl.value = '';
+            aiPendingImages = [];
+            renderAiAttachments();
+
+            const userParts = [{ text: displayUserText }];
+            imagesToSend.forEach(img => {
+                userParts.push({ inline_data: { mime_type: img.mimeType, data: img.base64 } });
+            });
+            aiChatHistory.push({ role: 'user', parts: userParts });
+
+            const loadingBubble = appendAiChatBubble('model', '⏳ AI가 사진과 내용을 분석하고 있습니다... (최대 10~20초)');
+            sendBtn.disabled = true;
+            sendBtn.innerText = '분석중...';
+
+            try {
+                const apiUrl = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=' + GEMINI_API_KEY;
+                const response = await fetch(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        system_instruction: { parts: [{ text: buildAiSystemPrompt() }] },
+                        contents: aiChatHistory
+                    })
+                });
+                if (!response.ok) {
+                    throw new Error(`Gemini API 오류 (${response.status})`);
+                }
+                const data = await response.json();
+                const replyText = data.candidates?.[0]?.content?.parts?.[0]?.text || '';
+                if (!replyText) throw new Error('AI 응답이 비어 있습니다.');
+
+                aiChatHistory.push({ role: 'model', parts: [{ text: replyText }] });
+
+                const parsed = extractJsonFromAiText(replyText);
+                const cleanChatText = replyText.replace(/```json[\s\S]*?```/gi, '').replace(/```[\s\S]*?```/g, '').trim()
+                    || '✅ 분석이 완료되었습니다. 오른쪽 검수표에서 내용을 확인하고 [입력 화면에 자동 채우기]를 눌러주세요.';
+                loadingBubble.innerHTML = escapeHTML(cleanChatText).replace(/\n/g, '<br>');
+
+                if (parsed) {
+                    populateAiPreview(parsed);
+                }
+            } catch (err) {
+                console.error(err);
+                loadingBubble.innerHTML = `<span class="text-rose-600 font-bold">❌ 오류가 발생했습니다: ${escapeHTML(err.message)}</span>`;
+                aiChatHistory.pop();
+            } finally {
+                sendBtn.disabled = false;
+                sendBtn.innerText = '전송';
+                const wrap = document.getElementById('ai-chat-messages');
+                wrap.scrollTop = wrap.scrollHeight;
+            }
+        }
+
+        function populateAiPreview(parsed) {
+            const keys = ['attend', 'lazy', 'lg1', 'lg2', 'lg3', 'tm1', 'tm2', 'tm3', 'tn1', 'tn2', 'tn3', 'utn1', 'utn2', 'utn3', 'ltn1', 'ltn2', 'ltn3', 'db1', 'db2', 'db3', 'ev1'];
+            const normalized = {};
+            const unmatchedSet = new Set();
+
+            keys.forEach(k => {
+                const arr = Array.isArray(parsed[k]) ? parsed[k] : [];
+                const mapped = [];
+                arr.forEach(raw => {
+                    const res = matchRegisteredMemberName(raw);
+                    if (res.name) {
+                        if (!mapped.includes(res.name)) mapped.push(res.name);
+                        if (!res.isRegistered) unmatchedSet.add(res.name);
+                    }
+                });
+                normalized[k] = mapped;
+                const el = document.getElementById(`ai-f-${k}`);
+                if (el) el.value = mapped.join(', ');
+            });
+
+            const ratedList = [];
+            if (Array.isArray(parsed.ratedGames)) {
+                parsed.ratedGames.forEach(g => {
+                    if (!g || !g.p1 || !g.p2) return;
+                    const p1 = matchRegisteredMemberName(g.p1);
+                    const p2 = matchRegisteredMemberName(g.p2);
+                    if (!p1.name || !p2.name || p1.name === p2.name) return;
+                    if (!p1.isRegistered) unmatchedSet.add(p1.name);
+                    if (!p2.isRegistered) unmatchedSet.add(p2.name);
+                    ratedList.push({
+                        p1: p1.name,
+                        p2: p2.name,
+                        s1: parseInt(g.s1, 10) || 2,
+                        s2: parseInt(g.s2, 10) || 0
+                    });
+                });
+            }
+            normalized.ratedGames = ratedList;
+            aiExtractedData = normalized;
+
+            const warnEl = document.getElementById('ai-preview-warnings');
+            const warnings = Array.isArray(parsed.warnings) ? parsed.warnings.filter(Boolean) : [];
+            if (warnings.length > 0) {
+                warnEl.classList.remove('hidden');
+                warnEl.innerHTML = '⚠️ 확인 필요:<br>' + warnings.map(w => `• ${escapeHTML(w)}`).join('<br>');
+            } else {
+                warnEl.classList.add('hidden');
+            }
+
+            const unEl = document.getElementById('ai-preview-unmatched');
+            if (unmatchedSet.size > 0) {
+                unEl.classList.remove('hidden');
+                unEl.innerHTML = `❓ 미등록/오타 의심 이름: <b>${escapeHTML([...unmatchedSet].join(', '))}</b> (아래 칸에서 직접 수정 가능)`;
+            } else {
+                unEl.classList.add('hidden');
+            }
+
+            document.getElementById('ai-f-rated-count').innerText = ratedList.length;
+            document.getElementById('ai-f-rated-preview').innerHTML = ratedList.length === 0
+                ? '<span class="text-slate-400">추출된 단식 개별 경기가 없습니다.</span>'
+                : ratedList.map((g, idx) => `<div>${idx + 1}. <b>${escapeHTML(g.p1)}</b> ${g.s1}:${g.s2} ${escapeHTML(g.p2)}</div>`).join('');
+
+            document.getElementById('ai-preview-empty').classList.add('hidden');
+            document.getElementById('ai-preview-form').classList.remove('hidden');
+            document.getElementById('btn-ai-apply-form').disabled = false;
+        }
+
+        function applyAiPreviewToForm() {
+            const mode = document.getElementById('ai-apply-mode').value;
+            const applyRated = document.getElementById('ai-apply-rated').checked;
+            const keys = ['attend', 'lazy', 'lg1', 'lg2', 'lg3', 'tm1', 'tm2', 'tm3', 'tn1', 'tn2', 'tn3', 'utn1', 'utn2', 'utn3', 'ltn1', 'ltn2', 'ltn3', 'db1', 'db2', 'db3', 'ev1'];
+
+            // 입력 탭 Step 2가 닫혀 있으면 자동으로 열기
+            const viewInput = document.getElementById('view-input');
+            const step2 = document.getElementById('input-step-2');
+            if (viewInput && viewInput.classList.contains('hidden')) {
+                switchTab('input');
+            }
+            if (step2 && step2.classList.contains('hidden')) {
+                const dateEl = document.getElementById('match-date');
+                if (dateEl && !dateEl.value) dateEl.value = new Date().toISOString().slice(0, 10);
+                openInputStep2();
+            }
+
+            const parseCsv = (id) => {
+                const el = document.getElementById(id);
+                if (!el) return [];
+                return el.value.split(/[,\n/]+/).map(s => s.trim()).filter(Boolean);
+            };
+
+            const allInvolved = new Set();
+            keys.forEach(k => {
+                const parsedArr = parseCsv(`ai-f-${k}`);
+                if (mode === 'replace') {
+                    formState[k] = [...new Set(parsedArr)];
+                } else {
+                    formState[k] = [...new Set([...(formState[k] || []), ...parsedArr])];
+                }
+                if (k !== 'lazy') formState[k].forEach(n => allInvolved.add(n));
+            });
+
+            // 수상자·경기 참여자는 자동으로 참석자(attend)에도 포함
+            formState.attend = [...new Set([...(formState.attend || []), ...allInvolved])];
+
+            if (applyRated && aiExtractedData && Array.isArray(aiExtractedData.ratedGames) && aiExtractedData.ratedGames.length > 0) {
+                const isRatedCb = document.getElementById('match-is-rated');
+                if (isRatedCb && !isRatedCb.checked) {
+                    isRatedCb.checked = true;
+                    if (typeof toggleRatedMatch === 'function') toggleRatedMatch(true);
+                }
+                const kFactorVal = document.getElementById('match-k-factor')?.value || '32';
+                const manualK = parseInt(document.getElementById('match-k-factor-manual')?.value || '32', 10) || 32;
+                const k = kFactorVal === 'manual' ? manualK : (parseInt(kFactorVal, 10) || 32);
+
+                if (mode === 'replace') formState.ratedGames = [];
+                let addedCount = 0;
+                aiExtractedData.ratedGames.forEach(g => {
+                    const m1 = members.find(m => m.name === g.p1);
+                    const m2 = members.find(m => m.name === g.p2);
+                    if (!m1 || !m2) return;
+                    const change = typeof calculateEloUpdate === 'function'
+                        ? calculateEloUpdate(m1.currentRating, m2.currentRating, g.s1, g.s2, k)
+                        : 0;
+                    formState.ratedGames.push({
+                        p1: m1.name, p2: m2.name, s1: g.s1, s2: g.s2,
+                        p1Rating: m1.currentRating, p2Rating: m2.currentRating,
+                        p1Change: change, p2Change: -change, k
+                    });
+                    addedCount++;
+                });
+                renderRatedGames();
+            }
+
+            updateFormUI();
+            updatePcInputSummary();
+            closeAiChatModal();
+            alert('✅ AI 분석 결과가 입력 화면에 자동 채워졌습니다!\n내용을 최종 확인하신 뒤 [최종 점수 저장]을 눌러주세요.');
         }
     </script>
 </body>
