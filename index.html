@@ -291,6 +291,241 @@
             pointer-events: none;
             box-shadow: 0 6px 18px rgba(15, 23, 42, 0.18);
         }
+
+        /* ============================================================== */
+        /* 💻 컴퓨터(PC) 모드 전용 와이드 레이아웃 & 다단 워크스페이스     */
+        /* ============================================================== */
+        .pc-only-flex {
+            display: none;
+        }
+
+        body.pc-mode {
+            max-width: 1400px !important;
+            display: flex;
+            flex-direction: column;
+            padding-bottom: 4.5rem;
+        }
+
+        body.pc-mode::-webkit-scrollbar,
+        body.pc-mode *::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        body.pc-mode > header {
+            order: 1;
+            border-radius: 0 0 1.25rem 1.25rem;
+            padding: 1rem 1.75rem;
+        }
+
+        body.pc-mode > div.relative.z-30 {
+            order: 3;
+            flex: 1;
+            margin-top: 1.25rem;
+            padding-left: 1.75rem;
+            padding-right: 1.75rem;
+        }
+
+        /* PC 모드: 하단 탭바 → 상단 고정 수평 내비게이션 바로 전환 */
+        body.pc-mode #bottom-tab-bar {
+            order: 2;
+            position: sticky;
+            top: 0;
+            bottom: auto;
+            left: auto;
+            right: auto;
+            max-width: 100% !important;
+            border-radius: 0 0 1rem 1rem;
+            border-top: 0;
+            border-bottom: 1px solid #e2e8f0;
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(12px);
+            padding: 0.5rem 1.5rem;
+            justify-content: flex-start;
+            gap: 0.375rem;
+            font-size: 0.85rem;
+            box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+            z-index: 45;
+        }
+
+        body.pc-mode #bottom-tab-bar .tab-item {
+            flex: 0 0 auto;
+            flex-direction: row;
+            gap: 0.45rem;
+            padding: 0.5rem 0.95rem;
+            border-radius: 0.75rem;
+            color: #64748b;
+        }
+
+        body.pc-mode #bottom-tab-bar .tab-item:hover {
+            background: #f1f5f9;
+            color: #334155;
+        }
+
+        body.pc-mode #bottom-tab-bar .tab-item span.mt-1 {
+            margin-top: 0;
+            font-size: 0.85rem;
+            font-weight: 700;
+        }
+
+        body.pc-mode #bottom-tab-bar .tab-item .tab-icon {
+            font-size: 1rem;
+        }
+
+        body.pc-mode #bottom-tab-bar .tab-active {
+            background: #eef2ff;
+            color: #4338ca !important;
+            transform: none;
+            box-shadow: inset 0 0 0 1px #c7d2fe;
+        }
+
+        body.pc-mode #bottom-tab-bar .tab-active::after {
+            display: none;
+        }
+
+        body.pc-mode .pc-only-flex {
+            display: flex;
+        }
+
+        /* PC 모드 모달 확대 */
+        body.pc-mode #member-selector-modal {
+            justify-content: center;
+            align-items: center;
+            padding: 1.5rem;
+        }
+
+        body.pc-mode #member-selector-modal > div {
+            max-width: 56rem;
+            border-radius: 1.5rem;
+            max-height: 88vh;
+        }
+
+        body.pc-mode #member-selector-modal .sheet-handle,
+        body.pc-mode #team-maker-modal .sheet-handle {
+            display: none;
+        }
+
+        body.pc-mode #selector-list {
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 0.625rem;
+        }
+
+        @media (min-width: 1280px) {
+            body.pc-mode #selector-list {
+                grid-template-columns: repeat(6, minmax(0, 1fr));
+            }
+        }
+
+        body.pc-mode #announcement-modal > div,
+        body.pc-mode #team-maker-modal > div {
+            max-width: 42rem;
+            border-radius: 1.5rem;
+        }
+
+        body.pc-mode #history-date-modal > div,
+        body.pc-mode #winner-selector-modal > div,
+        body.pc-mode #print-option-modal > div {
+            max-width: 28rem;
+        }
+
+        /* PC 모드 다단 워크스페이스 (화면 폭 900px 이상) */
+        @media (min-width: 900px) {
+            /* 입력 1단계 중앙 정렬 */
+            body.pc-mode #input-step-1 {
+                max-width: 44rem;
+                margin-left: auto;
+                margin-right: auto;
+                padding: 2rem;
+            }
+
+            /* 입력 2단계: 좌우 2단 분할 (좌: 참석자 고정 / 우: 종목별 2열 + 레이팅) */
+            body.pc-mode #input-step-2 {
+                padding: 1.5rem;
+            }
+
+            body.pc-mode .pc-input-grid {
+                display: grid;
+                grid-template-columns: 360px minmax(0, 1fr);
+                gap: 1.5rem;
+                align-items: start;
+            }
+
+            body.pc-mode .pc-input-left {
+                position: sticky;
+                top: 4.5rem;
+            }
+
+            body.pc-mode .pc-awards-grid {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 1rem;
+            }
+
+            body.pc-mode .pc-awards-grid > div {
+                margin-bottom: 0 !important;
+            }
+
+            body.pc-mode #input-sticky-bar {
+                bottom: 0.75rem;
+                background: rgba(255, 255, 255, 0.96);
+                backdrop-filter: blur(12px);
+                border: 1px solid #c7d2fe;
+                border-radius: 1rem;
+                padding: 0.85rem 1.25rem;
+                box-shadow: 0 12px 32px rgba(15, 23, 42, 0.14);
+                align-items: center;
+                justify-content: space-between;
+            }
+
+            /* 운영 탭: 상단 2열 + 예선 조별 리그전표 다열 그리드 */
+            body.pc-mode .pc-op-top-grid {
+                display: grid;
+                grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+                gap: 1.25rem;
+                align-items: start;
+                margin-bottom: 1.5rem;
+            }
+
+            body.pc-mode .pc-op-top-grid > div {
+                margin-bottom: 0 !important;
+            }
+
+            body.pc-mode #op-group-container {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(460px, 1fr));
+                gap: 1.25rem;
+                align-items: start;
+            }
+
+            body.pc-mode #op-group-empty-msg {
+                grid-column: 1 / -1;
+            }
+
+            /* 회원 관리 탭: 좌측 등록/수정 폼 고정 + 우측 전체 목록 */
+            body.pc-mode .pc-member-grid {
+                display: grid;
+                grid-template-columns: 420px minmax(0, 1fr);
+                gap: 1.5rem;
+                align-items: start;
+            }
+
+            body.pc-mode .pc-member-left {
+                position: sticky;
+                top: 4.5rem;
+            }
+
+            /* 기록 탭: 경기 카드 2열 */
+            body.pc-mode #history-list {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 1rem;
+                align-items: start;
+            }
+
+            body.pc-mode #history-list > div {
+                margin-bottom: 0 !important;
+            }
+        }
     </style>
 </head>
 
@@ -304,8 +539,13 @@
             <h1 class="text-xl font-extrabold tracking-tight">🏓 인천시 탁구동호회 토요리그</h1>
             <p class="text-[11px] opacity-80 font-medium mt-0.5">토요리그 통합 관리 시스템</p>
         </div>
-        <div class="flex gap-2">
-            <button onclick="toggleAdmin()" id="btn-admin-lock"
+        <div class="flex items-center gap-2">
+            <button onclick="toggleViewMode()" id="btn-view-toggle" title="컴퓨터(PC) 모드 / 모바일 모드 전환"
+                class="bg-white/20 hover:bg-white/30 text-white backdrop-blur-sm px-3 h-9 rounded-full transition flex items-center gap-1.5 shadow-inner border border-white/20 btn-press text-xs font-extrabold whitespace-nowrap">
+                <span id="view-toggle-icon">💻</span>
+                <span id="view-toggle-label">PC모드</span>
+            </button>
+            <button onclick="toggleAdmin()" id="btn-admin-lock" title="관리자 모드 잠금/해제"
                 class="bg-white/20 hover:bg-white/30 text-white backdrop-blur-sm p-2 rounded-full transition w-9 h-9 flex items-center justify-center shadow-inner border border-white/20 btn-press">
                 🔒
             </button>
@@ -360,6 +600,7 @@
         </div>
 
         <div id="view-operation" class="hidden animate-fade-in pb-10">
+            <div class="pc-op-top-grid">
             <div
                 class="bg-white p-4 rounded-2xl border border-indigo-100 shadow-[0_8px_30px_rgb(0,0,0,0.04)] mb-6 relative overflow-hidden">
                 <div class="absolute -right-4 -top-4 text-6xl opacity-5">👥</div>
@@ -422,6 +663,7 @@
                 <div id="op-planned-stats" class="relative z-10 mt-3 rounded-2xl border border-emerald-100 bg-emerald-50/40 p-3">
                     <div class="text-xs text-slate-400 font-bold text-center">참가예정자를 선택하면 참가 명단 통계가 표시됩니다.</div>
                 </div>
+            </div>
             </div>
 
             <div class="bg-white p-4 rounded-2xl border border-slate-100 shadow-[0_8px_30px_rgb(0,0,0,0.04)] mb-6">
@@ -730,46 +972,51 @@
                     <h2 class="font-extrabold text-lg text-indigo-800">2. 상세 결과 선택</h2><span id="display-match-info"
                         class="text-xs text-indigo-700 font-bold bg-indigo-100/50 px-3 py-1.5 rounded-full"></span>
                 </div>
-                <div class="mb-5 bg-white p-4 border rounded-xl border-gray-200 shadow-sm relative">
-                    <div class="flex justify-between items-center mb-2 border-b pb-2"><label
-                            class="block text-sm font-extrabold text-gray-800">✅ 오늘 참석자</label>
-                        <div class="flex gap-1">
-                            <button onclick="loadParticipants()"
-                                class="text-[10px] bg-green-600 text-white px-2 py-1 rounded shadow-sm font-bold btn-press">📥
-                                참석자 불러오기</button>
-                            <button onclick="generateTeams()"
-                                class="text-[10px] bg-indigo-50 text-indigo-700 px-2 py-1 rounded border border-indigo-200 font-bold hover:bg-indigo-100 btn-press">🤖
-                                조편성</button>
-                            <button onclick="openSelector('attend', '오늘 참석자 선택', false)"
-                                class="text-[10px] bg-blue-600 text-white px-2 py-1 rounded shadow-sm font-bold btn-press">명단
-                                선택</button>
+                <div class="pc-input-grid">
+                    <div class="pc-input-left space-y-4">
+                        <div class="bg-white p-4 border rounded-xl border-gray-200 shadow-sm relative">
+                            <div class="flex justify-between items-center mb-2 border-b pb-2"><label
+                                    class="block text-sm font-extrabold text-gray-800">✅ 오늘 참석자</label>
+                                <div class="flex gap-1">
+                                    <button onclick="loadParticipants()"
+                                        class="text-[10px] bg-green-600 text-white px-2 py-1 rounded shadow-sm font-bold btn-press">📥
+                                        참석자 불러오기</button>
+                                    <button onclick="generateTeams()"
+                                        class="text-[10px] bg-indigo-50 text-indigo-700 px-2 py-1 rounded border border-indigo-200 font-bold hover:bg-indigo-100 btn-press">🤖
+                                        조편성</button>
+                                    <button onclick="openSelector('attend', '오늘 참석자 선택', false)"
+                                        class="text-[10px] bg-blue-600 text-white px-2 py-1 rounded shadow-sm font-bold btn-press">명단
+                                        선택</button>
+                                </div>
+                            </div>
+                            <div id="ui-box-attend"
+                                class="min-h-[40px] bg-gray-50 rounded-lg p-2 border border-gray-200 cursor-pointer"
+                                onclick="openSelector('attend', '오늘 참석자 선택', false)"><span class="name-chip-empty">버튼을 눌러 참석자를
+                                    선택하세요.</span></div>
+                            <div class="flex justify-between items-center mt-4 mb-2 border-b pb-2"><label
+                                    class="block text-sm font-extrabold text-red-600">🚨 불성실자 (성실점수 제외)</label><button
+                                    onclick="openSelector('lazy', '불성실자 선택', true)"
+                                    class="text-[10px] bg-red-50 text-red-600 border border-red-200 px-2 py-1 rounded font-bold btn-press">선택</button>
+                            </div>
+                            <div id="ui-box-lazy"
+                                class="min-h-[30px] bg-red-50/50 rounded-lg p-2 border border-red-100 cursor-pointer"
+                                onclick="openSelector('lazy', '불성실자 선택', true)"><span class="name-chip-empty text-red-300">해당자
+                                    없음</span></div>
+                        </div>
+
+                        <!-- 결과 불러오기 버튼 추가 -->
+                        <div class="grid grid-cols-2 gap-2 mb-4">
+                            <button onclick="loadPreliminaryResults()"
+                                class="bg-indigo-600 text-white py-2.5 rounded-xl text-[11px] font-black shadow-md btn-press border border-indigo-700">📥
+                                예선 결과 불러오기</button>
+                            <button onclick="loadTournamentResults()"
+                                class="bg-rose-600 text-white py-2.5 rounded-xl text-[11px] font-black shadow-md btn-press border border-rose-700">🏆
+                                본선 결과 불러오기</button>
                         </div>
                     </div>
-                    <div id="ui-box-attend"
-                        class="min-h-[40px] bg-gray-50 rounded-lg p-2 border border-gray-200 cursor-pointer"
-                        onclick="openSelector('attend', '오늘 참석자 선택', false)"><span class="name-chip-empty">버튼을 눌러 참석자를
-                            선택하세요.</span></div>
-                    <div class="flex justify-between items-center mt-4 mb-2 border-b pb-2"><label
-                            class="block text-sm font-extrabold text-red-600">🚨 불성실자 (성실점수 제외)</label><button
-                            onclick="openSelector('lazy', '불성실자 선택', true)"
-                            class="text-[10px] bg-red-50 text-red-600 border border-red-200 px-2 py-1 rounded font-bold btn-press">선택</button>
-                    </div>
-                    <div id="ui-box-lazy"
-                        class="min-h-[30px] bg-red-50/50 rounded-lg p-2 border border-red-100 cursor-pointer"
-                        onclick="openSelector('lazy', '불성실자 선택', true)"><span class="name-chip-empty text-red-300">해당자
-                            없음</span></div>
-                </div>
 
-                <div class="space-y-4">
-                    <!-- 결과 불러오기 버튼 추가 -->
-                    <div class="grid grid-cols-2 gap-2 mb-2">
-                        <button onclick="loadPreliminaryResults()"
-                            class="bg-indigo-600 text-white py-2.5 rounded-xl text-[11px] font-black shadow-md btn-press border border-indigo-700">📥
-                            예선 결과 불러오기</button>
-                        <button onclick="loadTournamentResults()"
-                            class="bg-rose-600 text-white py-2.5 rounded-xl text-[11px] font-black shadow-md btn-press border border-rose-700">🏆
-                            본선 결과 불러오기</button>
-                    </div>
+                    <div class="pc-input-right space-y-4">
+                        <div class="pc-awards-grid space-y-4">
 
                     <div class="bg-white p-4 rounded-2xl border border-slate-100 shadow-[0_4px_20px_rgb(0,0,0,0.03)]">
                         <h3 class="font-extrabold text-sm text-indigo-700 mb-3 flex items-center gap-2"><span
@@ -970,6 +1217,7 @@
                             </div>
                         </div>
                     </div>
+                    </div>
 
                     <!-- 레이팅 경기 입력 섹션 -->
                     <div
@@ -1051,16 +1299,29 @@
                         </div>
                     </div>
                 </div>
+                </div>
 
-                <div class="flex gap-3 mt-8 sticky bottom-16 z-20 pb-2"><button onclick="cancelInputStep2()"
-                        class="flex-1 bg-white text-slate-700 py-4 rounded-2xl font-extrabold shadow-sm border border-slate-200 hover:bg-slate-50 btn-press">작성
-                        취소</button><button onclick="saveMatch()"
-                        class="flex-[2] bg-gradient-to-r from-indigo-500 to-violet-500 text-white py-4 rounded-2xl font-extrabold shadow-lg shadow-indigo-200 btn-press text-lg border border-indigo-700">최종
-                        점수 저장</button></div>
+                <div id="input-sticky-bar" class="flex gap-3 mt-8 sticky bottom-16 z-20 pb-2">
+                    <div id="pc-input-summary" class="pc-only-flex items-center gap-3 text-xs font-extrabold text-slate-600 flex-wrap">
+                        <span class="bg-indigo-50 text-indigo-700 border border-indigo-100 px-2.5 py-1 rounded-lg">참석 <b id="pc-sum-attend">0</b>명</span>
+                        <span class="bg-emerald-50 text-emerald-700 border border-emerald-100 px-2.5 py-1 rounded-lg">수상 입력 <b id="pc-sum-awards">0</b>항목</span>
+                        <span class="bg-violet-50 text-violet-700 border border-violet-100 px-2.5 py-1 rounded-lg">레이팅 <b id="pc-sum-rated">0</b>경기</span>
+                        <span class="text-[11px] text-slate-400 font-bold">단축키: Ctrl+S 저장 · Esc 닫기</span>
+                    </div>
+                    <div class="flex gap-3 flex-1 justify-end">
+                        <button onclick="cancelInputStep2()"
+                            class="flex-1 md:flex-none md:px-6 bg-white text-slate-700 py-4 md:py-3 rounded-2xl font-extrabold shadow-sm border border-slate-200 hover:bg-slate-50 btn-press">작성
+                            취소</button><button onclick="saveMatch()"
+                            class="flex-[2] md:flex-none md:px-10 bg-gradient-to-r from-indigo-500 to-violet-500 text-white py-4 md:py-3 rounded-2xl font-extrabold shadow-lg shadow-indigo-200 btn-press text-lg border border-indigo-700">최종
+                            점수 저장</button>
+                    </div>
+                </div>
             </div>
         </div>
 
         <div id="view-member" class="hidden p-4 admin-only-block animate-fade-in">
+            <div class="pc-member-grid">
+            <div class="pc-member-left">
             <div class="bg-white border border-indigo-100 p-5 rounded-2xl mb-6 shadow-sm">
                 <h3 class="font-extrabold text-indigo-800 mb-3 text-sm flex items-center gap-1.5"><span
                         class="text-lg">📊</span> 엑셀로 일괄 등록</h3><input type="file" id="excel-upload"
@@ -1154,6 +1415,8 @@
                         class="hidden flex-1 bg-slate-200 text-slate-700 py-4 rounded-xl font-extrabold btn-press">취소</button>
                 </div>
             </div>
+            </div>
+            <div class="pc-member-right">
             <div class="mb-4">
                 <div class="flex justify-between items-end mb-3 px-1 gap-2">
                     <h3 class="font-extrabold text-lg text-slate-800">전체 회원 목록</h3>
@@ -1197,6 +1460,8 @@
             <ul id="member-list-display"
                 class="text-sm divide-y divide-slate-100 bg-white border border-slate-100 rounded-2xl shadow-[0_8px_30px_rgb(0,0,0,0.04)] mb-6 overflow-hidden">
             </ul>
+            </div>
+            </div>
         </div>
 
         <div id="view-setting" class="hidden p-4 pb-20 admin-only-block animate-fade-in">
@@ -1582,6 +1847,13 @@
                     선택됨</span>
             </div>
             <div class="p-4 flex-1 overflow-y-auto bg-slate-50/50">
+                <div class="mb-3 flex items-center gap-2">
+                    <input type="text" id="selector-search-input" oninput="filterSelectorList()"
+                        placeholder="🔍 이름 또는 부수 빠른 검색 (예: 홍길동, 5부)"
+                        class="flex-1 bg-white border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs font-bold text-slate-700 outline-none focus:ring-2 focus:ring-indigo-400 shadow-sm">
+                    <button type="button" onclick="clearSelectorSearch()"
+                        class="text-xs font-bold text-slate-500 bg-white border border-slate-200 hover:bg-slate-100 px-3 py-2.5 rounded-xl shrink-0">지우기</button>
+                </div>
                 <div id="selector-sort-panel" class="hidden mb-3 bg-white border border-slate-200 rounded-2xl p-3 shadow-sm">
                     <label for="selector-sort-select" class="block text-[11px] font-extrabold text-slate-500 mb-1.5">정렬 기준</label>
                     <select id="selector-sort-select" onchange="handleSelectorSortChange()"
@@ -1652,6 +1924,11 @@
         <button onclick="switchTab('setting')" id="btn-setting"
             class="tab-item flex-1 flex-col items-center justify-center py-2 relative admin-only btn-press"><span
                 class="tab-icon">⚙️</span><span class="mt-1">설정</span></button>
+        <div class="pc-only-flex ml-auto items-center gap-1.5 text-[11px] font-bold text-slate-400 select-none">
+            <span class="bg-slate-100 text-slate-500 px-2 py-1 rounded-md border border-slate-200">Alt+1~7 탭이동</span>
+            <span class="bg-slate-100 text-slate-500 px-2 py-1 rounded-md border border-slate-200">Ctrl+S 저장</span>
+            <span class="bg-slate-100 text-slate-500 px-2 py-1 rounded-md border border-slate-200">Esc 닫기</span>
+        </div>
     </div>
 
     <script>
@@ -1729,16 +2006,132 @@
         window.multiLeagues = [];
         function getLeagueById(id) { return window.multiLeagues.find(lg => lg.id === id); }
 
-        let isPcMode = sessionStorage.getItem('isPcMode') === 'true';
-        function applyViewMode() {
-            const body = document.getElementById('app-body'); const tabbar = document.getElementById('bottom-tab-bar');
-            const viewToggleBtn = document.getElementById('btn-view-toggle');
-            if (isPcMode) { body.classList.remove('max-w-md'); body.classList.add('max-w-[1200px]'); tabbar.classList.remove('max-w-md'); tabbar.classList.add('max-w-[1200px]'); if (viewToggleBtn) viewToggleBtn.innerText = "📱"; }
-            else { body.classList.add('max-w-md'); body.classList.remove('max-w-[1200px]'); tabbar.classList.add('max-w-md'); tabbar.classList.remove('max-w-[1200px]'); if (viewToggleBtn) viewToggleBtn.innerText = "💻"; }
+        let isPcMode = false;
+        try {
+            const savedPcMode = localStorage.getItem('isPcMode');
+            isPcMode = savedPcMode !== null ? savedPcMode === 'true' : sessionStorage.getItem('isPcMode') === 'true';
+        } catch (e) {
+            isPcMode = sessionStorage.getItem('isPcMode') === 'true';
         }
-        function toggleViewMode() { isPcMode = !isPcMode; sessionStorage.setItem('isPcMode', isPcMode); applyViewMode(); }
+
+        function updatePcInputSummary() {
+            const attendEl = document.getElementById('pc-sum-attend');
+            const awardsEl = document.getElementById('pc-sum-awards');
+            const ratedEl = document.getElementById('pc-sum-rated');
+            if (!attendEl || !awardsEl || !ratedEl || typeof formState === 'undefined') return;
+            const awardKeys = ['lg1', 'lg2', 'lg3', 'tm1', 'tm2', 'tm3', 'tn1', 'tn2', 'tn3', 'utn1', 'utn2', 'utn3', 'ltn1', 'ltn2', 'ltn3', 'db1', 'db2', 'db3', 'ev1'];
+            const filledAwards = awardKeys.filter(k => Array.isArray(formState[k]) && formState[k].length > 0).length;
+            attendEl.innerText = (formState.attend || []).length;
+            awardsEl.innerText = filledAwards;
+            ratedEl.innerText = (formState.ratedGames || []).length;
+        }
+
+        function filterSelectorList() {
+            const input = document.getElementById('selector-search-input');
+            const listEl = document.getElementById('selector-list');
+            if (!input || !listEl) return;
+            const q = input.value.trim().toLowerCase();
+            listEl.querySelectorAll('button').forEach(btn => {
+                const txt = (btn.innerText || '').toLowerCase();
+                btn.style.display = (!q || txt.includes(q)) ? '' : 'none';
+            });
+        }
+
+        function clearSelectorSearch() {
+            const input = document.getElementById('selector-search-input');
+            if (!input) return;
+            input.value = '';
+            filterSelectorList();
+            input.focus();
+        }
+
+        function applyViewMode() {
+            const body = document.getElementById('app-body');
+            const tabbar = document.getElementById('bottom-tab-bar');
+            const viewToggleBtn = document.getElementById('btn-view-toggle');
+            const iconEl = document.getElementById('view-toggle-icon');
+            const labelEl = document.getElementById('view-toggle-label');
+            if (isPcMode) {
+                body.classList.remove('max-w-md');
+                body.classList.add('pc-mode');
+                tabbar.classList.remove('max-w-md');
+                if (iconEl) iconEl.innerText = "📱";
+                if (labelEl) labelEl.innerText = "모바일";
+                if (viewToggleBtn) {
+                    viewToggleBtn.classList.remove('bg-white/20', 'hover:bg-white/30', 'text-white', 'border-white/20');
+                    viewToggleBtn.classList.add('bg-amber-300', 'hover:bg-amber-200', 'text-slate-900', 'border-amber-200');
+                }
+            } else {
+                body.classList.add('max-w-md');
+                body.classList.remove('pc-mode', 'max-w-[1200px]');
+                tabbar.classList.add('max-w-md');
+                tabbar.classList.remove('max-w-[1200px]');
+                if (iconEl) iconEl.innerText = "💻";
+                if (labelEl) labelEl.innerText = "PC모드";
+                if (viewToggleBtn) {
+                    viewToggleBtn.classList.add('bg-white/20', 'hover:bg-white/30', 'text-white', 'border-white/20');
+                    viewToggleBtn.classList.remove('bg-amber-300', 'hover:bg-amber-200', 'text-slate-900', 'border-amber-200');
+                }
+            }
+            updatePcInputSummary();
+        }
+
+        function toggleViewMode() {
+            isPcMode = !isPcMode;
+            try { localStorage.setItem('isPcMode', isPcMode); } catch (e) {}
+            sessionStorage.setItem('isPcMode', isPcMode);
+            applyViewMode();
+        }
+
         function restoreAdminState() { if (sessionStorage.getItem('isAdminLoggedIn') === 'true') { isAdmin = true; document.getElementById('app-body').classList.add('admin-mode-active'); document.getElementById('btn-admin-lock').innerText = "🔓"; } applyViewMode(); }
         restoreAdminState();
+
+        // ⌨️ PC 작업용 키보드 단축키 (Esc: 모달 닫기, Ctrl+S: 저장, Alt+1~7: 탭 전환)
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') {
+                const modalClosers = [
+                    ['winner-selector-modal', () => typeof closeWinnerSelector === 'function' && closeWinnerSelector()],
+                    ['history-date-modal', () => typeof closeHistoryDateModal === 'function' && closeHistoryDateModal()],
+                    ['member-selector-modal', () => typeof closeSelector === 'function' && closeSelector()],
+                    ['team-maker-modal', () => typeof closeTeamMaker === 'function' && closeTeamMaker()],
+                    ['announcement-modal', () => typeof closeAnnouncement === 'function' && closeAnnouncement()],
+                    ['print-option-modal', () => typeof closePrintModal === 'function' && closePrintModal()]
+                ];
+                for (const [id, closeFn] of modalClosers) {
+                    const el = document.getElementById(id);
+                    if (el && !el.classList.contains('hidden')) {
+                        e.preventDefault();
+                        closeFn();
+                        return;
+                    }
+                }
+                return;
+            }
+
+            if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') {
+                const viewInput = document.getElementById('view-input');
+                const step2 = document.getElementById('input-step-2');
+                const viewMember = document.getElementById('view-member');
+                if (viewInput && !viewInput.classList.contains('hidden') && step2 && !step2.classList.contains('hidden')) {
+                    e.preventDefault();
+                    if (typeof saveMatch === 'function') saveMatch();
+                } else if (viewMember && !viewMember.classList.contains('hidden')) {
+                    e.preventDefault();
+                    if (typeof saveMember === 'function') saveMember();
+                }
+                return;
+            }
+
+            if (e.altKey && !e.ctrlKey && !e.metaKey && /^[1-7]$/.test(e.key)) {
+                const tabs = ['ranking', 'history', 'member-public', 'operation', 'input', 'member', 'setting'];
+                const idx = parseInt(e.key, 10) - 1;
+                const targetTab = tabs[idx];
+                if (!targetTab) return;
+                if (idx >= 3 && !isAdmin) return;
+                e.preventDefault();
+                if (typeof switchTab === 'function') switchTab(targetTab);
+            }
+        });
 
         // -------------------------------------------------------------
         // 🏆 Elo 레이팅 시스템 기본 설정
@@ -4581,6 +4974,7 @@
                 `;
                 list.appendChild(item);
             });
+            updatePcInputSummary();
         }
 
         function getSelectorMemberRank(member) {
@@ -4741,8 +5135,14 @@
             document.getElementById('selector-title').innerText = title;
             tempSelectorList = [...(formState[target] || [])];
             if (renderSelectorList(onlyAttendees, target) !== false) {
+                const searchInput = document.getElementById('selector-search-input');
+                if (searchInput) {
+                    searchInput.value = '';
+                    filterSelectorList();
+                }
                 updateSelectorCount();
                 document.getElementById('member-selector-modal').classList.remove('hidden');
+                if (isPcMode && searchInput) setTimeout(() => searchInput.focus(), 60);
             }
         }
 
@@ -5088,6 +5488,7 @@
                 }
             }
             renderOperationPlannedTable();
+            updatePcInputSummary();
         }
 
         function downloadExcelTemplate() { try { const ws_data = [['구분', '부서', '등급', '직책', '직급', '이름(*필수)', '부수(*필수,숫자)', '성별', '상태(활동/휴면)', '연락처'], ['시', '체육진흥과', '연회원', '총무', '주무관', '홍길동', '5', '남', '활동', '010-0000-0000']]; const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(ws_data), "회원등록양식"); XLSX.writeFile(wb, "탁구리그_회원일괄등록_양식.xlsx"); } catch (e) { alert("다운로드 실패"); } }
@@ -6164,7 +6565,7 @@ function renderMembersList() {
             saveDataToStorage();
             switchTab('history');
         }
-        function openInputStep2() { const dateStr = document.getElementById('match-date').value; const typeStr = document.getElementById('match-type').value; document.getElementById('display-match-info').innerText = `${dateStr} | ${typeStr}`; document.getElementById('input-step-1').classList.add('hidden'); document.getElementById('input-step-2').classList.remove('hidden'); if (!editingMatchId) initFormState(); }
+        function openInputStep2() { const dateStr = document.getElementById('match-date').value; const typeStr = document.getElementById('match-type').value; document.getElementById('display-match-info').innerText = `${dateStr} | ${typeStr}`; document.getElementById('input-step-1').classList.add('hidden'); document.getElementById('input-step-2').classList.remove('hidden'); if (!editingMatchId) initFormState(); updatePcInputSummary(); }
         function cancelInputStep2() { document.getElementById('input-step-1').classList.remove('hidden'); document.getElementById('input-step-2').classList.add('hidden'); if (editingMatchId) { editingMatchId = null; document.getElementById('input-form-title').innerText = "1. 모임 기본 정보 입력"; initFormState(); switchTab('history'); } }
         function editMatch(id) { 
             const match = matchHistory.find(m => m.id === id); 
