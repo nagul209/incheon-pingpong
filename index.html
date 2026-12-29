@@ -2080,11 +2080,17 @@
                     body: JSON.stringify(payload)
                 });
             };
+            const sleep = (ms) => new Promise(r => setTimeout(r, ms));
 
             let res = await tryCall(cachedGeminiModel);
-            if (res.status !== 404) return res;
+            // 일시적 서버 혼잡(503/429)이면 1.5초 후 1회 재시도
+            if (res.status === 503 || res.status === 429) {
+                await sleep(1500);
+                res = await tryCall(cachedGeminiModel);
+            }
+            if (res.ok || (res.status !== 404 && res.status !== 503 && res.status !== 429)) return res;
 
-            // 404(모델 종료/미지원) 시 사용 가능한 최신 flash 모델 자동 조회 후 재시도
+            // 404(모델 종료) 또는 지속적인 503/429 시 다른 사용 가능한 Gemini 모델로 자동 전환 재시도
             try {
                 const listRes = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(apiKey)}`);
                 if (listRes.ok) {
@@ -2092,18 +2098,25 @@
                     const candidates = (listData.models || [])
                         .filter(m => Array.isArray(m.supportedGenerationMethods) && m.supportedGenerationMethods.includes('generateContent'))
                         .map(m => (m.name || '').replace(/^models\//, ''))
-                        .filter(name => name.includes('gemini') && name !== cachedGeminiModel);
-                    const preferred = candidates.find(n => n.includes('3.5-flash'))
-                        || candidates.find(n => n.includes('flash-lite'))
-                        || candidates.find(n => n.includes('flash'))
-                        || candidates[0];
-                    if (preferred) {
-                        cachedGeminiModel = preferred;
-                        res = await tryCall(preferred);
+                        .filter(name => name.includes('gemini') && !name.includes('embedding') && name !== cachedGeminiModel);
+                    const sorted = [
+                        ...candidates.filter(n => n.includes('flash') && !n.includes('thinking')),
+                        ...candidates.filter(n => !n.includes('flash'))
+                    ];
+                    const tried = new Set([cachedGeminiModel]);
+                    for (const alt of sorted.slice(0, 3)) {
+                        if (tried.has(alt)) continue;
+                        tried.add(alt);
+                        const altRes = await tryCall(alt);
+                        if (altRes.ok) {
+                            cachedGeminiModel = alt;
+                            return altRes;
+                        }
+                        res = altRes;
                     }
                 }
             } catch (e) {
-                console.warn('Gemini 모델 자동 탐색 실패:', e);
+                console.warn('Gemini 대체 모델 탐색 실패:', e);
             }
             return res;
         }
@@ -8247,8 +8260,14 @@ ${modeHintMap[aiChatMode] || modeHintMap.auto}
                 }
             } catch (err) {
                 console.error(err);
-                loadingBubble.innerHTML = `<span class="text-rose-600 font-bold">❌ 오류가 발생했습니다: ${escapeHTML(err.message)}</span>`;
+                const retryHint = imagesToSend.length > 0 ? '<br><span class="text-[11px] text-slate-500 font-medium">※ 첨부한 사진은 아래에 그대로 유지했습니다. 잠시 후 [전송]만 다시 눌러주세요.</span>' : '';
+                loadingBubble.innerHTML = `<span class="text-rose-600 font-bold">❌ 오류가 발생했습니다: ${escapeHTML(err.message)}</span>${retryHint}`;
                 aiChatHistory.pop();
+                if (imagesToSend.length > 0 && aiPendingImages.length === 0) {
+                    aiPendingImages = [...imagesToSend];
+                    renderAiAttachments();
+                }
+                if (userText && !inputEl.value) inputEl.value = userText;
             } finally {
                 sendBtn.disabled = false;
                 sendBtn.innerText = '전송';
