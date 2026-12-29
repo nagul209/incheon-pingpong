@@ -921,7 +921,6 @@
                                 <option value="default">등급순</option>
                                 <option value="name">이름순</option>
                                 <option value="handicap">부수순</option>
-                                <option value="rating">레이팅점수순</option>
                             </select>
                         </div>
                         <span id="public-member-count" class="text-[10px] font-bold text-slate-400 whitespace-nowrap">총
@@ -1237,86 +1236,6 @@
                         </div>
                     </div>
                     </div>
-
-                    <!-- 레이팅 경기 입력 섹션 -->
-                    <div
-                        class="bg-indigo-900 p-5 rounded-2xl border border-indigo-700 shadow-lg mb-6 text-white overflow-hidden relative">
-                        <div class="absolute -right-6 -top-6 text-7xl opacity-10">📈</div>
-                        <h3 class="font-extrabold text-base mb-4 flex items-center gap-2 relative z-10">
-                            <span>🏆</span> 레이팅 반영 설정
-                        </h3>
-
-                        <div
-                            class="flex items-center gap-3 mb-5 bg-white/10 p-3 rounded-xl border border-white/20 relative z-10">
-                            <label class="relative inline-flex items-center cursor-pointer">
-                                <input type="checkbox" id="match-is-rated" class="sr-only peer"
-                                    onchange="toggleRatedMatch(this.checked)">
-                                <div
-                                    class="w-11 h-6 bg-indigo-800 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-500">
-                                </div>
-                                <span class="ml-3 text-sm font-extrabold">레이팅 반영 경기</span>
-                            </label>
-                        </div>
-
-                        <div id="rated-config-panel" class="hidden space-y-4 animate-slide-down relative z-10">
-                            <div
-                                class="flex items-center gap-3 mb-3 bg-white/10 p-3 rounded-xl border border-white/20">
-                                <label class="relative inline-flex items-center cursor-pointer">
-                                    <input type="checkbox" id="auto-extract-rated" class="sr-only peer" checked>
-                                    <div
-                                        class="w-11 h-6 bg-indigo-800 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-500">
-                                    </div>
-                                    <span class="ml-3 text-sm font-extrabold">운영 탭 경기 결과 자동 가져오기</span>
-                                </label>
-                            </div>
-                            <div>
-                                <label class="block text-[10px] font-bold text-indigo-300 mb-1.5 ml-1 uppercase">K-Factor
-                                    (반영 가중치)</label>
-                                <div class="flex gap-2">
-                                    <select id="match-k-factor" onchange="handleKFactorChange()"
-                                        class="flex-1 bg-white/20 border border-white/30 text-white p-3 rounded-xl text-sm focus:ring-2 focus:ring-white transition font-bold outline-none">
-                                        <option value="16" class="text-slate-800">연습 경기 (K=16)</option>
-                                        <option value="32" selected class="text-slate-800">정기 모임 (K=32)</option>
-                                        <option value="48" class="text-slate-800">공식 대회 (K=48)</option>
-                                        <option value="manual" class="text-slate-800">수동 입력</option>
-                                    </select>
-                                    <input type="number" id="match-k-factor-manual"
-                                        class="hidden w-20 bg-white/20 border border-white/30 text-white p-3 rounded-xl text-sm text-center font-bold outline-none"
-                                        value="32" oninput="formState.kFactor = parseInt(this.value)">
-                                </div>
-                            </div>
-
-                            <div class="bg-white/10 p-4 rounded-xl border border-white/20">
-                                <label class="block text-[10px] font-bold text-indigo-300 mb-2 ml-1 uppercase">개별 경기 결과
-                                    추가</label>
-                                <div class="grid grid-cols-2 gap-2 mb-3">
-                                    <button onclick="openRatedGameSelector('p1')" id="rated-p1-btn"
-                                        class="bg-white/20 border border-white/30 py-3 rounded-xl text-xs font-bold hover:bg-white/30 transition">승자
-                                        선택</button>
-                                    <button onclick="openRatedGameSelector('p2')" id="rated-p2-btn"
-                                        class="bg-white/20 border border-white/30 py-3 rounded-xl text-xs font-bold hover:bg-white/30 transition">패자
-                                        선택</button>
-                                </div>
-                                <div class="flex gap-2 mb-3">
-                                    <input type="number" id="rated-s1" placeholder="승자 세트"
-                                        class="flex-1 bg-white/20 border border-white/30 text-white p-3 rounded-xl text-xs text-center font-bold placeholder-white/40"
-                                        value="3">
-                                    <div class="flex items-center text-white/40 font-bold">:</div>
-                                    <input type="number" id="rated-s2" placeholder="패자 세트"
-                                        class="flex-1 bg-white/20 border border-white/30 text-white p-3 rounded-xl text-xs text-center font-bold placeholder-white/40"
-                                        value="0">
-                                </div>
-                                <button onclick="addRatedGame()"
-                                    class="w-full bg-emerald-500 text-white py-3 rounded-xl font-black shadow-md hover:bg-emerald-600 transition btn-press">경기
-                                    결과 추가하기</button>
-                            </div>
-
-                            <div class="space-y-2 max-h-[200px] overflow-y-auto pr-1 custom-scrollbar"
-                                id="rated-games-list">
-                                <!-- 추가된 경기 목록 -->
-                            </div>
-                        </div>
-                    </div>
                 </div>
                 </div>
 
@@ -1324,7 +1243,6 @@
                     <div id="pc-input-summary" class="pc-only-flex items-center gap-3 text-xs font-extrabold text-slate-600 flex-wrap">
                         <span class="bg-indigo-50 text-indigo-700 border border-indigo-100 px-2.5 py-1 rounded-lg">참석 <b id="pc-sum-attend">0</b>명</span>
                         <span class="bg-emerald-50 text-emerald-700 border border-emerald-100 px-2.5 py-1 rounded-lg">수상 입력 <b id="pc-sum-awards">0</b>항목</span>
-                        <span class="bg-violet-50 text-violet-700 border border-violet-100 px-2.5 py-1 rounded-lg">레이팅 <b id="pc-sum-rated">0</b>경기</span>
                         <span class="text-[11px] text-slate-400 font-bold">단축키: Ctrl+S 저장 · Esc 닫기</span>
                     </div>
                     <div class="flex gap-3 flex-1 justify-end">
@@ -1471,7 +1389,6 @@
                             <option value="default">🔢 등급순</option>
                             <option value="name">🔤 이름 가나다순</option>
                             <option value="handicap">📉 부수 낮은순</option>
-                            <option value="rating">📈 레이팅점수순</option>
                         </select>
                     </div>
                 </div>
@@ -1500,17 +1417,6 @@
                 <button onclick="startNewSeason()"
                     class="w-full bg-white text-emerald-700 py-3.5 rounded-xl font-extrabold shadow-md btn-press relative z-10">보관하고
                     새 시즌 시작하기</button>
-            </div>
-            <div class="mb-5 bg-white/60 p-4 rounded-2xl border border-slate-100 shadow-sm">
-                <div class="text-sm font-extrabold text-slate-800 mb-4 flex items-center gap-1.5 leading-tight">
-                    <span class="text-lg">🏆</span> 레이팅 시스템 관리
-                </div>
-                <div class="space-y-3">
-                    <button onclick="recalculateEloFromHistory()" class="w-full py-4 bg-gradient-to-br from-indigo-600 to-indigo-700 text-white font-black rounded-xl shadow-lg border-b-4 border-indigo-900 active:border-b-0 active:translate-y-1 transition-all flex flex-col items-center btn-press">
-                        <span class="text-sm">🔄 과거 기록 기반 레이팅 전수 재계산</span>
-                        <span class="text-[9px] text-indigo-100/80 font-bold mt-1">모든 과거 개인전 기록을 분석하여 처음부터 다시 산출합니다.</span>
-                    </button>
-                </div>
             </div>
             <div class="bg-white p-6 rounded-2xl border border-slate-100 shadow-[0_8px_30px_rgb(0,0,0,0.04)] mb-6">
                 <h2 class="font-extrabold text-lg text-slate-800 mb-4 flex items-center gap-2"><span>🗄️</span> 보관된 과거
@@ -1648,74 +1554,6 @@
                         class="w-full bg-slate-800 text-white py-3.5 rounded-xl font-bold shadow-md mt-4 btn-press">룰 저장
                         및 즉시 재계산</button>
                 </div>
-            </div>
-
-            <div class="bg-white p-6 rounded-2xl border border-slate-100 shadow-[0_8px_30px_rgb(0,0,0,0.04)] mb-6">
-                <h2 class="font-extrabold text-lg text-slate-800 mb-4 flex items-center gap-2"><span>📈</span> 부수별 레이팅 기본값 설정
-                </h2>
-                <p class="text-[11px] text-slate-500 mb-4 font-medium">신규 회원 등록 및 레이팅 재계산 시 적용되는 부수별 시작 점수입니다.</p>
-                <div class="grid grid-cols-3 gap-x-3 gap-y-4">
-                    <div>
-                        <div class="text-[10px] text-slate-400 font-bold mb-1 ml-1">1부</div>
-                        <input type="number" id="cfg-rating-1" class="w-full border border-slate-200 p-2 rounded-lg text-center font-bold text-indigo-600 bg-slate-50">
-                    </div>
-                    <div>
-                        <div class="text-[10px] text-slate-400 font-bold mb-1 ml-1">2부</div>
-                        <input type="number" id="cfg-rating-2" class="w-full border border-slate-200 p-2 rounded-lg text-center font-bold text-indigo-600 bg-slate-50">
-                    </div>
-                    <div>
-                        <div class="text-[10px] text-slate-400 font-bold mb-1 ml-1">3부</div>
-                        <input type="number" id="cfg-rating-3" class="w-full border border-slate-200 p-2 rounded-lg text-center font-bold text-indigo-600 bg-slate-50">
-                    </div>
-                    <div>
-                        <div class="text-[10px] text-slate-400 font-bold mb-1 ml-1">4부</div>
-                        <input type="number" id="cfg-rating-4" class="w-full border border-slate-200 p-2 rounded-lg text-center font-bold text-indigo-600 bg-slate-50">
-                    </div>
-                    <div>
-                        <div class="text-[10px] text-slate-400 font-bold mb-1 ml-1">5부</div>
-                        <input type="number" id="cfg-rating-5" class="w-full border border-slate-200 p-2 rounded-lg text-center font-bold text-indigo-600 bg-slate-50">
-                    </div>
-                    <div>
-                        <div class="text-[10px] text-slate-400 font-bold mb-1 ml-1">6부</div>
-                        <input type="number" id="cfg-rating-6" class="w-full border border-slate-200 p-2 rounded-lg text-center font-bold text-indigo-600 bg-slate-50">
-                    </div>
-                    <div>
-                        <div class="text-[10px] text-slate-400 font-bold mb-1 ml-1">7부</div>
-                        <input type="number" id="cfg-rating-7" class="w-full border border-slate-200 p-2 rounded-lg text-center font-bold text-indigo-600 bg-slate-50">
-                    </div>
-                    <div>
-                        <div class="text-[10px] text-slate-400 font-bold mb-1 ml-1">8부</div>
-                        <input type="number" id="cfg-rating-8" class="w-full border border-slate-200 p-2 rounded-lg text-center font-bold text-indigo-600 bg-slate-50">
-                    </div>
-                    <div>
-                        <div class="text-[10px] text-slate-400 font-bold mb-1 ml-1">9부</div>
-                        <input type="number" id="cfg-rating-9" class="w-full border border-slate-200 p-2 rounded-lg text-center font-bold text-indigo-600 bg-slate-50">
-                    </div>
-                    <div>
-                        <div class="text-[10px] text-slate-400 font-bold mb-1 ml-1">10부</div>
-                        <input type="number" id="cfg-rating-10" class="w-full border border-slate-200 p-2 rounded-lg text-center font-bold text-indigo-600 bg-slate-50">
-                    </div>
-                    <div>
-                        <div class="text-[10px] text-slate-400 font-bold mb-1 ml-1">11부</div>
-                        <input type="number" id="cfg-rating-11" class="w-full border border-slate-200 p-2 rounded-lg text-center font-bold text-indigo-600 bg-slate-50">
-                    </div>
-                    <div>
-                        <div class="text-[10px] text-slate-400 font-bold mb-1 ml-1">12부</div>
-                        <input type="number" id="cfg-rating-12" class="w-full border border-slate-200 p-2 rounded-lg text-center font-bold text-indigo-600 bg-slate-50">
-                    </div>
-                </div>
-                <div class="mt-6 pt-6 border-t border-slate-100">
-                    <label class="block text-xs font-bold text-slate-500 mb-1.5">레이팅 반영 가중치 (K-Factor)</label>
-                    <div class="flex items-center gap-3">
-                        <input type="number" id="cfg-k-factor" class="w-20 border border-slate-200 p-3 rounded-xl text-center font-bold text-indigo-600 bg-slate-50 focus:ring-2 focus:ring-indigo-500 outline-none transition-all">
-                        <div class="flex-1">
-                            <p class="text-[11px] text-slate-500 font-medium leading-relaxed">기본값: 32 (숫자가 클수록 한 경기의 점수 변동폭이 커집니다)</p>
-                            <p class="text-[10px] text-slate-400">보통 16, 32, 48 등이 사용됩니다.</p>
-                        </div>
-                    </div>
-                </div>
-                <button onclick="saveRatingConfig()"
-                    class="w-full bg-indigo-600 text-white py-3.5 rounded-xl font-bold shadow-md mt-6 btn-press">레이팅 기본값 저장</button>
             </div>
 
             <div class="bg-white p-6 rounded-2xl border border-slate-100 shadow-[0_8px_30px_rgb(0,0,0,0.04)] mb-6">
@@ -2105,15 +1943,6 @@
                                     <input type="text" id="ai-f-ev1" placeholder="이벤트 우승" class="w-full bg-yellow-50 border border-yellow-200 rounded-lg px-2 py-1 text-xs font-bold">
                                 </div>
                             </div>
-                            <div class="bg-indigo-50 p-2.5 rounded-xl border border-indigo-200">
-                                <div class="flex justify-between items-center mb-1">
-                                    <span class="text-[11px] font-extrabold text-indigo-800">📈 추출된 레이팅 개별 경기</span>
-                                    <label class="text-[11px] font-bold text-indigo-700 flex items-center gap-1 cursor-pointer">
-                                        <input type="checkbox" id="ai-apply-rated" checked class="accent-indigo-600"> 함께 반영 (<span id="ai-f-rated-count">0</span>경기)
-                                    </label>
-                                </div>
-                                <div id="ai-f-rated-preview" class="text-[11px] text-indigo-900/80 max-h-28 overflow-y-auto space-y-0.5"></div>
-                            </div>
                         </div>
                     </div>
 
@@ -2223,17 +2052,13 @@
             defaultTab: "ranking", 
             announcePrefix: "🏓 [ {date} {type} 결과 ]\n\n", 
             announceSuffix: "\n모두 수고하셨습니다! 다음 모임에서 뵙겠습니다. 👏", 
-            pastSeasons: [],
-            handicapInitialRatings: {
-                1: 2150, 2: 2000, 3: 1850, 4: 1700, 5: 1550, 6: 1400, 7: 1250, 8: 1100, 9: 950, 10: 800, 11: 650, 12: 500
-            },
-            defaultKFactor: 32
+            pastSeasons: []
         };
         
         let defaultScoreRules = { attend: 3.0, sincerity: 0.5, lg1: 2.5, lg2: 2.0, lg3: 1.5, tm1: 2.5, tm2: 2.0, tm3: 1.5, tn1: 2.5, tn2: 2.0, tn3: 1.5, utn1: 2.5, utn2: 2.0, utn3: 1.5, ltn1: 2.5, ltn2: 2.0, ltn3: 1.5, db1: 2.0, db2: 1.5, db3: 1.0, ev1: 2.0 };
         let appConfig = { ...defaultAppConfig }; let scoreRules = { ...defaultScoreRules }; let members = []; let matchHistory = []; let nextMemberId = 1; let nextMatchId = 1;
 
-        let formState = { attend: [], lazy: [], lg1: [], lg2: [], lg3: [], tm1: [], tm2: [], tm3: [], tn1: [], tn2: [], tn3: [], utn1: [], utn2: [], utn3: [], ltn1: [], ltn2: [], ltn3: [], db1: [], db2: [], db3: [], ev1: [], opAttend: [], opPlanned: [], opParticipantChecks: {}, ratedGames: [], isRatedMatch: false, kFactor: (appConfig.defaultKFactor || 32), autoExtractRated: true };
+        let formState = { attend: [], lazy: [], lg1: [], lg2: [], lg3: [], tm1: [], tm2: [], tm3: [], tn1: [], tn2: [], tn3: [], utn1: [], utn2: [], utn3: [], ltn1: [], ltn2: [], ltn3: [], db1: [], db2: [], db3: [], ev1: [], opAttend: [], opPlanned: [], opParticipantChecks: {} };
         let currentSelectorTarget = ''; let tempSelectorList = []; let isSinglePickMode = false;
         let currentSelectorOnlyAttendees = false;
         let selectorSortMode = { opAttend: 'handicap' };
@@ -2251,13 +2076,11 @@
         function updatePcInputSummary() {
             const attendEl = document.getElementById('pc-sum-attend');
             const awardsEl = document.getElementById('pc-sum-awards');
-            const ratedEl = document.getElementById('pc-sum-rated');
-            if (!attendEl || !awardsEl || !ratedEl || typeof formState === 'undefined') return;
+            if (!attendEl || !awardsEl || typeof formState === 'undefined') return;
             const awardKeys = ['lg1', 'lg2', 'lg3', 'tm1', 'tm2', 'tm3', 'tn1', 'tn2', 'tn3', 'utn1', 'utn2', 'utn3', 'ltn1', 'ltn2', 'ltn3', 'db1', 'db2', 'db3', 'ev1'];
             const filledAwards = awardKeys.filter(k => Array.isArray(formState[k]) && formState[k].length > 0).length;
             attendEl.innerText = (formState.attend || []).length;
             awardsEl.innerText = filledAwards;
-            ratedEl.innerText = (formState.ratedGames || []).length;
         }
 
         function filterSelectorList() {
@@ -2369,21 +2192,6 @@
             }
         });
 
-        // -------------------------------------------------------------
-        // 🏆 Elo 레이팅 시스템 기본 설정
-        // -------------------------------------------------------------
-        function migrateRatings() {
-            let migrated = false;
-            const initialRatings = appConfig.handicapInitialRatings || defaultAppConfig.handicapInitialRatings;
-            members.forEach(m => {
-                if (m.currentRating === undefined) {
-                    m.currentRating = initialRatings[m.handicap] || 1550;
-                    migrated = true;
-                }
-            });
-            return migrated;
-        }
-
         function normalizeName(name) {
             if (!name) return "";
             return String(name)
@@ -2394,23 +2202,7 @@
                 .trim();
         }
 
-        function getRatingHandicap(rating) {
-            if (!rating) return "";
-            const initialRatings = appConfig.handicapInitialRatings || defaultAppConfig.handicapInitialRatings;
-            const sortedLevels = Object.keys(initialRatings).sort((a, b) => a - b);
-            for (let h of sortedLevels) {
-                if (rating >= initialRatings[h]) return h + "부";
-            }
-            return "12부";
-        }
-
-        function calculateEloUpdate(ratingA, ratingB, scoreA, scoreB, kFactor = (appConfig.defaultKFactor || 32)) {
-            const expectedA = 1 / (1 + Math.pow(10, (ratingB - ratingA) / 400));
-            const actualA = scoreA > scoreB ? 1 : (scoreA === scoreB ? 0.5 : 0);
-            return Math.round(kFactor * (actualA - expectedA));
-        }
-
-        // --- 🏆 Elo 기록 분석 및 자동 추출 헬퍼 함수 ---
+        // --- 경기 기록 분석 및 자동 추출 헬퍼 함수 ---
         function extractGamesFromQualifier(qualifierResults) {
             const games = [];
             if (!qualifierResults) return games;
@@ -2475,75 +2267,40 @@
             return games;
         }
 
-        function recalculateEloFromHistory() {
-            if (!isAdmin) return;
-            if (!confirm("⚠️ 주의: 모든 멤버의 레이팅 점수가 초기화된 후, 전체 경기 기록을 분석하여 처음부터 다시 계산합니다.\n\n이 작업은 기존의 조별 리그와 토너먼트 기록을 모두 포함합니다. 진행하시겠습니까?")) return;
-            
-            // 1. 초기 레이팅으로 리셋
-            const initialRatings = appConfig.handicapInitialRatings || defaultAppConfig.handicapInitialRatings;
-            members.forEach(m => {
-                const h = parseInt(m.handicap) || 5;
-                m.currentRating = initialRatings[h] || 1550;
-            });
-            
-            // 2. 날짜순 정렬
-            const sortedMatches = [...matchHistory].sort((a, b) => new Date(a.date || 0) - new Date(b.date || 0));
-            
-            let totalGamesCount = 0;
-            let qualifierGames = 0;
-            let tournamentGames = 0;
-            let manualGames = 0;
-            let failedMatches = []; // 디버깅용
-
-            sortedMatches.forEach(match => {
-                const games = [];
-                if (match.isRatedMatch && match.ratedGames && match.ratedGames.length > 0) {
-                    games.push(...match.ratedGames.map(g => ({ 
-                        p1: g.p1, p2: g.p2, s1: g.s1, s2: g.s2, k: g.kFactor || match.kFactor || 32 
-                    })));
-                    manualGames += match.ratedGames.length;
-                } else {
-                    if (match.qualifierResults) {
-                        const qGames = extractGamesFromQualifier(match.qualifierResults);
-                        games.push(...qGames);
-                        qualifierGames += qGames.length;
-                    }
-                    if (match.tournamentResults) {
-                        const tGames = extractGamesFromTournament(match.tournamentResults);
-                        games.push(...tGames);
-                        tournamentGames += tGames.length;
-                    }
-                }
-                
-                games.forEach(g => {
-                    const n1 = normalizeName(g.p1);
-                    const n2 = normalizeName(g.p2);
-                    const m1 = members.find(m => normalizeName(m.name) === n1);
-                    const m2 = members.find(m => normalizeName(m.name) === n2);
-                    
-                    if (m1 && m2) {
-                        const change = calculateEloUpdate(m1.currentRating || 1550, m2.currentRating || 1550, g.s1, g.s2, g.k || appConfig.defaultKFactor || 32);
-                        m1.currentRating = (m1.currentRating || 1550) + change;
-                        m2.currentRating = (m2.currentRating || 1550) - change;
-                        totalGamesCount++;
-                    } else {
-                        if (failedMatches.length < 5) {
-                            if (!m1) failedMatches.push(`'${g.p1}'(찾지못함) vs '${g.p2}'`);
-                            else if (!m2) failedMatches.push(`'${g.p1}' vs '${g.p2}'(찾지못함)`);
-                        }
-                    }
+        let legacyRatingPurgeDone = false;
+        function stripLegacyRatingFields() {
+            let changed = false;
+            const cleanMembersList = (list) => {
+                if (!Array.isArray(list)) return;
+                list.forEach(m => {
+                    if (m && 'currentRating' in m) { delete m.currentRating; changed = true; }
                 });
-            });
-            
-            saveDataToStorage();
-            renderAll();
-            
-            let debugMsg = "";
-            if (failedMatches.length > 0) {
-                debugMsg = `\n\n⚠️ 매칭 실패 예시 (멤버 명단에 이름이 정확히 있는지 확인 필요):\n- ${failedMatches.join('\n- ')}`;
+            };
+            const cleanMatchesList = (list) => {
+                if (!Array.isArray(list)) return;
+                list.forEach(m => {
+                    if (!m) return;
+                    ['ratedGames', 'isRatedMatch', 'kFactor', 'autoExtractRated'].forEach(k => {
+                        if (k in m) { delete m[k]; changed = true; }
+                    });
+                });
+            };
+            cleanMembersList(members);
+            cleanMatchesList(matchHistory);
+            if (appConfig) {
+                if ('handicapInitialRatings' in appConfig) { delete appConfig.handicapInitialRatings; changed = true; }
+                if ('defaultKFactor' in appConfig) { delete appConfig.defaultKFactor; changed = true; }
+                if (Array.isArray(appConfig.pastSeasons)) {
+                    appConfig.pastSeasons.forEach(s => {
+                        if (!s) return;
+                        cleanMembersList(s.members);
+                        cleanMembersList(s.ranking);
+                        cleanMatchesList(s.matchHistory);
+                        cleanMatchesList(s.history);
+                    });
+                }
             }
-
-            alert(`✅ 재계산 완료!\n\n- 예선 리그: ${qualifierGames}경기\n- 본선 토너먼트: ${tournamentGames}경기\n- 전용 레이팅 기록: ${manualGames}경기\n-------------------\n- 총 반영된 매치: ${totalGamesCount}경기${debugMsg}`);
+            return changed;
         }
 
         function applyParsedData(parsed) {
@@ -2558,7 +2315,7 @@
             formState.opParticipantChecks = parsed.opParticipantChecks || {};
             normalizeOperationParticipantChecks();
             
-            // Firebase는 빈 객체 {}rk null로 변환되므로 players/groupSizes를 항상 방어
+            // Firebase는 빈 객체 {}가 null로 변환되므로 players/groupSizes를 항상 방어
             if (parsed.multiLeagues) window.multiLeagues = parsed.multiLeagues.map(lg => ({
                 ...lg,
                 players: lg.players || {},
@@ -2567,7 +2324,7 @@
             }));
             
             nextMemberId = parsed.nextMemberId || 1; nextMatchId = parsed.nextMatchId || 1;
-            migrateRatings();
+            const hadLegacyRatings = stripLegacyRatingFields();
             renderAll();
             
             // 운영탭이 현재 표시 중이면 리스트 재렌더링을 하지 않음 → 스크롤 위치와 입력중인 데이터를 보호
@@ -2579,6 +2336,14 @@
             }
             
             if (isAdmin) loadSettingsUI();
+            if (hadLegacyRatings && !legacyRatingPurgeDone) {
+                if (isAdmin) {
+                    legacyRatingPurgeDone = true;
+                    setTimeout(() => saveDataToStorage(), 300);
+                } else {
+                    window.pendingLegacyRatingDbCleanup = true;
+                }
+            }
         }
         function loadLocalFallback() {
             try {
@@ -2629,6 +2394,7 @@
         function saveDataToStorage() {
             if (!isAdmin) return;
             syncMultiLeaguesFromDOM();
+            stripLegacyRatingFields();
             const dataToSave = { 
                 members, 
                 matchHistory, 
@@ -2661,7 +2427,7 @@
 
         function toggleAdmin() {
             if (isAdmin) { isAdmin = false; sessionStorage.removeItem('isAdminLoggedIn'); document.getElementById('app-body').classList.remove('admin-mode-active'); document.getElementById('btn-admin-lock').innerText = "🔒"; if (!['ranking', 'history'].includes(getCurrentTab())) switchTab('ranking'); }
-            else { const pw = prompt("관리자 비밀번호를 입력하세요.\n(기본: 0000)"); if (pw === appConfig.password) { isAdmin = true; sessionStorage.setItem('isAdminLoggedIn', 'true'); document.getElementById('app-body').classList.add('admin-mode-active'); document.getElementById('btn-admin-lock').innerText = "🔓"; loadSettingsUI(); } else if (pw !== null) alert("비밀번호가 틀렸습니다."); }
+            else { const pw = prompt("관리자 비밀번호를 입력하세요.\n(기본: 0000)"); if (pw === appConfig.password) { isAdmin = true; sessionStorage.setItem('isAdminLoggedIn', 'true'); document.getElementById('app-body').classList.add('admin-mode-active'); document.getElementById('btn-admin-lock').innerText = "🔓"; loadSettingsUI(); if (window.pendingLegacyRatingDbCleanup && !legacyRatingPurgeDone) { legacyRatingPurgeDone = true; window.pendingLegacyRatingDbCleanup = false; setTimeout(() => saveDataToStorage(), 200); } } else if (pw !== null) alert("비밀번호가 틀렸습니다."); }
             renderAll();
         }
         function getCurrentTab() { return ['ranking', 'input', 'history', 'member', 'setting', 'operation', 'member-public'].find(t => document.getElementById(`btn-${t}`).classList.contains('tab-active')); }
@@ -5069,150 +4835,6 @@
         // ==============================================================================
         // 공통 UI 스크립트 및 기타 함수
         // ==============================================================================
-        // -------------------------------------------------------------
-        // 🏆 Elo 레이팅 관리 함수
-        // -------------------------------------------------------------
-        function toggleRatedMatch(checked) {
-            formState.isRatedMatch = checked;
-            const panel = document.getElementById('rated-config-panel');
-            if (panel) {
-                if (checked) {
-                    panel.classList.remove('hidden');
-                    panel.classList.add('animate-slide-down');
-                } else {
-                    panel.classList.add('hidden');
-                    panel.classList.remove('animate-slide-down');
-                }
-            }
-        }
-
-        function handleKFactorChange() {
-            const val = document.getElementById('match-k-factor').value;
-            const manualInput = document.getElementById('match-k-factor-manual');
-            if (val === 'manual') {
-                if (manualInput) {
-                    manualInput.classList.remove('hidden');
-                    formState.kFactor = parseInt(manualInput.value) || 32;
-                }
-            } else {
-                if (manualInput) manualInput.classList.add('hidden');
-                formState.kFactor = parseInt(val);
-            }
-        }
-
-        function openRatedGameSelector(type) {
-            currentSelectorTarget = `rated-${type}`;
-            const attendees = formState.attend || [];
-            if (attendees.length === 0) {
-                alert("참석자를 먼저 선택해주세요.");
-                return;
-            }
-            // 참석자 중 실제 멤버(ID가 있는 사람)만 필터링 (비회원은 레이팅 불가)
-            tempSelectorList = attendees.filter(name => members.some(m => m.name === name));
-            isSinglePickMode = true;
-            
-            const titleEl = document.getElementById('selector-title');
-            if (titleEl) titleEl.innerText = type === 'p1' ? "승자 선택" : "패자 선택";
-            const countEl = document.getElementById('selector-count');
-            if (countEl) countEl.classList.add('hidden');
-            
-            renderSelectorList(true, 'rated');
-            document.getElementById('member-selector-modal').classList.remove('hidden');
-            
-            window.singlePickCallback = function (memberId) {
-                const m = members.find(x => x.id == memberId);
-                if (m) {
-                    const btn = document.getElementById(`rated-${type}-btn`);
-                    if (btn) btn.innerText = m.name;
-                    closeSelector();
-                }
-            };
-        }
-
-        async function addRatedGame() {
-            const p1Btn = document.getElementById('rated-p1-btn');
-            const p2Btn = document.getElementById('rated-p2-btn');
-            if (!p1Btn || !p2Btn) return;
-
-            const p1Name = p1Btn.innerText;
-            const p2Name = p2Btn.innerText;
-            const s1Input = document.getElementById('rated-s1');
-            const s2Input = document.getElementById('rated-s2');
-            const s1 = parseInt(s1Input ? s1Input.value : 0) || 0;
-            const s2 = parseInt(s2Input ? s2Input.value : 0) || 0;
-
-            if (p1Name === '승자 선택' || p2Name === '패자 선택') {
-                alert("승자와 패자를 모두 선택해주세요.");
-                return;
-            }
-            if (p1Name === p2Name) {
-                alert("승자와 패자가 같을 수 없습니다.");
-                return;
-            }
-
-            const kFactorVal = document.getElementById('match-k-factor').value;
-            const manualKInput = document.getElementById('match-k-factor-manual');
-            const k = kFactorVal === 'manual' ? (parseInt(manualKInput ? manualKInput.value : 32) || 32) : parseInt(kFactorVal);
-
-            const m1 = members.find(m => m.name === p1Name);
-            const m2 = members.find(m => m.name === p2Name);
-
-            if (!m1 || !m2) {
-                alert("회원 정보를 찾을 수 없습니다.");
-                return;
-            }
-
-            const change = calculateEloUpdate(m1.currentRating, m2.currentRating, s1, s2, k);
-
-            formState.ratedGames.push({
-                p1: p1Name, p2: p2Name, s1: s1, s2: s2, 
-                p1Rating: m1.currentRating, p2Rating: m2.currentRating,
-                p1Change: change, p2Change: -change,
-                k: k
-            });
-
-            renderRatedGames();
-            p1Btn.innerText = '승자 선택';
-            p2Btn.innerText = '패자 선택';
-            if (s1Input) s1Input.value = 3;
-            if (s2Input) s2Input.value = 0;
-        }
-
-        function removeRatedGame(index) {
-            formState.ratedGames.splice(index, 1);
-            renderRatedGames();
-        }
-
-        function renderRatedGames() {
-            const list = document.getElementById('rated-games-list');
-            if (!list) return;
-            list.innerHTML = '';
-            formState.ratedGames.forEach((g, idx) => {
-                const item = document.createElement('div');
-                item.className = "bg-white/10 p-3 rounded-xl border border-white/20 flex justify-between items-center animate-fade-in mb-2 last:mb-0";
-                item.innerHTML = `
-                    <div class="flex-1">
-                        <div class="flex items-center gap-2 mb-1">
-                            <span class="text-emerald-400 font-black text-[10px] w-8">WIN</span>
-                            <span class="font-bold text-sm text-white">${escapeHTML(g.p1)}</span>
-                            <span class="text-[10px] text-white/50 ml-1.5">${g.p1Rating} <span class="text-emerald-400">+${g.p1Change}</span></span>
-                        </div>
-                        <div class="flex items-center gap-2">
-                            <span class="text-rose-400 font-black text-[10px] w-8">LOSE</span>
-                            <span class="font-bold text-sm text-white">${escapeHTML(g.p2)}</span>
-                            <span class="text-[10px] text-white/50 ml-1.5">${g.p2Rating} <span class="text-rose-400">${g.p2Change}</span></span>
-                        </div>
-                    </div>
-                    <div class="flex flex-col items-end gap-1.5">
-                        <span class="bg-white/20 px-2 py-0.5 rounded text-[10px] font-bold text-white">${g.s1}:${g.s2}</span>
-                        <button onclick="removeRatedGame(${idx})" class="text-white/40 hover:text-rose-400 p-1 transition">✕</button>
-                    </div>
-                `;
-                list.appendChild(item);
-            });
-            updatePcInputSummary();
-        }
-
         function getSelectorMemberRank(member) {
             const rank = Number(member.currentRank);
             return Number.isFinite(rank) ? rank : Infinity;
@@ -5439,41 +5061,8 @@
         }
         function initFormState() { 
             for (let key in formState) {
-                if (key === 'isRatedMatch') formState[key] = false;
-                else if (key === 'kFactor') formState[key] = appConfig.defaultKFactor || 32;
-                else if (key !== 'opAttend' && key !== 'opPlanned' && key !== 'opParticipantChecks') formState[key] = [];
+                if (key !== 'opAttend' && key !== 'opPlanned' && key !== 'opParticipantChecks') formState[key] = [];
             }
-            // UI 초기화
-            const ratedPanel = document.getElementById('rated-config-panel');
-            if (ratedPanel) ratedPanel.classList.add('hidden');
-            const ratedToggle = document.getElementById('rated-match-toggle');
-            if (ratedToggle) ratedToggle.checked = false;
-            const kSelect = document.getElementById('match-k-factor');
-            if (kSelect) {
-                // 기본값(16, 32, 48) 중 하나면 해당 값 선택, 아니면 'manual'로 설정
-                const val = (appConfig.defaultKFactor || 32).toString();
-                if (['16', '32', '48'].includes(val)) {
-                    kSelect.value = val;
-                } else {
-                    kSelect.value = "manual";
-                    const kManual = document.getElementById('match-k-factor-manual');
-                    if (kManual) {
-                        kManual.classList.remove('hidden');
-                        kManual.value = val;
-                    }
-                }
-            }
-            
-            const p1Btn = document.getElementById('rated-p1-btn');
-            if (p1Btn) p1Btn.innerText = '승자 선택';
-            const p2Btn = document.getElementById('rated-p2-btn');
-            if (p2Btn) p2Btn.innerText = '패자 선택';
-            const s1 = document.getElementById('rated-s1');
-            if (s1) s1.value = 3;
-            const s2 = document.getElementById('rated-s2');
-            if (s2) s2.value = 0;
-            renderRatedGames();
-
             updateFormUI(); 
         }
 
@@ -6595,12 +6184,6 @@
                     if (a.handicap !== b.handicap) return a.handicap - b.handicap;
                     return a.name.localeCompare(b.name);
                 }
-                if (sortMode === 'rating') {
-                    const ratingA = a.currentRating || 0;
-                    const ratingB = b.currentRating || 0;
-                    if (ratingA !== ratingB) return ratingB - ratingA;
-                    return a.name.localeCompare(b.name);
-                }
                 if (sortMode === 'league_score') {
                     const scoreA = a.score || 0;
                     const scoreB = b.score || 0;
@@ -6621,11 +6204,6 @@
 
             filtered.forEach(m => {
                 const isInvite = m.affiliation === '초청';
-                const ratingBadge = m.currentRating ? `
-                    <div class="flex flex-col items-center admin-only">
-                        <span class="text-[10px] bg-emerald-50 text-emerald-600 px-1.5 py-0.5 rounded-lg border border-emerald-100 font-black whitespace-nowrap">R:${m.currentRating}</span>
-                        <span class="text-[8px] text-emerald-500 font-bold">(${getRatingHandicap(m.currentRating)})</span>
-                    </div>` : '';
                 const nameColorClass = isInvite ? 'text-slate-400' : 'text-slate-800';
                 const inactiveClass = m.status === 'inactive' ? 'opacity-40 grayscale' : '';
                 const dutyIcon = getDutyIcon(m.duty);
@@ -6638,7 +6216,6 @@
                                     ${dutyIcon}
                                     <span class="font-extrabold ${nameColorClass} text-[13px] tracking-tight group-hover:text-indigo-700 transition-colors">${escapeHTML(m.name)}</span>
                                 </div>
-                                ${ratingBadge}
                             </div>
                         </td>
                         <td class="px-2 py-4 align-middle text-center">
@@ -6685,7 +6262,6 @@
                 filteredMembers.sort((a, b) => {
                     if (sortBy === 'name') return (a.name || '').localeCompare(b.name || '', 'ko');
                     if (sortBy === 'handicap') return (a.handicap || 99) - (b.handicap || 99);
-                    if (sortBy === 'rating') return (b.currentRating || 1550) - (a.currentRating || 1550);
                     if (sortBy === 'league_score') return (b.score || 0) - (a.score || 0);
                     const ta = typeOrder[a.type] || 4;
                     const tb = typeOrder[b.type] || 4;
@@ -6708,7 +6284,6 @@
                     "성별": m.gender || '-',
                     "상태": m.status === 'inactive' ? '휴면' : '활동',
                     "토요리그 점수": Number(m.score || 0).toFixed(1),
-                    "레이팅": Math.round(Number(m.currentRating || 1550)),
                     "연락처": m.phone || '-'
                 }));
 
@@ -6756,11 +6331,6 @@ function renderMembersList() {
                 } else if (sortMode === 'handicap') {
                     if (a.handicap !== b.handicap) return a.handicap - b.handicap;
                     return a.name.localeCompare(b.name);
-                } else if (sortMode === 'rating') {
-                    const ratingA = a.currentRating || 0;
-                    const ratingB = b.currentRating || 0;
-                    if (ratingA !== ratingB) return ratingB - ratingA;
-                    return a.name.localeCompare(b.name);
                 } else if (sortMode === 'league_score') {
                     const scoreA = a.score || 0;
                     const scoreB = b.score || 0;
@@ -6786,11 +6356,6 @@ function renderMembersList() {
             }
 
             filteredMembers.forEach(m => {
-                const ratingBadge = m.currentRating ? `
-                    <div class="flex flex-col items-center admin-only">
-                        <span class="text-[10px] bg-emerald-50 text-emerald-600 px-2 py-0.5 rounded-lg border border-emerald-100 font-black whitespace-nowrap">R:${m.currentRating}</span>
-                        <span class="text-[8px] text-emerald-500 font-bold">(${getRatingHandicap(m.currentRating)})</span>
-                    </div>` : '';
                 const isInvite = m.affiliation === '초청';
                 const nameColorClass = isInvite ? 'text-slate-400' : 'text-slate-800';
                 const dutyIcon = getDutyIcon(m.duty);
@@ -6806,7 +6371,7 @@ function renderMembersList() {
                 let typeStr = m.type ? escapeHTML(m.type) : '-';
                 let genderStr = m.gender ? escapeHTML(m.gender) : '-';
                 let detailsHtml = `<div id="member-info-${m.id}" class="hidden animate-fade-in mt-3 pt-3 border-t border-slate-100 w-full"><div class="bg-indigo-50/50 p-3 rounded-xl border border-indigo-100/50"><div class="grid grid-cols-2 gap-3 text-[11px]"><div><span class="block text-slate-400 font-bold mb-0.5">📞 연락처</span><span class="font-extrabold text-slate-700">${phoneStr}</span></div><div><span class="block text-slate-400 font-bold mb-0.5">🏢 구분/부서</span><span class="font-extrabold text-slate-700">${escapeHTML(m.affiliation)} ${m.dept ? '> ' + escapeHTML(m.dept) : ''}</span></div><div><span class="block text-slate-400 font-bold mb-0.5">💼 직급/직책</span><span class="font-extrabold text-slate-700">${rankStr}${m.duty ? ' (' + escapeHTML(m.duty) + ')' : ''}</span></div><div><span class="block text-slate-400 font-bold mb-0.5">🏷️ 등급/성별</span><span class="font-extrabold text-slate-700">${typeStr} / ${genderStr}</span></div></div></div></div>`;
-                list.innerHTML += `<li class="flex flex-col p-3.5 ${inactiveClass} hover:bg-slate-50 transition-colors border-b border-slate-50 cursor-pointer" onclick="toggleMemberInfo(${m.id})"><div class="flex justify-between items-center gap-3 flex-wrap sm:flex-nowrap w-full"><div class="flex items-center gap-3 flex-1">${photoHtml}<div><div class="flex items-center gap-1.5">${dutyIcon}<span class="font-extrabold ${nameColorClass} text-[13px]">${escapeHTML(m.name)}</span> ${ratingBadge} <span class="text-[9px] bg-slate-100 text-slate-500 px-1.5 py-0.5 rounded font-bold">${m.handicap}부</span>${badge}</div><div class="text-[11px] text-slate-400 mt-1 font-medium">${infoStr}</div></div></div>${adminButtons}</div>${detailsHtml}</li>`;
+                list.innerHTML += `<li class="flex flex-col p-3.5 ${inactiveClass} hover:bg-slate-50 transition-colors border-b border-slate-50 cursor-pointer" onclick="toggleMemberInfo(${m.id})"><div class="flex justify-between items-center gap-3 flex-wrap sm:flex-nowrap w-full"><div class="flex items-center gap-3 flex-1">${photoHtml}<div><div class="flex items-center gap-1.5">${dutyIcon}<span class="font-extrabold ${nameColorClass} text-[13px]">${escapeHTML(m.name)}</span> <span class="text-[9px] bg-slate-100 text-slate-500 px-1.5 py-0.5 rounded font-bold">${m.handicap}부</span>${badge}</div><div class="text-[11px] text-slate-400 mt-1 font-medium">${infoStr}</div></div></div>${adminButtons}</div>${detailsHtml}</li>`;
             });
         }
         function editMember(id) { const member = members.find(m => m.id === id); if (!member) return; editingMemberId = id; document.getElementById('form-title').innerText = "✏️ 회원 정보 수정"; document.getElementById('btn-save-member').innerText = "수정 완료"; document.getElementById('btn-save-member').classList.replace('bg-slate-800', 'bg-indigo-600'); document.getElementById('btn-cancel-edit').classList.remove('hidden'); document.getElementById('mem-affiliation').value = member.affiliation || '시'; document.getElementById('mem-dept').value = member.dept || ''; document.getElementById('mem-type').value = member.type || '연회원'; document.getElementById('mem-duty').value = member.duty || ''; document.getElementById('mem-rank').value = member.rank || ''; document.getElementById('mem-name').value = member.name || ''; document.getElementById('mem-handicap').value = member.handicap || '5'; document.getElementById('mem-gender').value = member.gender || '남'; document.getElementById('mem-status').value = member.status || 'active'; document.getElementById('mem-phone').value = member.phone || ''; currentPhotoBase64 = member.photo || ''; if (currentPhotoBase64) { document.getElementById('photo-preview').src = currentPhotoBase64; document.getElementById('photo-preview').classList.remove('hidden'); document.getElementById('photo-placeholder').classList.add('hidden'); } else { document.getElementById('photo-preview').classList.add('hidden'); document.getElementById('photo-placeholder').classList.remove('hidden'); } document.getElementById('member-form-container').scrollIntoView({ behavior: 'smooth' }); }
@@ -6852,58 +6417,6 @@ function renderMembersList() {
             if (!isAdmin) { alert("관리자 모드에서만 사용할 수 있는 기능입니다."); return; }
             if (!formState.attend || formState.attend.length === 0) { alert("최소 1명 이상의 참석자가 선택되어야 합니다."); return; }
 
-            // 🏆 레이팅 반영 로직
-            if (formState.isRatedMatch) {
-                const autoExtract = document.getElementById('auto-extract-rated')?.checked;
-                let extractedCount = 0;
-
-                // 1) 자동 추출이 활성화된 경우 운영 탭의 현재 데이터를 가져옴
-                if (autoExtract) {
-                    const tempQualifier = window.pendingSaveData?.qualifierResults;
-                    const tempTournament = window.pendingSaveData?.tournamentResults;
-                    
-                    const autoGames = [];
-                    if (tempQualifier) autoGames.push(...extractGamesFromQualifier(tempQualifier));
-                    if (tempTournament) autoGames.push(...extractGamesFromTournament(tempTournament));
-                    
-                    if (autoGames.length > 0) {
-                        const newRatedGames = autoGames.map(g => ({
-                            p1: g.p1, p2: g.p2, s1: g.s1, s2: g.s2,
-                            p1Change: calculateEloUpdate(members.find(mx => mx.name === g.p1)?.currentRating || 1550, members.find(mx => mx.name === g.p2)?.currentRating || 1550, g.s1, g.s2, formState.kFactor || appConfig.defaultKFactor || 32),
-                            p2Change: -calculateEloUpdate(members.find(mx => mx.name === g.p1)?.currentRating || 1550, members.find(mx => mx.name === g.p2)?.currentRating || 1550, g.s1, g.s2, formState.kFactor || appConfig.defaultKFactor || 32)
-                        }));
-                        
-                        const existingGames = formState.ratedGames || [];
-                        // 중복 제거 (이미 수동으로 입력된 경기는 자동 추출에서 제외)
-                        const filteredNewGames = newRatedGames.filter(ng => !existingGames.some(eg => 
-                            (eg.p1 === ng.p1 && eg.p2 === ng.p2) || (eg.p1 === ng.p2 && eg.p2 === ng.p1)
-                        ));
-                        
-                        formState.ratedGames = [...existingGames, ...filteredNewGames];
-                        extractedCount = filteredNewGames.length;
-                    }
-                }
-
-                if (formState.ratedGames && formState.ratedGames.length > 0) {
-                    const msg = autoExtract && extractedCount > 0 
-                        ? `수동 입력 및 표 자동 추출을 포함하여 총 ${formState.ratedGames.length}개의 경기가 반영됩니다. 계속하시겠습니까?`
-                        : `${formState.ratedGames.length}개의 레이팅 경기 결과가 반영됩니다. 계속하시겠습니까?`;
-                        
-                    if (confirm(msg + "\n(저장 후에는 자동으로 멤버들의 레이팅 점수가 업데이트됩니다)")) {
-                        formState.ratedGames.forEach(game => {
-                            const m1 = members.find(m => m.name === game.p1);
-                            const m2 = members.find(m => m.name === game.p2);
-                            if (m1 && m2) {
-                                m1.currentRating = (m1.currentRating || 1550) + game.p1Change;
-                                m2.currentRating = (m2.currentRating || 1550) + game.p2Change;
-                            }
-                        });
-                    } else {
-                        return; // 취소 시 저장 중단
-                    }
-                }
-            }
-
             let clonedState = {};
             for (let k in formState) {
                 if (Array.isArray(formState[k])) clonedState[k] = [...formState[k]];
@@ -6919,8 +6432,8 @@ function renderMembersList() {
 
             if (editingMatchId) {
                 const index = matchHistory.findIndex(m => m.id === editingMatchId);
-                alert('⚠️ 이미 반영된 레이팅 점수는 자동으로 되돌려지지 않습니다.\n점수 오차가 발생한 경우 회원 관리에서 수동으로 수정해 주세요.');
                 if (index !== -1) matchHistory[index] = matchData;
+                alert('기록이 수정되었습니다!');
             } else {
                 matchHistory.push(matchData);
                 alert('결과가 저장되었습니다!');
@@ -6948,30 +6461,9 @@ function renderMembersList() {
                 if (Array.isArray(formState[key])) {
                     formState[key] = match[key] ? [...match[key]] : []; 
                 } else {
-                    formState[key] = match[key] !== undefined ? match[key] : (key === 'kFactor' ? (appConfig.defaultKFactor || 32) : false);
+                    formState[key] = match[key] !== undefined ? match[key] : {};
                 }
             } 
-            
-            // UI 동기화
-            const ratedToggle = document.getElementById('rated-match-toggle');
-            if (ratedToggle) ratedToggle.checked = formState.isRatedMatch;
-            toggleRatedMatch(formState.isRatedMatch);
-            
-            const kSelect = document.getElementById('match-k-factor');
-            if (kSelect) {
-                const val = (formState.kFactor || appConfig.defaultKFactor || 32).toString();
-                if (['16', '32', '48'].includes(val)) {
-                    kSelect.value = val;
-                    document.getElementById('match-k-factor-manual').classList.add('hidden');
-                } else {
-                    kSelect.value = "manual";
-                    const kManual = document.getElementById('match-k-factor-manual');
-                    if (kManual) {
-                        kManual.classList.remove('hidden');
-                        kManual.value = val;
-                    }
-                }
-            }
             
             updateFormUI(); 
             document.getElementById('input-step-1').classList.remove('hidden'); 
@@ -7015,13 +6507,6 @@ function renderMembersList() {
             document.getElementById('cfg-announce-prefix').value = appConfig.announcePrefix; 
             document.getElementById('cfg-announce-suffix').value = appConfig.announceSuffix; 
             document.getElementById('cfg-default-tab').value = appConfig.defaultTab; 
-            
-            const initialRatings = appConfig.handicapInitialRatings || defaultAppConfig.handicapInitialRatings;
-            for (let h = 1; h <= 12; h++) {
-                const input = document.getElementById(`cfg-rating-${h}`);
-                if (input) input.value = initialRatings[h] || 0;
-            }
-            document.getElementById('cfg-k-factor').value = appConfig.defaultKFactor || defaultAppConfig.defaultKFactor || 32;
         }
         function saveScoreRules() {
             if (!isAdmin) { alert("관리자 모드에서만 사용할 수 있는 기능입니다."); return; }
@@ -7030,17 +6515,6 @@ function renderMembersList() {
         function saveUIConfig() {
             if (!isAdmin) { alert("관리자 모드에서만 사용할 수 있는 기능입니다."); return; }
             appConfig.announcePrefix = document.getElementById('cfg-announce-prefix').value; appConfig.announceSuffix = document.getElementById('cfg-announce-suffix').value; appConfig.defaultTab = document.getElementById('cfg-default-tab').value; saveDataToStorage(); alert("환경 설정이 저장되었습니다.");
-        }
-        function saveRatingConfig() {
-            if (!isAdmin) { alert("관리자 모드에서만 사용할 수 있는 기능입니다."); return; }
-            if (!appConfig.handicapInitialRatings) appConfig.handicapInitialRatings = {};
-            for (let h = 1; h <= 12; h++) {
-                const val = parseInt(document.getElementById(`cfg-rating-${h}`).value);
-                if (!isNaN(val)) appConfig.handicapInitialRatings[h] = val;
-            }
-            appConfig.defaultKFactor = parseInt(document.getElementById('cfg-k-factor').value) || 32;
-            saveDataToStorage();
-            alert("레이팅 기본값이 저장되었습니다. 새 회원 등록 시 적용됩니다.\n(기존 회원에게 적용하려면 레이팅 재계산을 실행하세요)");
         }
         function changePassword() { const newPw = document.getElementById('cfg-password').value; if (newPw.trim() === '') { alert("비밀번호를 입력하세요."); return; } appConfig.password = newPw; document.getElementById('cfg-password').value = ''; saveDataToStorage(); alert("관리자 비밀번호가 성공적으로 변경되었습니다."); }
 
@@ -7724,19 +7198,12 @@ function renderMembersList() {
                 let clickEvent = isPastSeason ? "" : `onclick="toggleMemberDetail(${m.id})"`;
                 let hoverClass = isPastSeason ? "" : "hover:bg-indigo-50/50 cursor-pointer";
 
-                const ratingBadge = m.currentRating ? `
-                    <div class="flex flex-col items-center ml-1 admin-only">
-                        <span class="text-[9px] bg-emerald-50 text-emerald-600 px-1 py-0.5 rounded border border-emerald-100 font-black whitespace-nowrap">R:${m.currentRating}</span>
-                        <span class="text-[8px] text-emerald-500 font-bold leading-none mt-0.5">(${getRatingHandicap(m.currentRating)})</span>
-                    </div>` : '';
-
                 tbody.innerHTML += `<tr class="bg-white ${hoverClass} transition-colors border-b border-slate-50" ${clickEvent}>
             <td class="px-0.5 py-3 text-center align-middle">${rankDisplay}</td>
             <td class="px-1 py-3 text-slate-800 font-extrabold text-[12px] whitespace-nowrap">
                 <div class="flex flex-col">
                     <div class="flex items-center">
                         ${escapeHTML(m.name)}
-                        ${ratingBadge}
                     </div>
                     <span class="text-[9px] text-slate-400 font-medium bg-slate-50 px-1 rounded w-fit mt-0.5">${m.handicap}부</span>
                 </div>
@@ -8447,8 +7914,8 @@ function renderMembersList() {
             const currentAttendees = (formState.opAttend && formState.opAttend.length > 0 ? formState.opAttend : (formState.attend || [])).join(', ');
             const modeHintMap = {
                 auto: '사진과 사용자 메시지를 보고 예선(복수 조)/본선 토너먼트/상·하위 토너먼트/복식/이벤트 2팀전/출석·불성실 체크표를 자동 판별',
-                prelim: '예선 조별리그(복수 조 가능) 결과표 분석에 집중하여 각 조 1/2/3등(lg1, lg2, lg3)과 개별 경기(ratedGames) 추출',
-                tournament: '본선 토너먼트 또는 상·하위 토너먼트 대진표 분석에 집중 (기본 tn1~3, 상위 utn1~3, 하위 ltn1~3, 개별 경기 ratedGames)',
+                prelim: '예선 조별리그(복수 조 가능) 결과표 분석에 집중하여 각 조 1/2/3등(lg1, lg2, lg3) 추출',
+                tournament: '본선 토너먼트 또는 상·하위 토너먼트 대진표 분석에 집중 (기본 tn1~3, 상위 utn1~3, 하위 ltn1~3)',
                 doubles: '복식 예선 조별리그 또는 복식 토너먼트 분석에 집중 (각 등수 페어의 두 선수 이름을 모두 db1, db2, db3 배열에 개별 문자열로 포함)',
                 event: '이벤트 2팀 대항전 분석 (승리 팀 전원 이름을 ev1에, 단체전으로 명시된 경우 tm1/tm2에 포함)',
                 checklist: 'A4 출석·참가비·성실 체크표 분석 (출석자 attend, 지각/조퇴/불성실 표시자 lazy)'
@@ -8470,9 +7937,8 @@ ${modeHintMap[aiChatMode] || modeHintMap.auto}
 3. 토너먼트는 우승→1등, 준우승→2등, 공동 3등(4강 패자)→3등으로 매핑합니다. 상/하위 토너먼트가 구분되면 상위(utn1~3), 하위(ltn1~3)에 넣고, 단일 본선이면 tn1~3에 넣으세요.
 4. 복식 경기(페어)는 "홍길동/김철수"처럼 묶여 있더라도 배열에는 ["홍길동", "김철수"]처럼 각 선수 이름을 분리해서 db1/db2/db3에 넣으세요.
 5. 이벤트 2팀전 승리팀 전원은 ev1에 넣으세요.
-6. 단식 개별 경기(예선/본선 승패 및 세트 스코어)가 보이면 ratedGames에 {"p1":"승자","p2":"패자","s1":3,"s2":1} 형식으로 추출하세요(복식 경기는 ratedGames 제외).
-7. 동률·판독 불가·불확실한 부분이 있으면 한국어 설명에 명확히 질문하고 warnings 배열에도 적어주세요.
-8. 답변은 반드시 ① 간결한 한국어 요약/질문 ② 맨 마지막에 누적 통합된 최신 결과를 아래 JSON 코드블록(\`\`\`json ... \`\`\`)으로 포함하세요.
+6. 동률·판독 불가·불확실한 부분이 있으면 한국어 설명에 명확히 질문하고 warnings 배열에도 적어주세요.
+7. 답변은 반드시 ① 간결한 한국어 요약/질문 ② 맨 마지막에 누적 통합된 최신 결과를 아래 JSON 코드블록(\`\`\`json ... \`\`\`)으로 포함하세요.
 
 \`\`\`json
 {
@@ -8485,7 +7951,6 @@ ${modeHintMap[aiChatMode] || modeHintMap.auto}
   "ltn1": [], "ltn2": [], "ltn3": [],
   "db1": [], "db2": [], "db3": [],
   "ev1": [],
-  "ratedGames": [{"p1": "승자", "p2": "패자", "s1": 3, "s2": 1}],
   "warnings": []
 }
 \`\`\``;
@@ -8594,24 +8059,6 @@ ${modeHintMap[aiChatMode] || modeHintMap.auto}
                 if (el) el.value = mapped.join(', ');
             });
 
-            const ratedList = [];
-            if (Array.isArray(parsed.ratedGames)) {
-                parsed.ratedGames.forEach(g => {
-                    if (!g || !g.p1 || !g.p2) return;
-                    const p1 = matchRegisteredMemberName(g.p1);
-                    const p2 = matchRegisteredMemberName(g.p2);
-                    if (!p1.name || !p2.name || p1.name === p2.name) return;
-                    if (!p1.isRegistered) unmatchedSet.add(p1.name);
-                    if (!p2.isRegistered) unmatchedSet.add(p2.name);
-                    ratedList.push({
-                        p1: p1.name,
-                        p2: p2.name,
-                        s1: parseInt(g.s1, 10) || 2,
-                        s2: parseInt(g.s2, 10) || 0
-                    });
-                });
-            }
-            normalized.ratedGames = ratedList;
             aiExtractedData = normalized;
 
             const warnEl = document.getElementById('ai-preview-warnings');
@@ -8631,11 +8078,6 @@ ${modeHintMap[aiChatMode] || modeHintMap.auto}
                 unEl.classList.add('hidden');
             }
 
-            document.getElementById('ai-f-rated-count').innerText = ratedList.length;
-            document.getElementById('ai-f-rated-preview').innerHTML = ratedList.length === 0
-                ? '<span class="text-slate-400">추출된 단식 개별 경기가 없습니다.</span>'
-                : ratedList.map((g, idx) => `<div>${idx + 1}. <b>${escapeHTML(g.p1)}</b> ${g.s1}:${g.s2} ${escapeHTML(g.p2)}</div>`).join('');
-
             document.getElementById('ai-preview-empty').classList.add('hidden');
             document.getElementById('ai-preview-form').classList.remove('hidden');
             document.getElementById('btn-ai-apply-form').disabled = false;
@@ -8643,7 +8085,6 @@ ${modeHintMap[aiChatMode] || modeHintMap.auto}
 
         function applyAiPreviewToForm() {
             const mode = document.getElementById('ai-apply-mode').value;
-            const applyRated = document.getElementById('ai-apply-rated').checked;
             const keys = ['attend', 'lazy', 'lg1', 'lg2', 'lg3', 'tm1', 'tm2', 'tm3', 'tn1', 'tn2', 'tn3', 'utn1', 'utn2', 'utn3', 'ltn1', 'ltn2', 'ltn3', 'db1', 'db2', 'db3', 'ev1'];
 
             // 입력 탭 Step 2가 닫혀 있으면 자동으로 열기
@@ -8677,35 +8118,6 @@ ${modeHintMap[aiChatMode] || modeHintMap.auto}
 
             // 수상자·경기 참여자는 자동으로 참석자(attend)에도 포함
             formState.attend = [...new Set([...(formState.attend || []), ...allInvolved])];
-
-            if (applyRated && aiExtractedData && Array.isArray(aiExtractedData.ratedGames) && aiExtractedData.ratedGames.length > 0) {
-                const isRatedCb = document.getElementById('match-is-rated');
-                if (isRatedCb && !isRatedCb.checked) {
-                    isRatedCb.checked = true;
-                    if (typeof toggleRatedMatch === 'function') toggleRatedMatch(true);
-                }
-                const kFactorVal = document.getElementById('match-k-factor')?.value || '32';
-                const manualK = parseInt(document.getElementById('match-k-factor-manual')?.value || '32', 10) || 32;
-                const k = kFactorVal === 'manual' ? manualK : (parseInt(kFactorVal, 10) || 32);
-
-                if (mode === 'replace') formState.ratedGames = [];
-                let addedCount = 0;
-                aiExtractedData.ratedGames.forEach(g => {
-                    const m1 = members.find(m => m.name === g.p1);
-                    const m2 = members.find(m => m.name === g.p2);
-                    if (!m1 || !m2) return;
-                    const change = typeof calculateEloUpdate === 'function'
-                        ? calculateEloUpdate(m1.currentRating, m2.currentRating, g.s1, g.s2, k)
-                        : 0;
-                    formState.ratedGames.push({
-                        p1: m1.name, p2: m2.name, s1: g.s1, s2: g.s2,
-                        p1Rating: m1.currentRating, p2Rating: m2.currentRating,
-                        p1Change: change, p2Change: -change, k
-                    });
-                    addedCount++;
-                });
-                renderRatedGames();
-            }
 
             updateFormUI();
             updatePcInputSummary();
