@@ -2067,9 +2067,11 @@
 
     <script>
         // -------------------------------------------------------------
-        // 🤖 Gemini API 연동 설정 (브라우저 localStorage 안전 보관)
+        // 🤖 Gemini API 연동 설정 (관리자 전용 비공개 DB + 브라우저 동기화)
         // -------------------------------------------------------------
+        let syncedGeminiApiKey = '';
         function getGeminiApiKey() {
+            if (syncedGeminiApiKey) return syncedGeminiApiKey;
             try { return (localStorage.getItem('geminiApiKey') || '').trim(); } catch (e) { return ''; }
         }
         function updateAiKeyButtonState() {
@@ -2092,20 +2094,63 @@
                 setTimeout(() => input.focus(), 50);
             }
         }
-        function saveAiApiKey() {
+        async function loadAdminGeminiApiKey() {
+            if (!isAdmin || !auth || !auth.currentUser || !adminSecretsRef) return;
+            try {
+                const snap = await adminSecretsRef.child('geminiApiKey').once('value');
+                const cloudKey = (snap.val() || '').trim();
+                if (cloudKey) {
+                    syncedGeminiApiKey = cloudKey;
+                    try { localStorage.setItem('geminiApiKey', cloudKey); } catch (e) {}
+                    updateAiKeyButtonState();
+                    const panel = document.getElementById('ai-key-panel');
+                    if (panel && !panel.classList.contains('hidden')) toggleAiKeyPanel(false);
+                } else {
+                    const localKey = getGeminiApiKey();
+                    if (localKey) {
+                        syncedGeminiApiKey = localKey;
+                        await adminSecretsRef.child('geminiApiKey').set(localKey);
+                    }
+                }
+            } catch (err) {
+                console.warn('관리자 Gemini API 키 동기화 대기 중:', err);
+            }
+        }
+        async function saveAiApiKey() {
             const input = document.getElementById('ai-api-key-input');
             const val = (input ? input.value : '').trim();
             if (!val) { alert('Gemini API 키를 입력해 주세요.'); return; }
+            syncedGeminiApiKey = val;
             try { localStorage.setItem('geminiApiKey', val); } catch (e) {}
             updateAiKeyButtonState();
             toggleAiKeyPanel(false);
+
+            if (isAdmin && auth && auth.currentUser && adminSecretsRef) {
+                try {
+                    await adminSecretsRef.child('geminiApiKey').set(val);
+                    alert('✅ Gemini API 키가 관리자 전용 비공개 저장소에 안전하게 저장되었습니다.\n(다른 기기에서도 관리자 로그인 시 자동 연결됩니다.)');
+                    return;
+                } catch (err) {
+                    console.error('Gemini API 키 클라우드 저장 실패:', err);
+                    alert('✅ 이 브라우저에는 저장되었습니다.\n(여러 기기 자동 동기화를 위해 Firebase 콘솔에 adminSecrets 보안 규칙을 게시해 주세요.)');
+                    return;
+                }
+            }
             alert('✅ Gemini API 키가 이 브라우저에 안전하게 저장되었습니다.');
         }
-        function clearAiApiKey() {
+        async function clearAiApiKey() {
+            syncedGeminiApiKey = '';
             try { localStorage.removeItem('geminiApiKey'); } catch (e) {}
             const input = document.getElementById('ai-api-key-input');
             if (input) input.value = '';
             updateAiKeyButtonState();
+            if (isAdmin && auth && auth.currentUser && adminSecretsRef) {
+                try {
+                    await adminSecretsRef.child('geminiApiKey').remove();
+                } catch (err) {
+                    console.warn('Gemini API 키 클라우드 삭제 실패:', err);
+                }
+            }
             alert('저장된 Gemini API 키가 삭제되었습니다.');
         }
 
@@ -2176,6 +2221,7 @@
 
         let database;
         let dbRef;
+        let adminSecretsRef = null;
         let auth = null;
         let currentAdminUser = null;
         let isFirebaseActive = false;
@@ -2187,6 +2233,7 @@
             }
             database = firebase.database();
             dbRef = database.ref('pingpongData'); // 사용자 요청에 따라 /pingpongData 경로 사용
+            adminSecretsRef = database.ref('adminSecrets');
             if (typeof firebase.auth === 'function') {
                 auth = firebase.auth();
             }
@@ -2657,6 +2704,7 @@
                     lockBtn.title = `관리자 로그인됨 (${user.email || user.uid}) - 클릭하여 로그아웃`;
                 }
                 updateAdminAccountInfoUI();
+                loadAdminGeminiApiKey();
                 if (typeof loadSettingsUI === 'function') loadSettingsUI();
                 if (window.pendingLegacyRatingDbCleanup && !legacyRatingPurgeDone) {
                     legacyRatingPurgeDone = true;
@@ -2669,6 +2717,9 @@
                     lockBtn.innerText = "🔒";
                     lockBtn.title = "관리자 로그인";
                 }
+                syncedGeminiApiKey = '';
+                try { localStorage.removeItem('geminiApiKey'); } catch (e) {}
+                if (typeof updateAiKeyButtonState === 'function') updateAiKeyButtonState();
                 updateAdminAccountInfoUI();
                 const currentTab = getCurrentTab();
                 if (currentTab && !['ranking', 'history', 'member-public'].includes(currentTab)) {

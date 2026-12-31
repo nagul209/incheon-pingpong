@@ -3,6 +3,10 @@
     "pingpongData": {
       ".read": true,
       ".write": "auth != null && auth.uid === 'VTcB2q87PpXrow5RjBPD1y7Vs7e2'"
+    },
+    "adminSecrets": {
+      ".read": "auth != null && auth.uid === 'VTcB2q87PpXrow5RjBPD1y7Vs7e2'",
+      ".write": "auth != null && auth.uid === 'VTcB2q87PpXrow5RjBPD1y7Vs7e2'"
     }
   }
 }
