@@ -3,7 +3,7 @@
     "pingpongData": {
       ".read": true,
       ".write": "auth != null && auth.uid === 'VTcB2q87PpXrow5RjBPD1y7Vs7e2'",
-      ".validate": "newData.hasChildren(['appConfig', 'scoreRules', 'nextMemberId', 'nextMatchId']) && newData.child('appConfig').isObject() && newData.child('scoreRules').isObject() && newData.child('nextMemberId').isNumber() && newData.child('nextMatchId').isNumber()"
+      ".validate": "newData.hasChildren(['appConfig', 'scoreRules', 'nextMemberId', 'nextMatchId']) && newData.child('appConfig').hasChildren() && newData.child('scoreRules').hasChildren() && newData.child('nextMemberId').isNumber() && newData.child('nextMatchId').isNumber()"
     },
     "adminSecrets": {
       ".read": "auth != null && auth.uid === 'VTcB2q87PpXrow5RjBPD1y7Vs7e2'",
