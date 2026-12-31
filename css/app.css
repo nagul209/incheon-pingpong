@@ -300,8 +300,12 @@ body.pc-mode *::-webkit-scrollbar {
 
 body.pc-mode > header {
     order: 1;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
     border-radius: 0 0 1.25rem 1.25rem;
-    padding: 1rem 1.75rem;
+    padding: 0.9rem 1.75rem;
 }
 
 body.pc-mode > div.relative.z-30 {

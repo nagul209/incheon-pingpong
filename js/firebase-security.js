@@ -30,7 +30,7 @@
         const cfg = map[state] || map.synced;
         badge.innerText = cfg.text;
         badge.title = detail || cfg.text;
-        badge.className = `inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold border backdrop-blur-sm transition ${cfg.cls}`;
+        badge.className = `shrink-0 whitespace-nowrap inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold border backdrop-blur-sm transition ${cfg.cls}`;
     };
 
     window.initFirebaseConnectionMonitor = function () {

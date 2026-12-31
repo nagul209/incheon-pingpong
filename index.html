@@ -24,35 +24,36 @@
     id="app-body">
 
     <header
-        class="bg-gradient-to-r from-blue-700 to-indigo-600 p-4 text-white flex justify-between items-center relative z-20 shadow-md rounded-b-[2.5rem]">
-        <div>
-            <h1 class="text-xl font-extrabold tracking-tight">🏓 인천시 탁구동호회 토요리그</h1>
-            <div class="flex items-center gap-2 mt-0.5">
-                <p class="text-[11px] opacity-80 font-medium">토요리그 통합 관리 시스템</p>
-                <span id="sync-status-badge"
-                    class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold border border-emerald-300/30 bg-emerald-500/20 text-emerald-100 backdrop-blur-sm">🟢 동기화됨</span>
-            </div>
+        class="bg-gradient-to-r from-blue-700 to-indigo-600 px-4 pt-4 pb-3.5 text-white flex flex-col gap-2.5 relative z-20 shadow-md rounded-b-[2rem]">
+        <div class="flex items-center justify-between gap-2 min-w-0">
+            <h1 class="text-[17px] sm:text-lg font-extrabold tracking-tight whitespace-nowrap truncate">🏓 인천시 탁구동호회 토요리그</h1>
+            <span id="sync-status-badge"
+                class="shrink-0 whitespace-nowrap inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold border border-emerald-300/30 bg-emerald-500/20 text-emerald-100 backdrop-blur-sm">🟢 동기화됨</span>
         </div>
-        <div class="flex items-center gap-2">
-            <button onclick="installPwaApp()" id="btn-pwa-install" title="홈 화면에 앱 설치"
-                class="hidden bg-white/20 hover:bg-white/30 text-white backdrop-blur-sm px-2.5 h-9 rounded-full transition flex items-center gap-1 shadow-inner border border-white/20 btn-press text-xs font-extrabold whitespace-nowrap">
-                <span>📲</span>
-                <span>앱설치</span>
-            </button>
-            <button onclick="openAiChatModal()" id="btn-ai-chat-open" title="AI 사진·채팅 결과 자동입력"
-                class="admin-only bg-emerald-400/95 hover:bg-emerald-300 text-slate-900 px-3 h-9 rounded-full transition flex items-center gap-1.5 shadow-md border border-emerald-200 btn-press text-xs font-extrabold whitespace-nowrap">
-                <span>🤖</span>
-                <span>AI 자동입력</span>
-            </button>
-            <button onclick="toggleViewMode()" id="btn-view-toggle" title="컴퓨터(PC) 모드 / 모바일 모드 전환"
-                class="bg-white/20 hover:bg-white/30 text-white backdrop-blur-sm px-3 h-9 rounded-full transition flex items-center gap-1.5 shadow-inner border border-white/20 btn-press text-xs font-extrabold whitespace-nowrap">
-                <span id="view-toggle-icon">💻</span>
-                <span id="view-toggle-label">PC모드</span>
-            </button>
-            <button onclick="toggleAdmin()" id="btn-admin-lock" title="관리자 모드 잠금/해제"
-                class="bg-white/20 hover:bg-white/30 text-white backdrop-blur-sm p-2 rounded-full transition w-9 h-9 flex items-center justify-center shadow-inner border border-white/20 btn-press">
-                🔒
-            </button>
+        <div class="flex items-center justify-between gap-1.5">
+            <div class="flex items-center gap-1.5 flex-wrap">
+                <button onclick="openAiChatModal()" id="btn-ai-chat-open" title="AI 사진·채팅 결과 자동입력"
+                    class="admin-only bg-emerald-400/95 hover:bg-emerald-300 text-slate-900 px-2.5 h-8 rounded-full transition flex items-center gap-1 shadow-sm border border-emerald-200 btn-press text-[11px] font-extrabold whitespace-nowrap">
+                    <span>🤖</span>
+                    <span>AI 자동입력</span>
+                </button>
+                <button onclick="installPwaApp()" id="btn-pwa-install" title="홈 화면에 앱 설치"
+                    class="hidden bg-white/20 hover:bg-white/30 text-white backdrop-blur-sm px-2.5 h-8 rounded-full transition flex items-center gap-1 shadow-inner border border-white/20 btn-press text-[11px] font-extrabold whitespace-nowrap">
+                    <span>📲</span>
+                    <span>앱설치</span>
+                </button>
+            </div>
+            <div class="flex items-center gap-1.5 ml-auto shrink-0">
+                <button onclick="toggleViewMode()" id="btn-view-toggle" title="컴퓨터(PC) 모드 / 모바일 모드 전환"
+                    class="bg-white/20 hover:bg-white/30 text-white backdrop-blur-sm px-2.5 h-8 rounded-full transition flex items-center gap-1 shadow-inner border border-white/20 btn-press text-[11px] font-extrabold whitespace-nowrap">
+                    <span id="view-toggle-icon">💻</span>
+                    <span id="view-toggle-label">PC모드</span>
+                </button>
+                <button onclick="toggleAdmin()" id="btn-admin-lock" title="관리자 모드 잠금/해제"
+                    class="bg-white/20 hover:bg-white/30 text-white backdrop-blur-sm rounded-full transition w-8 h-8 flex items-center justify-center shadow-inner border border-white/20 btn-press text-sm">
+                    🔒
+                </button>
+            </div>
         </div>
     </header>
 
