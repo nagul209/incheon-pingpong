@@ -1,0 +1,6 @@
+worker.js
+wrangler.jsonc
+database.rules.json
+README.md
+.git
+.gitignore

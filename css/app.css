@@ -1,0 +1,514 @@
+@import url('https://fonts.googleapis.com/css2?family=Pretendard:wght@400;500;700;800;900&display=swap');
+
+body {
+    font-family: 'Pretendard', -apple-system, sans-serif;
+    background-color: #f1f5f9;
+    letter-spacing: -0.02em;
+}
+
+::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 10px;
+}
+
+body:not(.admin-mode-active) .admin-only {
+    display: none !important;
+}
+
+body:not(.admin-mode-active) .admin-only-table-cell {
+    display: none !important;
+}
+
+.member-inactive {
+    opacity: 0.5;
+    filter: grayscale(100%);
+}
+
+.tab-item {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.tab-active {
+    color: #4f46e5 !important;
+    font-weight: 800;
+    transform: translateY(-4px);
+}
+
+.tab-active::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    width: 4px;
+    height: 4px;
+    background-color: #4f46e5;
+    border-radius: 50%;
+}
+
+.btn-press {
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.btn-press:active {
+    transform: scale(0.96);
+    box-shadow: none !important;
+}
+
+.glass-panel {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+.name-chip {
+    display: inline-flex;
+    align-items: center;
+    background-color: #e0e7ff;
+    color: #4338ca;
+    font-size: 0.75rem;
+    font-weight: bold;
+    padding: 0.25rem 0.6rem;
+    border-radius: 9999px;
+    margin: 0.15rem;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.name-chip-empty {
+    color: #9ca3af;
+    font-size: 0.75rem;
+    font-weight: 500;
+    padding: 0.25rem;
+}
+
+/* 대진표용 스타일 */
+.diagonal-strike {
+    background: linear-gradient(to top right, transparent calc(50% - 1px), #9ca3af, transparent calc(50% + 1px));
+    background-color: #f3f4f6;
+    /* bg-gray-100 */
+}
+
+/* 토너먼트 트리 CSS (양방향 대칭 및 승패 컬러링) */
+.tourn-node {
+    position: relative;
+}
+
+.border-r-line {
+    border-right: 2px solid #94a3b8;
+}
+
+.border-l-line {
+    border-left: 2px solid #94a3b8;
+}
+
+.border-t-line {
+    border-top: 2px solid #94a3b8;
+}
+
+.border-b-line {
+    border-bottom: 2px solid #94a3b8;
+}
+
+.rounded-bl-xl {
+    border-bottom-left-radius: 0.75rem;
+}
+
+.rounded-tl-xl {
+    border-top-left-radius: 0.75rem;
+}
+
+.rounded-br-xl {
+    border-bottom-right-radius: 0.75rem;
+}
+
+.rounded-tr-xl {
+    border-top-right-radius: 0.75rem;
+}
+
+.t-winner {
+    background-color: #eff6ff !important;
+    border: 2px solid #3b82f6 !important;
+    color: #1d4ed8 !important;
+}
+
+.t-loser {
+    background-color: #f8fafc !important;
+    border: 1px solid #e2e8f0 !important;
+    color: #94a3b8 !important;
+    filter: grayscale(100%);
+    opacity: 0.6;
+}
+
+/* 📸 카톡 캡처를 위한 특수 클래스 */
+.capture-mode {
+    border: 2px solid #000 !important;
+    border-radius: 0 !important;
+    overflow: visible !important;
+    box-shadow: none !important;
+    background-color: #fff !important;
+    margin: 0 auto !important;
+    width: max-content !important;
+    height: max-content !important;
+    transform-origin: top left;
+}
+
+.capture-mode table {
+    border-top: 2px solid #000 !important;
+    border-bottom: 2px solid #000 !important;
+    border-collapse: collapse !important;
+}
+
+.capture-mode th,
+.capture-mode td {
+    border: 1px solid #000 !important;
+    padding: 6px !important;
+    color: #000 !important;
+    font-weight: 900 !important;
+}
+
+.capture-mode input {
+    display: none !important;
+}
+
+.capture-mode .capture-text {
+    display: block !important;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    color: #000 !important;
+    font-weight: 900 !important;
+}
+
+.capture-text {
+    display: none;
+}
+
+.capture-mode .diagonal-strike {
+    background: linear-gradient(to top right, transparent calc(50% - 1.5px), #9ca3af, transparent calc(50% + 1.5px)) !important;
+    background-color: #f3f4f6 !important;
+}
+
+.capture-mode .tourn-pan-hint,
+.capture-mode .tourn-win-button {
+    display: none !important;
+}
+
+/* 대진표 전체보기 모드 */
+.tourn-full-view {
+    transform: scale(0.5);
+    transform-origin: top center;
+    width: 200% !important;
+    max-width: none !important;
+    max-height: none !important;
+}
+
+#op-tourn-container.full-view-active {
+    overflow: visible !important;
+    max-height: none !important;
+}
+
+#op-tourn-container::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 10px;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+
+.no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+.tourn-pan-container {
+    overflow: hidden !important;
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+    overscroll-behavior: contain;
+}
+
+.tourn-pan-container:active {
+    cursor: grabbing;
+}
+
+.tourn-pan-container * {
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+.tourn-pan-content {
+    transform-origin: 0 0;
+    will-change: transform;
+}
+
+@media print {
+    .tourn-pan-hint {
+        display: none !important;
+    }
+
+    .tourn-pan-content {
+        transform: none !important;
+    }
+}
+
+.tourn-pan-hint {
+    position: sticky;
+    top: 0.5rem;
+    left: 0.5rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    z-index: 30;
+    margin: 0.5rem;
+    padding: 0.35rem 0.55rem;
+    border-radius: 9999px;
+    background: rgba(15, 23, 42, 0.78);
+    color: #fff;
+    font-size: 10px;
+    font-weight: 900;
+    pointer-events: none;
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.18);
+}
+
+/* ============================================================== */
+/* 💻 컴퓨터(PC) 모드 전용 와이드 레이아웃 & 다단 워크스페이스     */
+/* ============================================================== */
+.pc-only-flex {
+    display: none;
+}
+
+body.pc-mode {
+    max-width: 1400px !important;
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 4.5rem;
+}
+
+body.pc-mode::-webkit-scrollbar,
+body.pc-mode *::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+body.pc-mode > header {
+    order: 1;
+    border-radius: 0 0 1.25rem 1.25rem;
+    padding: 1rem 1.75rem;
+}
+
+body.pc-mode > div.relative.z-30 {
+    order: 3;
+    flex: 1;
+    margin-top: 1.25rem;
+    padding-left: 1.75rem;
+    padding-right: 1.75rem;
+}
+
+/* PC 모드: 하단 탭바 → 상단 고정 수평 내비게이션 바로 전환 */
+body.pc-mode #bottom-tab-bar {
+    order: 2;
+    position: sticky;
+    top: 0;
+    bottom: auto;
+    left: auto;
+    right: auto;
+    max-width: 100% !important;
+    border-radius: 0 0 1rem 1rem;
+    border-top: 0;
+    border-bottom: 1px solid #e2e8f0;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(12px);
+    padding: 0.5rem 1.5rem;
+    justify-content: flex-start;
+    gap: 0.375rem;
+    font-size: 0.85rem;
+    box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+    z-index: 45;
+}
+
+body.pc-mode #bottom-tab-bar .tab-item {
+    flex: 0 0 auto;
+    flex-direction: row;
+    gap: 0.45rem;
+    padding: 0.5rem 0.95rem;
+    border-radius: 0.75rem;
+    color: #64748b;
+}
+
+body.pc-mode #bottom-tab-bar .tab-item:hover {
+    background: #f1f5f9;
+    color: #334155;
+}
+
+body.pc-mode #bottom-tab-bar .tab-item span.mt-1 {
+    margin-top: 0;
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+body.pc-mode #bottom-tab-bar .tab-item .tab-icon {
+    font-size: 1rem;
+}
+
+body.pc-mode #bottom-tab-bar .tab-active {
+    background: #eef2ff;
+    color: #4338ca !important;
+    transform: none;
+    box-shadow: inset 0 0 0 1px #c7d2fe;
+}
+
+body.pc-mode #bottom-tab-bar .tab-active::after {
+    display: none;
+}
+
+body.pc-mode .pc-only-flex {
+    display: flex;
+}
+
+/* PC 모드 모달 확대 */
+body.pc-mode #member-selector-modal {
+    justify-content: center;
+    align-items: center;
+    padding: 1.5rem;
+}
+
+body.pc-mode #member-selector-modal > div {
+    max-width: 56rem;
+    border-radius: 1.5rem;
+    max-height: 88vh;
+}
+
+body.pc-mode #member-selector-modal .sheet-handle,
+body.pc-mode #team-maker-modal .sheet-handle {
+    display: none;
+}
+
+body.pc-mode #selector-list {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0.625rem;
+}
+
+@media (min-width: 1280px) {
+    body.pc-mode #selector-list {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+}
+
+body.pc-mode #announcement-modal > div,
+body.pc-mode #team-maker-modal > div {
+    max-width: 42rem;
+    border-radius: 1.5rem;
+}
+
+body.pc-mode #history-date-modal > div,
+body.pc-mode #winner-selector-modal > div,
+body.pc-mode #print-option-modal > div {
+    max-width: 28rem;
+}
+
+/* PC 모드 다단 워크스페이스 (화면 폭 900px 이상) */
+@media (min-width: 900px) {
+    /* 입력 1단계 중앙 정렬 */
+    body.pc-mode #input-step-1 {
+        max-width: 44rem;
+        margin-left: auto;
+        margin-right: auto;
+        padding: 2rem;
+    }
+
+    /* 입력 2단계: 좌우 2단 분할 (좌: 참석자 고정 / 우: 종목별 2열 + 레이팅) */
+    body.pc-mode #input-step-2 {
+        padding: 1.5rem;
+    }
+
+    body.pc-mode .pc-input-grid {
+        display: grid;
+        grid-template-columns: 360px minmax(0, 1fr);
+        gap: 1.5rem;
+        align-items: start;
+    }
+
+    body.pc-mode .pc-input-left {
+        position: sticky;
+        top: 4.5rem;
+    }
+
+    body.pc-mode .pc-awards-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1rem;
+    }
+
+    body.pc-mode .pc-awards-grid > div {
+        margin-bottom: 0 !important;
+    }
+
+    body.pc-mode #input-sticky-bar {
+        bottom: 0.75rem;
+        background: rgba(255, 255, 255, 0.96);
+        backdrop-filter: blur(12px);
+        border: 1px solid #c7d2fe;
+        border-radius: 1rem;
+        padding: 0.85rem 1.25rem;
+        box-shadow: 0 12px 32px rgba(15, 23, 42, 0.14);
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    /* 운영 탭: 상단 2열 + 예선 조별 리그전표 다열 그리드 */
+    body.pc-mode .pc-op-top-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+        gap: 1.25rem;
+        align-items: start;
+        margin-bottom: 1.5rem;
+    }
+
+    body.pc-mode .pc-op-top-grid > div {
+        margin-bottom: 0 !important;
+    }
+
+    body.pc-mode #op-group-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(460px, 1fr));
+        gap: 1.25rem;
+        align-items: start;
+    }
+
+    body.pc-mode #op-group-empty-msg {
+        grid-column: 1 / -1;
+    }
+
+    /* 회원 관리 탭: 좌측 등록/수정 폼 고정 + 우측 전체 목록 */
+    body.pc-mode .pc-member-grid {
+        display: grid;
+        grid-template-columns: 420px minmax(0, 1fr);
+        gap: 1.5rem;
+        align-items: start;
+    }
+
+    body.pc-mode .pc-member-left {
+        position: sticky;
+        top: 4.5rem;
+    }
+
+    /* 기록 탭: 경기 카드 2열 */
+    body.pc-mode #history-list {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1rem;
+        align-items: start;
+    }
+
+    body.pc-mode #history-list > div {
+        margin-bottom: 0 !important;
+    }
+}
